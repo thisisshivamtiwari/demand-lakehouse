@@ -111,3 +111,50 @@ pricing risk; MLflow tracking of each run; and the same job on a multi-node clus
 10. **What would you add for a pricing team?** Prediction intervals (pricing reacts to risk, not just the mean), event
     and weather features, a refit schedule with drift monitoring on the silver rule rates, and a dashboard of forecast
     error by zone so planners know where not to trust it.
+
+## 8. Addendum (6 Dec 2026): the marketing reporting module
+
+**Problem.** A marketing team gets a search-ads export, a social-ads export and a CRM export every Monday and turns
+them into one report: spend, leads, won revenue, cost per lead, return on ad spend. The exports break in boring ways:
+one was not refreshed, a column got renamed, a week was exported twice, a refund shows as a negative cost. A pipeline
+that reads, coerces and sums never crashes on any of these; it prints a wrong number with the same confidence as a
+right one. The client then makes a budget decision on it.
+
+**Design choices.**
+- A declared schema per source (raw column -> canonical name, date format, numeric columns) and a status per
+  source (verified / stale / failed / missing) decided *before* anything is summed. This is the silver layer's
+  expectations idea with one difference: a failing source does not stop the run, it makes the figures that depend
+  on it unknown while the rest of the report still shows.
+- Dependencies are explicit: spend needs both ad exports, leads and revenue need the CRM, CPL and ROAS need both.
+  A total over a partly known set is unknown, never the sum of what happened to load.
+- Unattributed revenue is a column, not a leak: CRM leads without a paid campaign are real money that ads do not
+  explain, shown as such.
+- Pandas, not Spark. The files are thousands of rows; the lakehouse earns its keep on tens of millions. Using the
+  same repo makes the point that the discipline carries across sizes, the engine does not.
+- Three businesses (hotel, dental clinic, bike shop) run through identical code, so nothing is hotel-specific.
+
+**Results** (`results/marketing_faults.json`, `results/marketing_backtest.json`): 27 scenarios, 162 headline
+figures. The plain pipeline prints 84 wrong figures in 24 scenarios and never crashes; the module prints 0 wrong, 96
+unknown, 0 crashes. Backtest of attributed revenue one week ahead: 4-week ROAS x spend 16.1% pooled WAPE vs 28.9%
+for last week's revenue; expected on synthetic data where leads come from clicks.
+
+**Failure modes I saw.**
+- The first draft counted leads from a CRM whose `value` column was renamed, because leads do not need `value`.
+  I kept the whole source failed: a renamed column is a sign the export changed, and a person should look before
+  any of it is trusted.
+- A stale export is only detectable from its last date. An export refreshed on time but missing the last day of
+  one campaign looks verified. The week-level check cannot see that; a per-campaign coverage check could.
+- "Unknown" 96 times out of 162 reads badly in a demo. It is the right answer; the fix for the reader is the
+  reason column, not fewer unknowns.
+
+**Interview questions.**
+1. *Why not fill a stale export with last week's numbers?* Because the report would then be a forecast dressed as
+   an actual. If a forecast is wanted, it should be labelled as one, with the backtest's error next to it.
+2. *Why does a renamed column fail the whole source rather than just the figures that use it?* A schema change is a
+   signal the export changed in ways I did not check; the safe default is to trust none of it until someone looks.
+3. *Where would Spark earn its place in this module?* Nowhere at this size. It would when the exports become
+   click-level logs across hundreds of accounts, and then bronze/silver/gold and the same expectations apply.
+4. *How is attribution done and what is wrong with it?* Last touch by the campaign on the CRM lead, at lead date.
+   It ignores view-through, multi-touch, and the lag between lead and sale; the README says so.
+5. *What would you add first for a real client?* Per-campaign coverage (days present in the week), a sale-date
+   view of revenue beside the lead-date one, and a diff against last week's report so changes are explained.

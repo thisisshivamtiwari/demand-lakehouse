@@ -1,0 +1,101 @@
+{
+ "business": "clinic",
+ "week": {
+  "start": "2026-11-16",
+  "end": "2026-11-22"
+ },
+ "sources": {
+  "search_ads": {
+   "status": "verified",
+   "reason": "",
+   "rows": 546,
+   "last_date": "2026-11-29"
+  },
+  "social_ads": {
+   "status": "verified",
+   "reason": "",
+   "rows": 364,
+   "last_date": "2026-11-29"
+  },
+  "crm_leads": {
+   "status": "verified",
+   "reason": "",
+   "rows": 2419,
+   "last_date": "2026-11-29"
+  }
+ },
+ "campaigns": [
+  {
+   "platform": "search",
+   "campaign": "emergency-dentist",
+   "spend": 229.49,
+   "clicks": 173,
+   "impressions": 3477,
+   "leads": 28,
+   "won": 9,
+   "revenue": 2874.58,
+   "cpl": 8.2,
+   "roas": 12.53
+  },
+  {
+   "platform": "search",
+   "campaign": "invisalign",
+   "spend": 301.2,
+   "clicks": 238,
+   "impressions": 5316,
+   "leads": 17,
+   "won": 8,
+   "revenue": 2343.69,
+   "cpl": 17.72,
+   "roas": 7.78
+  },
+  {
+   "platform": "search",
+   "campaign": "whitening",
+   "spend": 105.46,
+   "clicks": 98,
+   "impressions": 2102,
+   "leads": 6,
+   "won": 2,
+   "revenue": 726.0,
+   "cpl": 17.58,
+   "roas": 6.88
+  },
+  {
+   "platform": "social",
+   "campaign": "before-after",
+   "spend": 171.61,
+   "clicks": 317,
+   "impressions": 19094,
+   "leads": 5,
+   "won": 3,
+   "revenue": 713.32,
+   "cpl": 34.32,
+   "roas": 4.16
+  },
+  {
+   "platform": "social",
+   "campaign": "new-patient-offer",
+   "spend": 133.63,
+   "clicks": 246,
+   "impressions": 15495,
+   "leads": 13,
+   "won": 7,
+   "revenue": 2141.2,
+   "cpl": 10.28,
+   "roas": 16.02
+  }
+ ],
+ "totals": {
+  "spend": 941.39,
+  "clicks": 1072,
+  "leads": 69,
+  "revenue": 8798.79,
+  "unattributed_leads": 14,
+  "unattributed_revenue": 900.96,
+  "cpl": 13.64,
+  "roas": 9.35
+ },
+ "unknown_because": {},
+ "verified": true
+}

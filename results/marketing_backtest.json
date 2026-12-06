@@ -1,0 +1,100 @@
+{
+ "methods": {
+  "hotel": {
+   "last_week_revenue": {
+    "wape": 0.2895,
+    "bias": 0.005,
+    "weeks": 22
+   },
+   "mean4_revenue": {
+    "wape": 0.2765,
+    "bias": 0.0189,
+    "weeks": 22
+   },
+   "roas_last_week_x_spend": {
+    "wape": 0.2295,
+    "bias": 0.0169,
+    "weeks": 22
+   },
+   "roas_mean4_x_spend": {
+    "wape": 0.1629,
+    "bias": 0.0187,
+    "weeks": 22
+   }
+  },
+  "clinic": {
+   "last_week_revenue": {
+    "wape": 0.3198,
+    "bias": -0.0138,
+    "weeks": 22
+   },
+   "mean4_revenue": {
+    "wape": 0.2867,
+    "bias": 0.0117,
+    "weeks": 22
+   },
+   "roas_last_week_x_spend": {
+    "wape": 0.2403,
+    "bias": -0.0114,
+    "weeks": 22
+   },
+   "roas_mean4_x_spend": {
+    "wape": 0.1582,
+    "bias": 0.0042,
+    "weeks": 22
+   }
+  },
+  "shop": {
+   "last_week_revenue": {
+    "wape": 0.2154,
+    "bias": -0.013,
+    "weeks": 22
+   },
+   "mean4_revenue": {
+    "wape": 0.2482,
+    "bias": 0.009,
+    "weeks": 22
+   },
+   "roas_last_week_x_spend": {
+    "wape": 0.1709,
+    "bias": 0.0053,
+    "weeks": 22
+   },
+   "roas_mean4_x_spend": {
+    "wape": 0.1628,
+    "bias": 0.0138,
+    "weeks": 22
+   }
+  }
+ },
+ "series": {
+  "hotel": {
+   "weeks": 26,
+   "spend_total": 29153.97,
+   "revenue_total": 255323.58,
+   "roas": 8.76,
+   "weekly_revenue_cv": 0.255
+  },
+  "clinic": {
+   "weeks": 26,
+   "spend_total": 24627.4,
+   "revenue_total": 282727.04,
+   "roas": 11.48,
+   "weekly_revenue_cv": 0.26
+  },
+  "shop": {
+   "weeks": 26,
+   "spend_total": 24233.89,
+   "revenue_total": 115323.59,
+   "roas": 4.76,
+   "weekly_revenue_cv": 0.226
+  }
+ },
+ "pooled_wape": {
+  "last_week_revenue": 0.2895,
+  "mean4_revenue": 0.2759,
+  "roas_last_week_x_spend": 0.2238,
+  "roas_mean4_x_spend": 0.1608
+ },
+ "note": "Synthetic data: leads are generated from clicks, so spend-aware methods are expected to win; the test is that the backtest never looks past its origin (tests/test_marketing.py) and that the ranking is reported, not assumed."
+}

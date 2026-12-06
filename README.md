@@ -149,6 +149,93 @@ Input: 12,915,149 bronze rows (the first 3 months). one laptop (Apple M2, 8 core
 - **At the top of the hierarchy, summing zone forecasts beats a direct tree model.** A borough or city model has 6
   or 1 series to learn from; the zone model learns from 263.
 
+## Marketing reporting module (6 Dec 2026)
+
+The same discipline as silver, applied to the exports a marketing team gets every Monday: two ad platforms and a CRM,
+each with its own column names and date format, into one weekly report of spend, leads, won revenue, CPL and ROAS
+per campaign. Pandas only (`src/demand_lakehouse/marketing/`): these files are thousands of rows, not millions.
+
+The rule that matters: **a figure is a number only when every source it needs is verified; otherwise it is
+`unknown`, with the reason next to it.** Each export gets a status before anything is summed:
+
+| Status | Meaning |
+|---|---|
+| verified | read, every required column present, numbers non-negative and numeric, no duplicate rows, export covers the week |
+| stale | fine, but the last date is before the week end (nobody refreshed the export); not used for that week |
+| failed | present but unusable: a renamed column (named in the reason), unparseable dates, a negative or text cost, a double export, an empty file |
+| missing | no file |
+
+Leads with no paid campaign (walk-ins, referrals, organic) are shown as **unattributed** revenue, not dropped and not
+credited to ads. Three made-up businesses (a hotel, a dental clinic, a bike shop) share the code: nothing in it is
+hotel-specific. Exports are synthetic (`synth.py`, 26 weeks each); no real business, platform account or client data.
+
+```mermaid
+flowchart LR
+  a[search_ads.csv] --> l[load with declared schema -> status]
+  b[social_ads.csv] --> l
+  c[crm_leads.csv] --> l
+  l --> r[weekly report: number or unknown + reason]
+  l --> f[fault suite: 9 export states x 3 businesses vs a plain read-coerce-sum pipeline]
+  l --> k[backtest: attributed revenue vs spend, rolling origin]
+  f --> res2[results/marketing_*.json] --> readme2[README tables]
+  k --> res2
+```
+
+Generated from `results/marketing_*.json` by `python -m demand_lakehouse.marketing readme`.
+
+<!-- marketing:start -->
+**Fault suite** (27 scenarios: 3 businesses x 9 export states, 6 headline figures each; week 2026-11-16).
+
+| Report | Figures shown | Right | Wrong (a number that differs from the truth) | Unknown | Crashes |
+|---|---|---|---|---|---|
+| plain pipeline (read, coerce, sum) | 162 | 78 | **84** in 24 scenarios | 0 | 0 |
+| this module (status per source) | 162 | 66 | **0** | 96 | 0 |
+
+Per export state (hotel; the clinic and shop rows are the same pattern, see `results/marketing_faults.json`):
+
+| Export state | Source status | Plain pipeline shows wrong | This module shows unknown |
+|---|---|---|---|
+| clean exports | all verified | - | - |
+| social export 3 days stale | social stale | spend, clicks, cpl, roas | spend, clicks, cpl, roas |
+| CRM renamed `value` to `deal_value` | crm failed | revenue, roas | leads, revenue, cpl, roas |
+| search export missing | search missing | spend, clicks, cpl, roas | spend, clicks, cpl, roas |
+| social week exported twice | social failed | spend, clicks, cpl, roas | spend, clicks, cpl, roas |
+| a refund row (negative cost) in search | search failed | spend, cpl, roas | spend, clicks, cpl, roas |
+| CRM export has a header and no rows | crm failed | leads, revenue, cpl, roas | leads, revenue, cpl, roas |
+| social switched to ISO dates | social failed | spend, clicks, cpl, roas | spend, clicks, cpl, roas |
+| a cost cell with a currency sign | search failed | spend, cpl, roas | spend, clicks, cpl, roas |
+
+**Sample week** (clean exports, all three sources verified):
+
+| Business | Spend | Leads | Revenue (won, last-touch) | ROAS | Unattributed revenue |
+|---|---|---|---|---|---|
+| hotel | 1,225.40 | 69 | 6,765.14 | 5.52 | 1,228.89 |
+| clinic | 941.39 | 69 | 8,798.79 | 9.35 | 900.96 |
+| shop | 1,074.73 | 72 | 4,895.05 | 4.55 | 1,178.54 |
+
+**Backtest** (attributed revenue one week ahead, 22 rolling origins per business, WAPE):
+
+| Method | hotel | clinic | shop | Pooled |
+|---|---|---|---|---|
+| last week's revenue | 28.9% | 32.0% | 21.5% | 28.9% |
+| mean of the last 4 weeks | 27.7% | 28.7% | 24.8% | 27.6% |
+| last week's ROAS x this week's spend | 22.9% | 24.0% | 17.1% | 22.4% |
+| 4-week ROAS x this week's spend | 16.3% | 15.8% | 16.3% | 16.1% |
+<!-- marketing:end -->
+
+What the fault suite says: a plain pipeline (read what is there, coerce what does not parse, sum) never crashes
+either, which is the problem. On a stale or missing export it prints a lower spend and a higher ROAS as if they were
+true; on a renamed CRM column it prints revenue 0 and ROAS 0; on a double export it doubles the social spend. The
+module's answer in each case is "unknown, because": the leads total still shows when only an ad export is broken, and
+the spend total still shows when only the CRM is broken. The honest report is unknown more often than a reader would
+like (96 of 162 figures across the suite), by design: an unknown gets a phone call on Monday morning, a wrong
+number gets a decision.
+
+The backtest is on synthetic data where leads are drawn from clicks, so spend-aware methods were expected to win and
+they do; the point of the backtest is the harness (no peeking past the origin, tested), not the ranking.
+
+Sample reports for all three businesses: [docs/marketing-reports.md](docs/marketing-reports.md).
+
 ## Run it
 
 ```bash
@@ -161,6 +248,10 @@ uv run python -m demand_lakehouse investigate     # the negative-fare investigat
 uv run python -m demand_lakehouse scaling         # stage times by cores and shuffle partitions
 uv run python -m demand_lakehouse ci              # the eval gate: replay from the gold snapshot (no download)
 uv run python -m demand_lakehouse demo            # paced walk-through of the recorded results (used for the video)
+uv run python -m demand_lakehouse.marketing synth    # synthetic exports for the hotel, clinic and shop (data/marketing/)
+uv run python -m demand_lakehouse.marketing report hotel 2026-11-16   # one weekly report, printed as markdown
+uv run python -m demand_lakehouse.marketing all      # fault suite + backtest + sample reports -> results/, README, docs/
+uv run python -m demand_lakehouse.marketing ci       # gate: 0 wrong figures, 0 crashes, results reproduce (no Spark)
 uv run pytest -q
 ```
 
@@ -186,6 +277,9 @@ and the chosen target variant.
 - The holiday list is hard-coded US federal holidays plus a few days around Thanksgiving and Christmas; no events,
   weather or airport schedules.
 - The validation window chose the GBT target; GBT hyperparameters were not tuned.
+- Marketing module: synthetic exports only, last-touch attribution by lead date (no view-through, no multi-touch, no
+  lag between lead and sale), one week at a time, and a stale export is judged only by its last date. The honest
+  report cannot tell a renamed column from a removed one; both are "failed", and a person decides.
 
 ## Next steps
 

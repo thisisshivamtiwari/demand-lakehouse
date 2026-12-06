@@ -35,3 +35,5 @@ jobs:
         run: uv run pytest -q
       - name: Eval gate (backtest replay)
         run: uv run python -m demand_lakehouse ci
+      - name: Marketing gate (fault suite + backtest replay, no Spark)
+        run: uv run python -m demand_lakehouse.marketing ci

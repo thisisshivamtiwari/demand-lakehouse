@@ -1,0 +1,101 @@
+{
+ "business": "hotel",
+ "week": {
+  "start": "2026-11-16",
+  "end": "2026-11-22"
+ },
+ "sources": {
+  "search_ads": {
+   "status": "verified",
+   "reason": "",
+   "rows": 546,
+   "last_date": "2026-11-29"
+  },
+  "social_ads": {
+   "status": "verified",
+   "reason": "",
+   "rows": 364,
+   "last_date": "2026-11-29"
+  },
+  "crm_leads": {
+   "status": "verified",
+   "reason": "",
+   "rows": 2001,
+   "last_date": "2026-11-29"
+  }
+ },
+ "campaigns": [
+  {
+   "platform": "search",
+   "campaign": "brand",
+   "spend": 121.09,
+   "clicks": 92,
+   "impressions": 2290,
+   "leads": 15,
+   "won": 1,
+   "revenue": 386.66,
+   "cpl": 8.07,
+   "roas": 3.19
+  },
+  {
+   "platform": "search",
+   "campaign": "spa-packages",
+   "spend": 237.18,
+   "clicks": 183,
+   "impressions": 3656,
+   "leads": 4,
+   "won": 0,
+   "revenue": 0.0,
+   "cpl": 59.3,
+   "roas": 0.0
+  },
+  {
+   "platform": "search",
+   "campaign": "weekend-breaks",
+   "spend": 397.5,
+   "clicks": 405,
+   "impressions": 7632,
+   "leads": 29,
+   "won": 9,
+   "revenue": 3595.26,
+   "cpl": 13.71,
+   "roas": 9.04
+  },
+  {
+   "platform": "social",
+   "campaign": "retargeting",
+   "spend": 160.75,
+   "clicks": 270,
+   "impressions": 15661,
+   "leads": 14,
+   "won": 4,
+   "revenue": 1318.98,
+   "cpl": 11.48,
+   "roas": 8.21
+  },
+  {
+   "platform": "social",
+   "campaign": "summer-video",
+   "spend": 308.88,
+   "clicks": 620,
+   "impressions": 37173,
+   "leads": 7,
+   "won": 3,
+   "revenue": 1464.24,
+   "cpl": 44.13,
+   "roas": 4.74
+  }
+ ],
+ "totals": {
+  "spend": 1225.4,
+  "clicks": 1570,
+  "leads": 69,
+  "revenue": 6765.14,
+  "unattributed_leads": 10,
+  "unattributed_revenue": 1228.89,
+  "cpl": 17.76,
+  "roas": 5.52
+ },
+ "unknown_because": {},
+ "verified": true
+}

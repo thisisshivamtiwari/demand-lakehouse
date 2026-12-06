@@ -1,0 +1,1037 @@
+{
+ "week_start": "2026-11-16",
+ "faults": [
+  "clean",
+  "stale_social",
+  "renamed_crm_column",
+  "missing_search",
+  "double_social_export",
+  "refund_row_search",
+  "empty_crm",
+  "iso_dates_social",
+  "text_in_cost"
+ ],
+ "figures": [
+  "spend",
+  "clicks",
+  "leads",
+  "revenue",
+  "cpl",
+  "roas"
+ ],
+ "rows": [
+  {
+   "business": "hotel",
+   "fault": "clean",
+   "honest": {
+    "wrong": [],
+    "unknown": [],
+    "right": [
+     "spend",
+     "clicks",
+     "leads",
+     "revenue",
+     "cpl",
+     "roas"
+    ],
+    "crashed": false,
+    "statuses": {
+     "search_ads": "verified",
+     "social_ads": "verified",
+     "crm_leads": "verified"
+    }
+   },
+   "naive": {
+    "wrong": [],
+    "unknown": [],
+    "right": [
+     "spend",
+     "clicks",
+     "leads",
+     "revenue",
+     "cpl",
+     "roas"
+    ],
+    "crashed": false
+   }
+  },
+  {
+   "business": "hotel",
+   "fault": "stale_social",
+   "honest": {
+    "wrong": [],
+    "unknown": [
+     "spend",
+     "clicks",
+     "cpl",
+     "roas"
+    ],
+    "right": [
+     "leads",
+     "revenue"
+    ],
+    "crashed": false,
+    "statuses": {
+     "search_ads": "verified",
+     "social_ads": "stale",
+     "crm_leads": "verified"
+    }
+   },
+   "naive": {
+    "wrong": [
+     "spend",
+     "clicks",
+     "cpl",
+     "roas"
+    ],
+    "unknown": [],
+    "right": [
+     "leads",
+     "revenue"
+    ],
+    "crashed": false
+   }
+  },
+  {
+   "business": "hotel",
+   "fault": "renamed_crm_column",
+   "honest": {
+    "wrong": [],
+    "unknown": [
+     "leads",
+     "revenue",
+     "cpl",
+     "roas"
+    ],
+    "right": [
+     "spend",
+     "clicks"
+    ],
+    "crashed": false,
+    "statuses": {
+     "search_ads": "verified",
+     "social_ads": "verified",
+     "crm_leads": "failed"
+    }
+   },
+   "naive": {
+    "wrong": [
+     "revenue",
+     "roas"
+    ],
+    "unknown": [],
+    "right": [
+     "spend",
+     "clicks",
+     "leads",
+     "cpl"
+    ],
+    "crashed": false
+   }
+  },
+  {
+   "business": "hotel",
+   "fault": "missing_search",
+   "honest": {
+    "wrong": [],
+    "unknown": [
+     "spend",
+     "clicks",
+     "cpl",
+     "roas"
+    ],
+    "right": [
+     "leads",
+     "revenue"
+    ],
+    "crashed": false,
+    "statuses": {
+     "search_ads": "missing",
+     "social_ads": "verified",
+     "crm_leads": "verified"
+    }
+   },
+   "naive": {
+    "wrong": [
+     "spend",
+     "clicks",
+     "cpl",
+     "roas"
+    ],
+    "unknown": [],
+    "right": [
+     "leads",
+     "revenue"
+    ],
+    "crashed": false
+   }
+  },
+  {
+   "business": "hotel",
+   "fault": "double_social_export",
+   "honest": {
+    "wrong": [],
+    "unknown": [
+     "spend",
+     "clicks",
+     "cpl",
+     "roas"
+    ],
+    "right": [
+     "leads",
+     "revenue"
+    ],
+    "crashed": false,
+    "statuses": {
+     "search_ads": "verified",
+     "social_ads": "failed",
+     "crm_leads": "verified"
+    }
+   },
+   "naive": {
+    "wrong": [
+     "spend",
+     "clicks",
+     "cpl",
+     "roas"
+    ],
+    "unknown": [],
+    "right": [
+     "leads",
+     "revenue"
+    ],
+    "crashed": false
+   }
+  },
+  {
+   "business": "hotel",
+   "fault": "refund_row_search",
+   "honest": {
+    "wrong": [],
+    "unknown": [
+     "spend",
+     "clicks",
+     "cpl",
+     "roas"
+    ],
+    "right": [
+     "leads",
+     "revenue"
+    ],
+    "crashed": false,
+    "statuses": {
+     "search_ads": "failed",
+     "social_ads": "verified",
+     "crm_leads": "verified"
+    }
+   },
+   "naive": {
+    "wrong": [
+     "spend",
+     "cpl",
+     "roas"
+    ],
+    "unknown": [],
+    "right": [
+     "clicks",
+     "leads",
+     "revenue"
+    ],
+    "crashed": false
+   }
+  },
+  {
+   "business": "hotel",
+   "fault": "empty_crm",
+   "honest": {
+    "wrong": [],
+    "unknown": [
+     "leads",
+     "revenue",
+     "cpl",
+     "roas"
+    ],
+    "right": [
+     "spend",
+     "clicks"
+    ],
+    "crashed": false,
+    "statuses": {
+     "search_ads": "verified",
+     "social_ads": "verified",
+     "crm_leads": "failed"
+    }
+   },
+   "naive": {
+    "wrong": [
+     "leads",
+     "revenue",
+     "cpl",
+     "roas"
+    ],
+    "unknown": [],
+    "right": [
+     "spend",
+     "clicks"
+    ],
+    "crashed": false
+   }
+  },
+  {
+   "business": "hotel",
+   "fault": "iso_dates_social",
+   "honest": {
+    "wrong": [],
+    "unknown": [
+     "spend",
+     "clicks",
+     "cpl",
+     "roas"
+    ],
+    "right": [
+     "leads",
+     "revenue"
+    ],
+    "crashed": false,
+    "statuses": {
+     "search_ads": "verified",
+     "social_ads": "failed",
+     "crm_leads": "verified"
+    }
+   },
+   "naive": {
+    "wrong": [
+     "spend",
+     "clicks",
+     "cpl",
+     "roas"
+    ],
+    "unknown": [],
+    "right": [
+     "leads",
+     "revenue"
+    ],
+    "crashed": false
+   }
+  },
+  {
+   "business": "hotel",
+   "fault": "text_in_cost",
+   "honest": {
+    "wrong": [],
+    "unknown": [
+     "spend",
+     "clicks",
+     "cpl",
+     "roas"
+    ],
+    "right": [
+     "leads",
+     "revenue"
+    ],
+    "crashed": false,
+    "statuses": {
+     "search_ads": "failed",
+     "social_ads": "verified",
+     "crm_leads": "verified"
+    }
+   },
+   "naive": {
+    "wrong": [
+     "spend",
+     "cpl",
+     "roas"
+    ],
+    "unknown": [],
+    "right": [
+     "clicks",
+     "leads",
+     "revenue"
+    ],
+    "crashed": false
+   }
+  },
+  {
+   "business": "clinic",
+   "fault": "clean",
+   "honest": {
+    "wrong": [],
+    "unknown": [],
+    "right": [
+     "spend",
+     "clicks",
+     "leads",
+     "revenue",
+     "cpl",
+     "roas"
+    ],
+    "crashed": false,
+    "statuses": {
+     "search_ads": "verified",
+     "social_ads": "verified",
+     "crm_leads": "verified"
+    }
+   },
+   "naive": {
+    "wrong": [],
+    "unknown": [],
+    "right": [
+     "spend",
+     "clicks",
+     "leads",
+     "revenue",
+     "cpl",
+     "roas"
+    ],
+    "crashed": false
+   }
+  },
+  {
+   "business": "clinic",
+   "fault": "stale_social",
+   "honest": {
+    "wrong": [],
+    "unknown": [
+     "spend",
+     "clicks",
+     "cpl",
+     "roas"
+    ],
+    "right": [
+     "leads",
+     "revenue"
+    ],
+    "crashed": false,
+    "statuses": {
+     "search_ads": "verified",
+     "social_ads": "stale",
+     "crm_leads": "verified"
+    }
+   },
+   "naive": {
+    "wrong": [
+     "spend",
+     "clicks",
+     "cpl",
+     "roas"
+    ],
+    "unknown": [],
+    "right": [
+     "leads",
+     "revenue"
+    ],
+    "crashed": false
+   }
+  },
+  {
+   "business": "clinic",
+   "fault": "renamed_crm_column",
+   "honest": {
+    "wrong": [],
+    "unknown": [
+     "leads",
+     "revenue",
+     "cpl",
+     "roas"
+    ],
+    "right": [
+     "spend",
+     "clicks"
+    ],
+    "crashed": false,
+    "statuses": {
+     "search_ads": "verified",
+     "social_ads": "verified",
+     "crm_leads": "failed"
+    }
+   },
+   "naive": {
+    "wrong": [
+     "revenue",
+     "roas"
+    ],
+    "unknown": [],
+    "right": [
+     "spend",
+     "clicks",
+     "leads",
+     "cpl"
+    ],
+    "crashed": false
+   }
+  },
+  {
+   "business": "clinic",
+   "fault": "missing_search",
+   "honest": {
+    "wrong": [],
+    "unknown": [
+     "spend",
+     "clicks",
+     "cpl",
+     "roas"
+    ],
+    "right": [
+     "leads",
+     "revenue"
+    ],
+    "crashed": false,
+    "statuses": {
+     "search_ads": "missing",
+     "social_ads": "verified",
+     "crm_leads": "verified"
+    }
+   },
+   "naive": {
+    "wrong": [
+     "spend",
+     "clicks",
+     "cpl",
+     "roas"
+    ],
+    "unknown": [],
+    "right": [
+     "leads",
+     "revenue"
+    ],
+    "crashed": false
+   }
+  },
+  {
+   "business": "clinic",
+   "fault": "double_social_export",
+   "honest": {
+    "wrong": [],
+    "unknown": [
+     "spend",
+     "clicks",
+     "cpl",
+     "roas"
+    ],
+    "right": [
+     "leads",
+     "revenue"
+    ],
+    "crashed": false,
+    "statuses": {
+     "search_ads": "verified",
+     "social_ads": "failed",
+     "crm_leads": "verified"
+    }
+   },
+   "naive": {
+    "wrong": [
+     "spend",
+     "clicks",
+     "cpl",
+     "roas"
+    ],
+    "unknown": [],
+    "right": [
+     "leads",
+     "revenue"
+    ],
+    "crashed": false
+   }
+  },
+  {
+   "business": "clinic",
+   "fault": "refund_row_search",
+   "honest": {
+    "wrong": [],
+    "unknown": [
+     "spend",
+     "clicks",
+     "cpl",
+     "roas"
+    ],
+    "right": [
+     "leads",
+     "revenue"
+    ],
+    "crashed": false,
+    "statuses": {
+     "search_ads": "failed",
+     "social_ads": "verified",
+     "crm_leads": "verified"
+    }
+   },
+   "naive": {
+    "wrong": [
+     "spend",
+     "cpl",
+     "roas"
+    ],
+    "unknown": [],
+    "right": [
+     "clicks",
+     "leads",
+     "revenue"
+    ],
+    "crashed": false
+   }
+  },
+  {
+   "business": "clinic",
+   "fault": "empty_crm",
+   "honest": {
+    "wrong": [],
+    "unknown": [
+     "leads",
+     "revenue",
+     "cpl",
+     "roas"
+    ],
+    "right": [
+     "spend",
+     "clicks"
+    ],
+    "crashed": false,
+    "statuses": {
+     "search_ads": "verified",
+     "social_ads": "verified",
+     "crm_leads": "failed"
+    }
+   },
+   "naive": {
+    "wrong": [
+     "leads",
+     "revenue",
+     "cpl",
+     "roas"
+    ],
+    "unknown": [],
+    "right": [
+     "spend",
+     "clicks"
+    ],
+    "crashed": false
+   }
+  },
+  {
+   "business": "clinic",
+   "fault": "iso_dates_social",
+   "honest": {
+    "wrong": [],
+    "unknown": [
+     "spend",
+     "clicks",
+     "cpl",
+     "roas"
+    ],
+    "right": [
+     "leads",
+     "revenue"
+    ],
+    "crashed": false,
+    "statuses": {
+     "search_ads": "verified",
+     "social_ads": "failed",
+     "crm_leads": "verified"
+    }
+   },
+   "naive": {
+    "wrong": [
+     "spend",
+     "clicks",
+     "cpl",
+     "roas"
+    ],
+    "unknown": [],
+    "right": [
+     "leads",
+     "revenue"
+    ],
+    "crashed": false
+   }
+  },
+  {
+   "business": "clinic",
+   "fault": "text_in_cost",
+   "honest": {
+    "wrong": [],
+    "unknown": [
+     "spend",
+     "clicks",
+     "cpl",
+     "roas"
+    ],
+    "right": [
+     "leads",
+     "revenue"
+    ],
+    "crashed": false,
+    "statuses": {
+     "search_ads": "failed",
+     "social_ads": "verified",
+     "crm_leads": "verified"
+    }
+   },
+   "naive": {
+    "wrong": [
+     "spend",
+     "cpl",
+     "roas"
+    ],
+    "unknown": [],
+    "right": [
+     "clicks",
+     "leads",
+     "revenue"
+    ],
+    "crashed": false
+   }
+  },
+  {
+   "business": "shop",
+   "fault": "clean",
+   "honest": {
+    "wrong": [],
+    "unknown": [],
+    "right": [
+     "spend",
+     "clicks",
+     "leads",
+     "revenue",
+     "cpl",
+     "roas"
+    ],
+    "crashed": false,
+    "statuses": {
+     "search_ads": "verified",
+     "social_ads": "verified",
+     "crm_leads": "verified"
+    }
+   },
+   "naive": {
+    "wrong": [],
+    "unknown": [],
+    "right": [
+     "spend",
+     "clicks",
+     "leads",
+     "revenue",
+     "cpl",
+     "roas"
+    ],
+    "crashed": false
+   }
+  },
+  {
+   "business": "shop",
+   "fault": "stale_social",
+   "honest": {
+    "wrong": [],
+    "unknown": [
+     "spend",
+     "clicks",
+     "cpl",
+     "roas"
+    ],
+    "right": [
+     "leads",
+     "revenue"
+    ],
+    "crashed": false,
+    "statuses": {
+     "search_ads": "verified",
+     "social_ads": "stale",
+     "crm_leads": "verified"
+    }
+   },
+   "naive": {
+    "wrong": [
+     "spend",
+     "clicks",
+     "cpl",
+     "roas"
+    ],
+    "unknown": [],
+    "right": [
+     "leads",
+     "revenue"
+    ],
+    "crashed": false
+   }
+  },
+  {
+   "business": "shop",
+   "fault": "renamed_crm_column",
+   "honest": {
+    "wrong": [],
+    "unknown": [
+     "leads",
+     "revenue",
+     "cpl",
+     "roas"
+    ],
+    "right": [
+     "spend",
+     "clicks"
+    ],
+    "crashed": false,
+    "statuses": {
+     "search_ads": "verified",
+     "social_ads": "verified",
+     "crm_leads": "failed"
+    }
+   },
+   "naive": {
+    "wrong": [
+     "revenue",
+     "roas"
+    ],
+    "unknown": [],
+    "right": [
+     "spend",
+     "clicks",
+     "leads",
+     "cpl"
+    ],
+    "crashed": false
+   }
+  },
+  {
+   "business": "shop",
+   "fault": "missing_search",
+   "honest": {
+    "wrong": [],
+    "unknown": [
+     "spend",
+     "clicks",
+     "cpl",
+     "roas"
+    ],
+    "right": [
+     "leads",
+     "revenue"
+    ],
+    "crashed": false,
+    "statuses": {
+     "search_ads": "missing",
+     "social_ads": "verified",
+     "crm_leads": "verified"
+    }
+   },
+   "naive": {
+    "wrong": [
+     "spend",
+     "clicks",
+     "cpl",
+     "roas"
+    ],
+    "unknown": [],
+    "right": [
+     "leads",
+     "revenue"
+    ],
+    "crashed": false
+   }
+  },
+  {
+   "business": "shop",
+   "fault": "double_social_export",
+   "honest": {
+    "wrong": [],
+    "unknown": [
+     "spend",
+     "clicks",
+     "cpl",
+     "roas"
+    ],
+    "right": [
+     "leads",
+     "revenue"
+    ],
+    "crashed": false,
+    "statuses": {
+     "search_ads": "verified",
+     "social_ads": "failed",
+     "crm_leads": "verified"
+    }
+   },
+   "naive": {
+    "wrong": [
+     "spend",
+     "clicks",
+     "cpl",
+     "roas"
+    ],
+    "unknown": [],
+    "right": [
+     "leads",
+     "revenue"
+    ],
+    "crashed": false
+   }
+  },
+  {
+   "business": "shop",
+   "fault": "refund_row_search",
+   "honest": {
+    "wrong": [],
+    "unknown": [
+     "spend",
+     "clicks",
+     "cpl",
+     "roas"
+    ],
+    "right": [
+     "leads",
+     "revenue"
+    ],
+    "crashed": false,
+    "statuses": {
+     "search_ads": "failed",
+     "social_ads": "verified",
+     "crm_leads": "verified"
+    }
+   },
+   "naive": {
+    "wrong": [
+     "spend",
+     "cpl",
+     "roas"
+    ],
+    "unknown": [],
+    "right": [
+     "clicks",
+     "leads",
+     "revenue"
+    ],
+    "crashed": false
+   }
+  },
+  {
+   "business": "shop",
+   "fault": "empty_crm",
+   "honest": {
+    "wrong": [],
+    "unknown": [
+     "leads",
+     "revenue",
+     "cpl",
+     "roas"
+    ],
+    "right": [
+     "spend",
+     "clicks"
+    ],
+    "crashed": false,
+    "statuses": {
+     "search_ads": "verified",
+     "social_ads": "verified",
+     "crm_leads": "failed"
+    }
+   },
+   "naive": {
+    "wrong": [
+     "leads",
+     "revenue",
+     "cpl",
+     "roas"
+    ],
+    "unknown": [],
+    "right": [
+     "spend",
+     "clicks"
+    ],
+    "crashed": false
+   }
+  },
+  {
+   "business": "shop",
+   "fault": "iso_dates_social",
+   "honest": {
+    "wrong": [],
+    "unknown": [
+     "spend",
+     "clicks",
+     "cpl",
+     "roas"
+    ],
+    "right": [
+     "leads",
+     "revenue"
+    ],
+    "crashed": false,
+    "statuses": {
+     "search_ads": "verified",
+     "social_ads": "failed",
+     "crm_leads": "verified"
+    }
+   },
+   "naive": {
+    "wrong": [
+     "spend",
+     "clicks",
+     "cpl",
+     "roas"
+    ],
+    "unknown": [],
+    "right": [
+     "leads",
+     "revenue"
+    ],
+    "crashed": false
+   }
+  },
+  {
+   "business": "shop",
+   "fault": "text_in_cost",
+   "honest": {
+    "wrong": [],
+    "unknown": [
+     "spend",
+     "clicks",
+     "cpl",
+     "roas"
+    ],
+    "right": [
+     "leads",
+     "revenue"
+    ],
+    "crashed": false,
+    "statuses": {
+     "search_ads": "failed",
+     "social_ads": "verified",
+     "crm_leads": "verified"
+    }
+   },
+   "naive": {
+    "wrong": [
+     "spend",
+     "cpl",
+     "roas"
+    ],
+    "unknown": [],
+    "right": [
+     "clicks",
+     "leads",
+     "revenue"
+    ],
+    "crashed": false
+   }
+  }
+ ],
+ "summary": {
+  "honest": {
+   "scenarios": 27,
+   "figures": 162,
+   "wrong_figures": 0,
+   "unknown_figures": 96,
+   "right_figures": 66,
+   "crashes": 0,
+   "scenarios_with_a_wrong_figure": 0
+  },
+  "naive": {
+   "scenarios": 27,
+   "figures": 162,
+   "wrong_figures": 84,
+   "unknown_figures": 0,
+   "right_figures": 78,
+   "crashes": 0,
+   "scenarios_with_a_wrong_figure": 24
+  }
+ }
+}

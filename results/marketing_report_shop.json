@@ -1,0 +1,101 @@
+{
+ "business": "shop",
+ "week": {
+  "start": "2026-11-16",
+  "end": "2026-11-22"
+ },
+ "sources": {
+  "search_ads": {
+   "status": "verified",
+   "reason": "",
+   "rows": 546,
+   "last_date": "2026-11-29"
+  },
+  "social_ads": {
+   "status": "verified",
+   "reason": "",
+   "rows": 364,
+   "last_date": "2026-11-29"
+  },
+  "crm_leads": {
+   "status": "verified",
+   "reason": "",
+   "rows": 2343,
+   "last_date": "2026-11-29"
+  }
+ },
+ "campaigns": [
+  {
+   "platform": "search",
+   "campaign": "brand",
+   "spend": 58.93,
+   "clicks": 58,
+   "impressions": 1390,
+   "leads": 15,
+   "won": 11,
+   "revenue": 1157.89,
+   "cpl": 3.93,
+   "roas": 19.65
+  },
+  {
+   "platform": "search",
+   "campaign": "ebikes",
+   "spend": 470.88,
+   "clicks": 389,
+   "impressions": 7954,
+   "leads": 15,
+   "won": 8,
+   "revenue": 876.59,
+   "cpl": 31.39,
+   "roas": 1.86
+  },
+  {
+   "platform": "search",
+   "campaign": "repairs",
+   "spend": 83.07,
+   "clicks": 85,
+   "impressions": 1921,
+   "leads": 17,
+   "won": 10,
+   "revenue": 1075.87,
+   "cpl": 4.89,
+   "roas": 12.95
+  },
+  {
+   "platform": "social",
+   "campaign": "lookalike",
+   "spend": 230.27,
+   "clicks": 480,
+   "impressions": 29422,
+   "leads": 9,
+   "won": 6,
+   "revenue": 718.56,
+   "cpl": 25.59,
+   "roas": 3.12
+  },
+  {
+   "platform": "social",
+   "campaign": "spring-sale",
+   "spend": 231.58,
+   "clicks": 444,
+   "impressions": 35786,
+   "leads": 16,
+   "won": 11,
+   "revenue": 1066.14,
+   "cpl": 14.47,
+   "roas": 4.6
+  }
+ ],
+ "totals": {
+  "spend": 1074.73,
+  "clicks": 1456,
+  "leads": 72,
+  "revenue": 4895.05,
+  "unattributed_leads": 23,
+  "unattributed_revenue": 1178.54,
+  "cpl": 14.93,
+  "roas": 4.55
+ },
+ "unknown_because": {},
+ "verified": true
+}
