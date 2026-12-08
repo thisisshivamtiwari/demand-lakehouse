@@ -1,0 +1,10 @@
+- source: search
+  what: invisalign budget up for the open evening
+  start: 2026-11-23
+  end: 2026-11-29
+  size: +40%
+- source: unattributed
+  what: referral cards handed out at the open evening
+  start: 2026-11-26
+  end: 2026-11-26
+  # no size

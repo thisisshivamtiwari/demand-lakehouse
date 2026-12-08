@@ -1,0 +1,10 @@
+- source: social
+  what: Black Friday push, big
+  start: 2026-11-27
+  end: 2026-11-29
+  # "big" is not a size
+- source: search
+  what: brand campaign off over the holiday
+  start: 2026-12-20
+  end: 2026-12-27
+  size: -100%

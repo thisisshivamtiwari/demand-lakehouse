@@ -20,6 +20,20 @@
 | social | retargeting | 160.75 | 270 | 14 | 4 | 1,318.98 | 11.48 | 8.21 |
 | social | summer-video | 308.88 | 620 | 7 | 3 | 1,464.24 | 44.13 | 4.74 |
 
+### Next week's leads (2026-11-23 to 2026-11-29), amazon/chronos-3-small (CPU); plan NOT applied: text encoder Qwen/Qwen3-Embedding-0.6B (1.2 GB) is not downloaded yet; plan statements cannot be read
+
+| Source | Last week | Forecast (median) | 10-90% band | Plan statements | Unsized items |
+|---|---|---|---|---|---|
+| search | 48 | 35 | 14 to 59 | 0 | 0 |
+| social | 21 | 35 | 14 to 56 | 0 | 1 |
+| unattributed | 10 | 14 | 0 to 21 | 0 | 0 |
+| **all** | 79 | 84 | | | 1 |
+
+Plan items:
+
+- search: search ads paused while the landing pages are rebuilt (2026-11-25 to 2026-11-27, -65%): **sized**. used as a text statement; NOT applied: text encoder Qwen/Qwen3-Embedding-0.6B (1.2 GB) is not downloaded yet; plan statements cannot be read
+- social: weekend video push (2026-11-28 to 2026-11-29, no size): **unsized**. no size given, so the forecast ignores this item. Give the change in this source's leads while it runs, e.g. size: -65% or +80%, and it will be used.
+
 ## clinic — week 2026-11-16 to 2026-11-22
 
 | Source | Status | Detail |
@@ -40,6 +54,20 @@
 | social | before-after | 171.61 | 317 | 5 | 3 | 713.32 | 34.32 | 4.16 |
 | social | new-patient-offer | 133.63 | 246 | 13 | 7 | 2,141.20 | 10.28 | 16.02 |
 
+### Next week's leads (2026-11-23 to 2026-11-29), amazon/chronos-3-small (CPU); plan NOT applied: text encoder Qwen/Qwen3-Embedding-0.6B (1.2 GB) is not downloaded yet; plan statements cannot be read
+
+| Source | Last week | Forecast (median) | 10-90% band | Plan statements | Unsized items |
+|---|---|---|---|---|---|
+| search | 51 | 56 | 28 to 89 | 0 | 0 |
+| social | 18 | 28 | 7 to 55 | 0 | 0 |
+| unattributed | 14 | 14 | 0 to 28 | 0 | 1 |
+| **all** | 83 | 98 | | | 1 |
+
+Plan items:
+
+- search: invisalign budget up for the open evening (2026-11-23 to 2026-11-29, +40%): **sized**. used as a text statement; NOT applied: text encoder Qwen/Qwen3-Embedding-0.6B (1.2 GB) is not downloaded yet; plan statements cannot be read
+- unattributed: referral cards handed out at the open evening (2026-11-26 to 2026-11-26, no size): **unsized**. no size given, so the forecast ignores this item. Give the change in this source's leads while it runs, e.g. size: -65% or +80%, and it will be used.
+
 ## shop — week 2026-11-16 to 2026-11-22
 
 | Source | Status | Detail |
@@ -59,3 +87,17 @@
 | search | repairs | 83.07 | 85 | 17 | 10 | 1,075.87 | 4.89 | 12.95 |
 | social | lookalike | 230.27 | 480 | 9 | 6 | 718.56 | 25.59 | 3.12 |
 | social | spring-sale | 231.58 | 444 | 16 | 11 | 1,066.14 | 14.47 | 4.6 |
+
+### Next week's leads (2026-11-23 to 2026-11-29), amazon/chronos-3-small (CPU); plan NOT applied: text encoder Qwen/Qwen3-Embedding-0.6B (1.2 GB) is not downloaded yet; plan statements cannot be read
+
+| Source | Last week | Forecast (median) | 10-90% band | Plan statements | Unsized items |
+|---|---|---|---|---|---|
+| search | 47 | 44 | 21 to 72 | 0 | 0 |
+| social | 25 | 28 | 9 to 56 | 0 | 1 |
+| unattributed | 23 | 21 | 7 to 35 | 0 | 0 |
+| **all** | 95 | 93 | | | 1 |
+
+Plan items:
+
+- social: Black Friday push, big (2026-11-27 to 2026-11-29, no size): **unsized**. no size given, so the forecast ignores this item. Give the change in this source's leads while it runs, e.g. size: -65% or +80%, and it will be used.
+- search: brand campaign off over the holiday (2026-12-20 to 2026-12-27, -100%): **outside_window**. not in the forecast week 2026-11-23 to 2026-11-29; ignored

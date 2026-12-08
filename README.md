@@ -221,6 +221,32 @@ Per export state (hotel; the clinic and shop rows are the same pattern, see `res
 | mean of the last 4 weeks | 27.7% | 28.7% | 24.8% | 27.6% |
 | last week's ROAS x this week's spend | 22.9% | 24.0% | 17.1% | 22.4% |
 | 4-week ROAS x this week's spend | 16.3% | 15.8% | 16.3% | 16.1% |
+
+**Next week's leads with the plan as input** (amazon/chronos-3-small on CPU, 0.6 s for the three businesses' nine series; reporting week 2026-11-16, forecast week 2026-11-23 on):
+
+| Business | Last week's leads | Forecast (median) | 10-90% band (approx.) | Plan items: sized / unsized / other |
+|---|---|---|---|---|
+| hotel | 79 | 84 | 28 to 136 | 1 / 1 / 0 |
+| clinic | 83 | 98 | 35 to 172 | 1 / 1 / 0 |
+| shop | 95 | 93 | 37 to 163 | 0 / 1 / 1 |
+
+Plan items in the sample plans (`data/marketing/plans/`):
+
+- hotel, search: search ads paused while the landing pages are rebuilt (2026-11-25 to 2026-11-27, -65%): **sized**
+- hotel, social: weekend video push (2026-11-28 to 2026-11-29, no size): **unsized**
+- clinic, search: invisalign budget up for the open evening (2026-11-23 to 2026-11-29, +40%): **sized**
+- clinic, unattributed: referral cards handed out at the open evening (2026-11-26 to 2026-11-26, no size): **unsized**
+- shop, social: Black Friday push, big (2026-11-27 to 2026-11-29, no size): **unsized**
+- shop, search: brand campaign off over the holiday (2026-12-20 to 2026-12-27, -100%): **outside_window**
+
+**No-plan backtest** (45 windows: 3 businesses x 3 sources x 5 weekly origins, 7 days ahead; daily leads are small counts, so the week total is the figure the report uses):
+
+| Method | WAPE, daily | WAPE, week total | Bias | 10-90% band held (days) | search | social | unattributed |
+|---|---|---|---|---|---|---|---|
+| chronos3 | 45.6% | 20.8% | -1.1% | 88.6% | 36.0% | 52.9% | 60.9% |
+| seasonal_mean4 | 51.2% | 26.4% | 7.9% | - | 42.1% | 58.6% | 65.4% |
+
+**Plan test**: not run yet (text encoder Qwen/Qwen3-Embedding-0.6B (1.2 GB) is not downloaded yet; plan statements cannot be read); the rule is tested without the model in CI.
 <!-- marketing:end -->
 
 What the fault suite says: a plain pipeline (read what is there, coerce what does not parse, sum) never crashes
@@ -233,6 +259,27 @@ number gets a decision.
 
 The backtest is on synthetic data where leads are drawn from clicks, so spend-aware methods were expected to win and
 they do; the point of the backtest is the harness (no peeking past the origin, tested), not the ranking.
+
+
+### Next week's leads, with the media plan as input (8 Dec 2026)
+
+Every Monday report ends with a question the numbers cannot answer alone: what do we expect next week, given what we
+have planned? `forecast.py` forecasts leads per source (search, social, unattributed) 7 days ahead from the verified
+CRM export with `amazon/chronos-3-small` on CPU, and takes the plan as input. A plan is a YAML list of items
+(`data/marketing/plans/`): a source, what happens, start and end dates, and a **size** (the change in that source's
+leads while it runs, e.g. `-65%`). A sized item becomes a Chronos-3 text statement built here, deterministically
+(`plan.py`): the steps it covers and its height as a percentage of the recent level, in the sentence form the model
+reads. No LLM translator, no API call, no guessed height.
+
+The rule comes from the AI Lab experiment of 7 Dec 2026
+([ai-lab/2026-12-07-chronos3-text-steering](https://github.com/thisisshivamtiwari/ai-lab/tree/main/2026-12-07-chronos3-text-steering)):
+a sentence with a size in it ("ads paused, about two thirds of enquiries") moved the forecast to within a few
+enquiries of the truth, but a sentence without one ("well above normal") made the LLM translator invent a height,
+about a third of the real lift, with the same narrow band and nothing in the output saying so. So here **a plan item
+without a size is reported as `unsized` and left out of the forecast**, next to the forecast, where the person who
+wrote the plan can see it and add the number. Items outside the forecast week or with an unknown source are listed
+too. Without the model installed (`uv sync --group forecast`), the seasonal-mean fallback forecasts with no band and
+says in its method line that the plan was not used.
 
 Sample reports for all three businesses: [docs/marketing-reports.md](docs/marketing-reports.md).
 
@@ -251,7 +298,10 @@ uv run python -m demand_lakehouse demo            # paced walk-through of the re
 uv run python -m demand_lakehouse.marketing synth    # synthetic exports for the hotel, clinic and shop (data/marketing/)
 uv run python -m demand_lakehouse.marketing report hotel 2026-11-16   # one weekly report, printed as markdown
 uv run python -m demand_lakehouse.marketing all      # fault suite + backtest + sample reports -> results/, README, docs/
-uv run python -m demand_lakehouse.marketing ci       # gate: 0 wrong figures, 0 crashes, results reproduce (no Spark)
+uv run python -m demand_lakehouse.marketing ci       # gate: 0 wrong figures, 0 crashes, results reproduce, plan rules hold (no Spark, no model)
+uv sync --group forecast                             # + chronos-forecasting[text] (torch; weights download on first use, ~1.5 GB)
+uv run python -m demand_lakehouse.marketing forecast hotel 2026-11-16   # next week's leads per source with data/marketing/plans/hotel.yaml
+uv run python -m demand_lakehouse.marketing forecast-eval               # no-plan backtest + plan test -> results/marketing_forecast.json, README
 uv run pytest -q
 ```
 
@@ -280,6 +330,11 @@ and the chosen target variant.
 - Marketing module: synthetic exports only, last-touch attribution by lead date (no view-through, no multi-touch, no
   lag between lead and sale), one week at a time, and a stale export is judged only by its last date. The honest
   report cannot tell a renamed column from a removed one; both are "failed", and a person decides.
+- Lead forecast: one model size, CPU, synthetic series with no real pauses or promotions, so the plan test's truth is
+  the actuals scaled by the item's factor. A sized item is a single level shift per source; a plan with two items on
+  the same source in the same week gets two statements and I have not tested how the model combines them. The week
+  band adds daily quantiles, which overstates it. The size still has to come from a person: the module checks that
+  it is there, not that it is right.
 
 ## Next steps
 

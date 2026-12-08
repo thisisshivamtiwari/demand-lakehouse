@@ -80,7 +80,81 @@ def render(results: Path) -> str:
     for m, label in METHOD.items():
         cells = [_pct(bt["methods"][b][m]["wape"]) for b in bt["series"]]
         parts.append(f"| {label} | " + " | ".join(cells) + f" | {_pct(bt['pooled_wape'][m])} |")
+    parts += forecast_block(results)
     return "\n".join(parts)
+
+
+def forecast_block(results: Path) -> list[str]:
+    """Next-week lead forecast: sample forecasts with the plan, the no-plan backtest and the plan test."""
+    path = results / "marketing_forecast.json"
+    if not path.exists():
+        return []
+    fc = json.loads(path.read_text())
+    bt, pt = fc["backtest"], fc["plan_test"]
+    parts = [
+        "",
+        f"**Next week's leads with the plan as input** ({fc['model']} on CPU, {fc['sample_forecast_seconds']} s for the "
+        f"three businesses' nine series; reporting week {fc['reporting_week']}, forecast week "
+        f"{next(iter(fc['samples'].values()))['forecast_week']['start']} on):",
+        "",
+        "| Business | Last week's leads | Forecast (median) | 10-90% band (approx.) | Plan items: sized / unsized / other |",
+        "|---|---|---|---|---|",
+    ]
+    for b, s in fc["samples"].items():
+        q10 = sum(x["week_q10"] for x in s["sources"].values())
+        q90 = sum(x["week_q90"] for x in s["sources"].values())
+        st = [i["status"] for i in s["plan_items"]]
+        counts = f"{st.count('sized')} / {st.count('unsized')} / {len(st) - st.count('sized') - st.count('unsized')}"
+        parts.append(
+            f"| {b} | {s['totals']['last_week_actual']} | {s['totals']['leads']:.0f} | {q10:.0f} to {q90:.0f} | {counts} |"
+        )
+    parts += ["", "Plan items in the sample plans (`data/marketing/plans/`):", ""]
+    for b, s in fc["samples"].items():
+        for i in s["plan_items"]:
+            parts.append(
+                f"- {b}, {i['source']}: {i['what']} ({i['start']} to {i['end']}, {i['size'] or 'no size'}): **{i['status']}**"
+            )
+    parts += [
+        "",
+        f"**No-plan backtest** ({bt['windows']} windows: 3 businesses x 3 sources x {len(bt['origins'])} weekly origins, "
+        "7 days ahead; daily leads are small counts, so the week total is the figure the report uses):",
+        "",
+        "| Method | WAPE, daily | WAPE, week total | Bias | 10-90% band held (days) | search | social | unattributed |",
+        "|---|---|---|---|---|---|---|---|",
+    ]
+    for m, d in bt["by_method"].items():
+        cov = _pct(d["band_coverage"]) if "band_coverage" in d else "-"
+        srcs = " | ".join(_pct(bt["by_source"][s][m]) for s in ("search", "social", "unattributed"))
+        parts.append(f"| {m} | {_pct(d['wape'])} | {_pct(d['wape_week_total'])} | {_pct(d['bias'])} | {cov} | {srcs} |")
+    if not pt.get("events"):
+        parts += [
+            "",
+            f"**Plan test**: not run yet ({pt.get('reason', 'no model run')}); the rule is tested without the model in CI.",
+        ]
+        return parts
+    parts += [
+        "",
+        f"**Plan test** (forecast week {pt['forecast_week']}; the truth is the actual leads on the event days times the "
+        "factor, because the synthetic exports contain no real pauses or promotions; 3 businesses, scored on the "
+        "event days only):",
+        "",
+        "| Event | Condition | Mean abs. error per day | 10-90% band held | Band width | Forecast total | Truth total |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    label = {"no_plan": "no plan", "sized": "plan item with a size", "unsized": "plan item without a size (flagged)"}
+    for ev, e in pt["events"].items():
+        name = f"{e['source']} {ev} {e['start'][5:]} to {e['end'][5:]} ({e['size']})"
+        for cond in ("no_plan", "sized", "unsized"):
+            c = e["conditions"][cond]
+            parts.append(
+                f"| {name if cond == 'no_plan' else ''} | {label[cond]} | {c['mae_per_day']} | {_pct(c['band_coverage'])} | "
+                f"{c['band_width']} | {c['median_total']:.0f} | {c['truth_total']:.0f} |"
+            )
+    flagged = ", ".join(f"{ev}: {e['unsized_flagged']}/{e['businesses']}" for ev, e in pt["events"].items())
+    moved = max(e["unsized_max_median_change"] for e in pt["events"].values())
+    parts.append("")
+    parts.append(f"Unsized items flagged ({flagged}); largest change they made to any day's median: {moved}.")
+    return parts
 
 
 def write(results: Path, readme: Path) -> None:

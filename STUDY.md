@@ -158,3 +158,53 @@ for last week's revenue; expected on synthetic data where leads come from clicks
    It ignores view-through, multi-touch, and the lag between lead and sale; the README says so.
 5. *What would you add first for a real client?* Per-campaign coverage (days present in the week), a sale-date
    view of revenue beside the lead-date one, and a diff against last week's report so changes are explained.
+
+## 9. Addendum (8 Dec 2026): next week's leads with the plan as input
+
+**Problem.** The weekly report should say what to expect next week, and the plan changes that: ads paused for three
+days, a promotion at the weekend. A forecast that ignores the plan is wrong on exactly the days the client cares
+about; a forecast that takes a vague sentence and invents a size is wrong and looks confident.
+
+**Design choices.**
+- `amazon/chronos-3-small` on CPU, 7 days ahead per source, from the verified CRM only. If the CRM export is stale,
+  failed or missing, the forecast is unknown like every other CRM figure; no series, no number.
+- The plan is data, not prose: source, dates, size. A sized item is turned into a Chronos-3 `Statement` by
+  `plan.statement`, using the sentence grammar the model's own reply reader parses ("a temporary negative level
+  shift, occurring at 2 steps into the forecast window, returning to the previous baseline 5 steps into the forecast
+  window, with a height about 65% of its recent level") and the same referents (`last`, `recent` = median of the
+  last max(8, n/8) days). No LLM in the loop: the AI Lab experiment of 7 Dec showed the translator fills in a
+  height when the text has none, so the only place a height can come from here is the plan.
+- An item without a size is `unsized`: listed with the forecast, with the fix in the reason, and left out. The
+  gate replays this rule in CI without the model: every unsized item has no statement, and in the plan test the
+  unsized condition changed no day's median.
+- Model optional (`uv sync --group forecast`), so CI stays torch-free; the fallback forecaster says in its method
+  line that it has no band and did not use the plan, rather than silently dropping both.
+
+**Results** (`results/marketing_forecast.json`; README tables): see the README's "Next week's leads" block for the
+no-plan backtest (Chronos-3 vs the mean of the last four same weekdays, 45 windows) and the plan test (a sized
+search pause and a sized social promotion against a scaled truth, with the unsized condition identical to no plan).
+
+**Failure modes I saw.**
+- The first run of the statement builder put the value hint at `recent x factor`; the library reads a percentage
+  statement as `last + change x recent`. The two differ when the last day is far from the recent median. Matched
+  the library's reading and tested it.
+- A size of `0%` parsed as "no size" because the regex demanded a sign; it is now a sized no-op with no statement.
+- The seasonal-mean fallback's same-weekday indexing was off by one week in the first draft; a Monday-10/other-1
+  fixture caught it.
+- The truth in the plan test is made by scaling the actuals, so the sized condition is partly scored against the
+  factor it was given. The honest reading of that table is "the statement moves the forecast by about what it was
+  told, on the right days", not "the model predicts promotions".
+
+**Interview questions.**
+1. *Why not let an LLM translate the plan text?* It did in the lab: with a size it was right, without one it
+   invented a height and the band did not widen. A report cannot carry a number nobody gave it.
+2. *Why a statement per item instead of a future covariate like planned spend?* Spend is a fine covariate when the
+   plan is a budget; a pause or a promotion is an event with a size in leads, which is what the client knows. Both
+   could be used; the statement path needed no retraining and no spend-to-leads model.
+3. *What does the band mean for the week total?* Not much: daily quantiles were summed. A proper week band needs
+   samples or the model's aggregation mode, which does not support text.
+4. *What happens if two items hit the same source in the same week?* Two statements go in; I have not measured how
+   the model combines them. It is in the limitations, and the test plans avoid it.
+5. *Is Chronos-3 better than the naive forecaster here?* On synthetic series with a weekly pattern and mild
+   seasonality the no-plan backtest answers that (README table); the plan test is where the model earns its place,
+   because the naive forecaster cannot take a plan at all.

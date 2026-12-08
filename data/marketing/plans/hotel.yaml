@@ -1,0 +1,11 @@
+# Next week's plan for the made-up hotel. Dates are the week after the reporting week (2026-11-23 to 2026-11-29).
+- source: search
+  what: search ads paused while the landing pages are rebuilt
+  start: 2026-11-25
+  end: 2026-11-27
+  size: -65%
+- source: social
+  what: weekend video push
+  start: 2026-11-28
+  end: 2026-11-29
+  # no size: this item will be reported as unsized and left out of the forecast

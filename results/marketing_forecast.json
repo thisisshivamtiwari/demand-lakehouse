@@ -1,0 +1,672 @@
+{
+ "model": "amazon/chronos-3-small",
+ "load_seconds": 3.6,
+ "sample_forecast_seconds": 0.6,
+ "reporting_week": "2026-11-16",
+ "samples": {
+  "hotel": {
+   "business": "hotel",
+   "forecast_week": {
+    "start": "2026-11-23",
+    "end": "2026-11-29"
+   },
+   "method": "amazon/chronos-3-small (CPU); plan NOT applied: text encoder Qwen/Qwen3-Embedding-0.6B (1.2 GB) is not downloaded yet; plan statements cannot be read",
+   "plan_applied": false,
+   "band": "10-90% of the model's daily quantiles; week sums add the daily quantiles, so the week band is approximate",
+   "plan_file": "hotel.yaml",
+   "plan_items": [
+    {
+     "source": "search",
+     "what": "search ads paused while the landing pages are rebuilt",
+     "start": "2026-11-25",
+     "end": "2026-11-27",
+     "size": "-65%",
+     "status": "sized",
+     "reason": "used as a text statement; NOT applied: text encoder Qwen/Qwen3-Embedding-0.6B (1.2 GB) is not downloaded yet; plan statements cannot be read",
+     "factor": 0.35,
+     "steps": [
+      2,
+      4
+     ],
+     "statement": "a temporary negative level shift, occurring at 2 steps into the forecast window, returning to the previous baseline 5 steps into the forecast window, with a height about 65% of its recent level."
+    },
+    {
+     "source": "social",
+     "what": "weekend video push",
+     "start": "2026-11-28",
+     "end": "2026-11-29",
+     "size": null,
+     "status": "unsized",
+     "reason": "no size given, so the forecast ignores this item. Give the change in this source's leads while it runs, e.g. size: -65% or +80%, and it will be used.",
+     "factor": null,
+     "steps": null,
+     "statement": null
+    }
+   ],
+   "sources": {
+    "search": {
+     "status": "forecast",
+     "plan_statements": 0,
+     "unsized_items": 0,
+     "week_median": 35.0,
+     "week_q10": 14.0,
+     "week_q90": 59.0,
+     "last_week_actual": 48,
+     "days": [
+      {
+       "date": "2026-11-23",
+       "median": 5.0,
+       "q10": 2.0,
+       "q90": 8.0
+      },
+      {
+       "date": "2026-11-24",
+       "median": 5.0,
+       "q10": 2.0,
+       "q90": 9.0
+      },
+      {
+       "date": "2026-11-25",
+       "median": 5.0,
+       "q10": 2.0,
+       "q90": 9.0
+      },
+      {
+       "date": "2026-11-26",
+       "median": 5.0,
+       "q10": 2.0,
+       "q90": 9.0
+      },
+      {
+       "date": "2026-11-27",
+       "median": 5.0,
+       "q10": 2.0,
+       "q90": 8.0
+      },
+      {
+       "date": "2026-11-28",
+       "median": 5.0,
+       "q10": 2.0,
+       "q90": 8.0
+      },
+      {
+       "date": "2026-11-29",
+       "median": 5.0,
+       "q10": 2.0,
+       "q90": 8.0
+      }
+     ]
+    },
+    "social": {
+     "status": "forecast",
+     "plan_statements": 0,
+     "unsized_items": 1,
+     "week_median": 35.0,
+     "week_q10": 14.0,
+     "week_q90": 56.0,
+     "last_week_actual": 21,
+     "days": [
+      {
+       "date": "2026-11-23",
+       "median": 5.0,
+       "q10": 2.0,
+       "q90": 8.0
+      },
+      {
+       "date": "2026-11-24",
+       "median": 5.0,
+       "q10": 2.0,
+       "q90": 8.0
+      },
+      {
+       "date": "2026-11-25",
+       "median": 5.0,
+       "q10": 2.0,
+       "q90": 8.0
+      },
+      {
+       "date": "2026-11-26",
+       "median": 5.0,
+       "q10": 2.0,
+       "q90": 8.0
+      },
+      {
+       "date": "2026-11-27",
+       "median": 5.0,
+       "q10": 2.0,
+       "q90": 8.0
+      },
+      {
+       "date": "2026-11-28",
+       "median": 5.0,
+       "q10": 2.0,
+       "q90": 8.0
+      },
+      {
+       "date": "2026-11-29",
+       "median": 5.0,
+       "q10": 2.0,
+       "q90": 8.0
+      }
+     ]
+    },
+    "unattributed": {
+     "status": "forecast",
+     "plan_statements": 0,
+     "unsized_items": 0,
+     "week_median": 14.0,
+     "week_q10": 0.0,
+     "week_q90": 21.0,
+     "last_week_actual": 10,
+     "days": [
+      {
+       "date": "2026-11-23",
+       "median": 2.0,
+       "q10": 0.0,
+       "q90": 3.0
+      },
+      {
+       "date": "2026-11-24",
+       "median": 2.0,
+       "q10": 0.0,
+       "q90": 3.0
+      },
+      {
+       "date": "2026-11-25",
+       "median": 2.0,
+       "q10": 0.0,
+       "q90": 3.0
+      },
+      {
+       "date": "2026-11-26",
+       "median": 2.0,
+       "q10": 0.0,
+       "q90": 3.0
+      },
+      {
+       "date": "2026-11-27",
+       "median": 2.0,
+       "q10": 0.0,
+       "q90": 3.0
+      },
+      {
+       "date": "2026-11-28",
+       "median": 2.0,
+       "q10": 0.0,
+       "q90": 3.0
+      },
+      {
+       "date": "2026-11-29",
+       "median": 2.0,
+       "q10": 0.0,
+       "q90": 3.0
+      }
+     ]
+    }
+   },
+   "totals": {
+    "leads": 84.0,
+    "last_week_actual": 79,
+    "unsized_items": 1,
+    "invalid_items": 0
+   },
+   "unknown_because": {}
+  },
+  "clinic": {
+   "business": "clinic",
+   "forecast_week": {
+    "start": "2026-11-23",
+    "end": "2026-11-29"
+   },
+   "method": "amazon/chronos-3-small (CPU); plan NOT applied: text encoder Qwen/Qwen3-Embedding-0.6B (1.2 GB) is not downloaded yet; plan statements cannot be read",
+   "plan_applied": false,
+   "band": "10-90% of the model's daily quantiles; week sums add the daily quantiles, so the week band is approximate",
+   "plan_file": "clinic.yaml",
+   "plan_items": [
+    {
+     "source": "search",
+     "what": "invisalign budget up for the open evening",
+     "start": "2026-11-23",
+     "end": "2026-11-29",
+     "size": "+40%",
+     "status": "sized",
+     "reason": "used as a text statement; NOT applied: text encoder Qwen/Qwen3-Embedding-0.6B (1.2 GB) is not downloaded yet; plan statements cannot be read",
+     "factor": 1.4,
+     "steps": [
+      0,
+      6
+     ],
+     "statement": "a lasting positive level shift, occurring at 0 steps into the forecast window, with a height about 40% of its recent level."
+    },
+    {
+     "source": "unattributed",
+     "what": "referral cards handed out at the open evening",
+     "start": "2026-11-26",
+     "end": "2026-11-26",
+     "size": null,
+     "status": "unsized",
+     "reason": "no size given, so the forecast ignores this item. Give the change in this source's leads while it runs, e.g. size: -65% or +80%, and it will be used.",
+     "factor": null,
+     "steps": null,
+     "statement": null
+    }
+   ],
+   "sources": {
+    "search": {
+     "status": "forecast",
+     "plan_statements": 0,
+     "unsized_items": 0,
+     "week_median": 56.0,
+     "week_q10": 28.0,
+     "week_q90": 89.0,
+     "last_week_actual": 51,
+     "days": [
+      {
+       "date": "2026-11-23",
+       "median": 8.0,
+       "q10": 4.0,
+       "q90": 12.0
+      },
+      {
+       "date": "2026-11-24",
+       "median": 8.0,
+       "q10": 4.0,
+       "q90": 12.0
+      },
+      {
+       "date": "2026-11-25",
+       "median": 8.0,
+       "q10": 4.0,
+       "q90": 13.0
+      },
+      {
+       "date": "2026-11-26",
+       "median": 8.0,
+       "q10": 4.0,
+       "q90": 13.0
+      },
+      {
+       "date": "2026-11-27",
+       "median": 8.0,
+       "q10": 4.0,
+       "q90": 13.0
+      },
+      {
+       "date": "2026-11-28",
+       "median": 8.0,
+       "q10": 4.0,
+       "q90": 13.0
+      },
+      {
+       "date": "2026-11-29",
+       "median": 8.0,
+       "q10": 4.0,
+       "q90": 13.0
+      }
+     ]
+    },
+    "social": {
+     "status": "forecast",
+     "plan_statements": 0,
+     "unsized_items": 0,
+     "week_median": 28.0,
+     "week_q10": 7.0,
+     "week_q90": 55.0,
+     "last_week_actual": 18,
+     "days": [
+      {
+       "date": "2026-11-23",
+       "median": 4.0,
+       "q10": 1.0,
+       "q90": 7.0
+      },
+      {
+       "date": "2026-11-24",
+       "median": 4.0,
+       "q10": 1.0,
+       "q90": 8.0
+      },
+      {
+       "date": "2026-11-25",
+       "median": 4.0,
+       "q10": 1.0,
+       "q90": 8.0
+      },
+      {
+       "date": "2026-11-26",
+       "median": 4.0,
+       "q10": 1.0,
+       "q90": 8.0
+      },
+      {
+       "date": "2026-11-27",
+       "median": 4.0,
+       "q10": 1.0,
+       "q90": 8.0
+      },
+      {
+       "date": "2026-11-28",
+       "median": 4.0,
+       "q10": 1.0,
+       "q90": 8.0
+      },
+      {
+       "date": "2026-11-29",
+       "median": 4.0,
+       "q10": 1.0,
+       "q90": 8.0
+      }
+     ]
+    },
+    "unattributed": {
+     "status": "forecast",
+     "plan_statements": 0,
+     "unsized_items": 1,
+     "week_median": 14.0,
+     "week_q10": 0.0,
+     "week_q90": 28.0,
+     "last_week_actual": 14,
+     "days": [
+      {
+       "date": "2026-11-23",
+       "median": 2.0,
+       "q10": 0.0,
+       "q90": 4.0
+      },
+      {
+       "date": "2026-11-24",
+       "median": 2.0,
+       "q10": 0.0,
+       "q90": 4.0
+      },
+      {
+       "date": "2026-11-25",
+       "median": 2.0,
+       "q10": 0.0,
+       "q90": 4.0
+      },
+      {
+       "date": "2026-11-26",
+       "median": 2.0,
+       "q10": 0.0,
+       "q90": 4.0
+      },
+      {
+       "date": "2026-11-27",
+       "median": 2.0,
+       "q10": 0.0,
+       "q90": 4.0
+      },
+      {
+       "date": "2026-11-28",
+       "median": 2.0,
+       "q10": 0.0,
+       "q90": 4.0
+      },
+      {
+       "date": "2026-11-29",
+       "median": 2.0,
+       "q10": 0.0,
+       "q90": 4.0
+      }
+     ]
+    }
+   },
+   "totals": {
+    "leads": 98.0,
+    "last_week_actual": 83,
+    "unsized_items": 1,
+    "invalid_items": 0
+   },
+   "unknown_because": {}
+  },
+  "shop": {
+   "business": "shop",
+   "forecast_week": {
+    "start": "2026-11-23",
+    "end": "2026-11-29"
+   },
+   "method": "amazon/chronos-3-small (CPU); plan NOT applied: text encoder Qwen/Qwen3-Embedding-0.6B (1.2 GB) is not downloaded yet; plan statements cannot be read",
+   "plan_applied": false,
+   "band": "10-90% of the model's daily quantiles; week sums add the daily quantiles, so the week band is approximate",
+   "plan_file": "shop.yaml",
+   "plan_items": [
+    {
+     "source": "social",
+     "what": "Black Friday push, big",
+     "start": "2026-11-27",
+     "end": "2026-11-29",
+     "size": null,
+     "status": "unsized",
+     "reason": "no size given, so the forecast ignores this item. Give the change in this source's leads while it runs, e.g. size: -65% or +80%, and it will be used.",
+     "factor": null,
+     "steps": null,
+     "statement": null
+    },
+    {
+     "source": "search",
+     "what": "brand campaign off over the holiday",
+     "start": "2026-12-20",
+     "end": "2026-12-27",
+     "size": "-100%",
+     "status": "outside_window",
+     "reason": "not in the forecast week 2026-11-23 to 2026-11-29; ignored",
+     "factor": null,
+     "steps": null,
+     "statement": null
+    }
+   ],
+   "sources": {
+    "search": {
+     "status": "forecast",
+     "plan_statements": 0,
+     "unsized_items": 0,
+     "week_median": 44.0,
+     "week_q10": 21.0,
+     "week_q90": 72.0,
+     "last_week_actual": 47,
+     "days": [
+      {
+       "date": "2026-11-23",
+       "median": 6.0,
+       "q10": 3.0,
+       "q90": 10.0
+      },
+      {
+       "date": "2026-11-24",
+       "median": 6.0,
+       "q10": 3.0,
+       "q90": 10.0
+      },
+      {
+       "date": "2026-11-25",
+       "median": 6.0,
+       "q10": 3.0,
+       "q90": 10.0
+      },
+      {
+       "date": "2026-11-26",
+       "median": 6.0,
+       "q10": 3.0,
+       "q90": 10.0
+      },
+      {
+       "date": "2026-11-27",
+       "median": 7.0,
+       "q10": 3.0,
+       "q90": 11.0
+      },
+      {
+       "date": "2026-11-28",
+       "median": 7.0,
+       "q10": 3.0,
+       "q90": 11.0
+      },
+      {
+       "date": "2026-11-29",
+       "median": 6.0,
+       "q10": 3.0,
+       "q90": 10.0
+      }
+     ]
+    },
+    "social": {
+     "status": "forecast",
+     "plan_statements": 0,
+     "unsized_items": 1,
+     "week_median": 28.0,
+     "week_q10": 9.0,
+     "week_q90": 56.0,
+     "last_week_actual": 25,
+     "days": [
+      {
+       "date": "2026-11-23",
+       "median": 4.0,
+       "q10": 1.0,
+       "q90": 8.0
+      },
+      {
+       "date": "2026-11-24",
+       "median": 4.0,
+       "q10": 1.0,
+       "q90": 8.0
+      },
+      {
+       "date": "2026-11-25",
+       "median": 4.0,
+       "q10": 1.0,
+       "q90": 8.0
+      },
+      {
+       "date": "2026-11-26",
+       "median": 4.0,
+       "q10": 1.0,
+       "q90": 8.0
+      },
+      {
+       "date": "2026-11-27",
+       "median": 4.0,
+       "q10": 1.0,
+       "q90": 8.0
+      },
+      {
+       "date": "2026-11-28",
+       "median": 4.0,
+       "q10": 2.0,
+       "q90": 8.0
+      },
+      {
+       "date": "2026-11-29",
+       "median": 4.0,
+       "q10": 2.0,
+       "q90": 8.0
+      }
+     ]
+    },
+    "unattributed": {
+     "status": "forecast",
+     "plan_statements": 0,
+     "unsized_items": 0,
+     "week_median": 21.0,
+     "week_q10": 7.0,
+     "week_q90": 35.0,
+     "last_week_actual": 23,
+     "days": [
+      {
+       "date": "2026-11-23",
+       "median": 3.0,
+       "q10": 1.0,
+       "q90": 5.0
+      },
+      {
+       "date": "2026-11-24",
+       "median": 3.0,
+       "q10": 1.0,
+       "q90": 5.0
+      },
+      {
+       "date": "2026-11-25",
+       "median": 3.0,
+       "q10": 1.0,
+       "q90": 5.0
+      },
+      {
+       "date": "2026-11-26",
+       "median": 3.0,
+       "q10": 1.0,
+       "q90": 5.0
+      },
+      {
+       "date": "2026-11-27",
+       "median": 3.0,
+       "q10": 1.0,
+       "q90": 5.0
+      },
+      {
+       "date": "2026-11-28",
+       "median": 3.0,
+       "q10": 1.0,
+       "q90": 5.0
+      },
+      {
+       "date": "2026-11-29",
+       "median": 3.0,
+       "q10": 1.0,
+       "q90": 5.0
+      }
+     ]
+    }
+   },
+   "totals": {
+    "leads": 93.0,
+    "last_week_actual": 95,
+    "unsized_items": 1,
+    "invalid_items": 0
+   },
+   "unknown_because": {}
+  }
+ },
+ "backtest": {
+  "windows": 45,
+  "origins": [
+   "2026-10-19",
+   "2026-10-26",
+   "2026-11-02",
+   "2026-11-09",
+   "2026-11-16"
+  ],
+  "seconds": 1.9,
+  "by_method": {
+   "chronos3": {
+    "wape": 0.4555,
+    "wape_week_total": 0.2084,
+    "bias": -0.0107,
+    "band_coverage": 0.886
+   },
+   "seasonal_mean4": {
+    "wape": 0.5124,
+    "wape_week_total": 0.2644,
+    "bias": 0.0787
+   }
+  },
+  "by_source": {
+   "search": {
+    "chronos3": 0.3601,
+    "seasonal_mean4": 0.4208
+   },
+   "social": {
+    "chronos3": 0.5291,
+    "seasonal_mean4": 0.5861
+   },
+   "unattributed": {
+    "chronos3": 0.6091,
+    "seasonal_mean4": 0.6536
+   }
+  }
+ },
+ "plan_test": {
+  "status": "not run",
+  "reason": "text encoder Qwen/Qwen3-Embedding-0.6B (1.2 GB) is not downloaded yet; plan statements cannot be read",
+  "events": {}
+ }
+}
