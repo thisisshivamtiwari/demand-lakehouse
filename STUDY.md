@@ -180,9 +180,17 @@ about; a forecast that takes a vague sentence and invents a size is wrong and lo
 - Model optional (`uv sync --group forecast`), so CI stays torch-free; the fallback forecaster says in its method
   line that it has no band and did not use the plan, rather than silently dropping both.
 
-**Results** (`results/marketing_forecast.json`; README tables): see the README's "Next week's leads" block for the
-no-plan backtest (Chronos-3 vs the mean of the last four same weekdays, 45 windows) and the plan test (a sized
-search pause and a sized social promotion against a scaled truth, with the unsized condition identical to no plan).
+**Results** (`results/marketing_forecast.json`; README tables):
+- No-plan backtest, 45 windows: week-total WAPE 20.8% for Chronos-3 vs 26.4% for the mean of the last four same
+  weekdays; the 10-90% band held on 88.6% of days.
+- Plan test, search pause (-65%, 3 days x 3 businesses): mean absolute error per day 4.0 with no plan, 1.33 with
+  the sized item; band held 44.4% -> 100%. Forecast total 58 -> 12 against a truth of 22.
+- Plan test, social promotion (+80%): the sized item made it worse, 3.22 -> 4.22 per day, band held 77.8% -> 33.3%.
+  Forecast total 39 -> 80 against a truth of 62.
+- In both events the model moved the median further than it was told: -79% for a -65% pause (58 -> 12) and +105%
+  for a +80% promotion (39 -> 80). The pause gained because the no-plan forecast was already high; the promotion lost
+  because the overshoot stacked on a baseline that was also high.
+- Unsized items: flagged 6/6, largest change to any day's median 0.0.
 
 **Failure modes I saw.**
 - The first run of the statement builder put the value hint at `recent x factor`; the library reads a percentage
@@ -192,8 +200,11 @@ search pause and a sized social promotion against a scaled truth, with the unsiz
 - The seasonal-mean fallback's same-weekday indexing was off by one week in the first draft; a Monday-10/other-1
   fixture caught it.
 - The truth in the plan test is made by scaling the actuals, so the sized condition is partly scored against the
-  factor it was given. The honest reading of that table is "the statement moves the forecast by about what it was
-  told, on the right days", not "the model predicts promotions".
+  factor it was given. Even so, the statement does not move the forecast by what it was told: it moved the right
+  days, but by about 1.2-1.3 times the size in both directions. A report that applies a plan item should show the
+  no-plan figure next to it until this is calibrated (e.g. scale the statement height by the backtested ratio).
+- The plan test could not run on the first night: the 1.2 GB text encoder would not download (~20 KB/s). The
+  forecast said "plan NOT applied" in its method line instead of quietly forecasting without the plan.
 
 **Interview questions.**
 1. *Why not let an LLM translate the plan text?* It did in the lab: with a size it was right, without one it
@@ -206,5 +217,7 @@ search pause and a sized social promotion against a scaled truth, with the unsiz
 4. *What happens if two items hit the same source in the same week?* Two statements go in; I have not measured how
    the model combines them. It is in the limitations, and the test plans avoid it.
 5. *Is Chronos-3 better than the naive forecaster here?* On synthetic series with a weekly pattern and mild
-   seasonality the no-plan backtest answers that (README table); the plan test is where the model earns its place,
-   because the naive forecaster cannot take a plan at all.
+   seasonality, yes: week-total WAPE 20.8% vs 26.4%. The plan test is mixed: the sized pause cut the error per day
+   from 4.0 to 1.33, the sized promotion raised it from 3.22 to 4.22, because the model over-moves by about a
+   quarter. The naive forecaster cannot take a plan at all, so the fair claim is "it can use a plan, and needs
+   calibrating before the number is trusted".

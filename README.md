@@ -222,12 +222,12 @@ Per export state (hotel; the clinic and shop rows are the same pattern, see `res
 | last week's ROAS x this week's spend | 22.9% | 24.0% | 17.1% | 22.4% |
 | 4-week ROAS x this week's spend | 16.3% | 15.8% | 16.3% | 16.1% |
 
-**Next week's leads with the plan as input** (amazon/chronos-3-small on CPU, 0.6 s for the three businesses' nine series; reporting week 2026-11-16, forecast week 2026-11-23 on):
+**Next week's leads with the plan as input** (amazon/chronos-3-small on CPU, 7.6 s for the three businesses' nine series; reporting week 2026-11-16, forecast week 2026-11-23 on):
 
 | Business | Last week's leads | Forecast (median) | 10-90% band (approx.) | Plan items: sized / unsized / other |
 |---|---|---|---|---|
-| hotel | 79 | 84 | 28 to 136 | 1 / 1 / 0 |
-| clinic | 83 | 98 | 35 to 172 | 1 / 1 / 0 |
+| hotel | 79 | 58 | 13 to 124 | 1 / 1 / 0 |
+| clinic | 83 | 118 | 53 to 194 | 1 / 1 / 0 |
 | shop | 95 | 93 | 37 to 163 | 0 / 1 / 1 |
 
 Plan items in the sample plans (`data/marketing/plans/`):
@@ -246,7 +246,18 @@ Plan items in the sample plans (`data/marketing/plans/`):
 | chronos3 | 45.6% | 20.8% | -1.1% | 88.6% | 36.0% | 52.9% | 60.9% |
 | seasonal_mean4 | 51.2% | 26.4% | 7.9% | - | 42.1% | 58.6% | 65.4% |
 
-**Plan test**: not run yet (text encoder Qwen/Qwen3-Embedding-0.6B (1.2 GB) is not downloaded yet; plan statements cannot be read); the rule is tested without the model in CI.
+**Plan test** (forecast week 2026-11-23; the truth is the actual leads on the event days times the factor, because the synthetic exports contain no real pauses or promotions; 3 businesses, scored on the event days only):
+
+| Event | Condition | Mean abs. error per day | 10-90% band held | Band width | Forecast total | Truth total |
+|---|---|---|---|---|---|---|
+| search pause 11-25 to 11-27 (-65%) | no plan | 4.0 | 44.4% | 7.67 | 58 | 22 |
+|  | plan item with a size | 1.33 | 100.0% | 5.89 | 12 | 22 |
+|  | plan item without a size (flagged) | 4.0 | 44.4% | 7.67 | 58 | 22 |
+| social promo 11-27 to 11-29 (+80%) | no plan | 3.22 | 77.8% | 6.44 | 39 | 62 |
+|  | plan item with a size | 4.22 | 33.3% | 8.89 | 80 | 62 |
+|  | plan item without a size (flagged) | 3.22 | 77.8% | 6.44 | 39 | 62 |
+
+Unsized items flagged (pause: 3/3, promo: 3/3); largest change they made to any day's median: 0.0.
 <!-- marketing:end -->
 
 What the fault suite says: a plain pipeline (read what is there, coerce what does not parse, sum) never crashes
@@ -332,7 +343,9 @@ and the chosen target variant.
   report cannot tell a renamed column from a removed one; both are "failed", and a person decides.
 - Lead forecast: one model size, CPU, synthetic series with no real pauses or promotions, so the plan test's truth is
   the actuals scaled by the item's factor. A sized item is a single level shift per source; a plan with two items on
-  the same source in the same week gets two statements and I have not tested how the model combines them. The week
+  the same source in the same week gets two statements and I have not tested how the model combines them. In the
+  plan test the model moved the median about 1.2-1.3 times further than the item's size (-79% for -65%, +105% for
+  +80%), which helped the pause and hurt the promotion; the statement height is not calibrated yet. The week
   band adds daily quantiles, which overstates it. The size still has to come from a person: the module checks that
   it is there, not that it is right.
 
@@ -342,6 +355,8 @@ and the chosen target variant.
 - Reconcile the hierarchy properly (MinT) instead of bottom-up only.
 - Prediction intervals (quantile GBT or conformal) so a pricing team sees the risk, not just the point.
 - Run the same job on a multi-node cluster and measure shuffle cost as zones x days grows.
+- Lead forecast: calibrate the plan statement's height against the plan test (the model over-moves by about a
+  quarter) and show the no-plan figure beside every forecast that applies a plan.
 
 ## Data and licence
 
