@@ -68,3 +68,47 @@ def run(data: Path, week: str, pause: float = 0.3) -> None:
         f"status per source:                  {h['wrong_figures']} wrong, {h['unknown_figures']} unknown, {h['crashes']} crashes",
         pause * 5,
     )
+
+
+def run_forecast(data: Path, week: str, forecaster, pause: float = 0.3) -> None:
+    """Next week's leads for the hotel, without and with its plan, then the plan test from the last model run."""
+    from . import forecast
+
+    plan = data / "plans" / "hotel.yaml"
+    say("NEXT WEEK'S LEADS   made-up hotel, synthetic CRM", pause)
+    say(f"model: {forecaster.name}; the media plan goes in as text statements, never through an LLM", pause * 3)
+    say()
+    base = forecast.build(data / "hotel", week, forecaster, None, "hotel")
+    fc = forecast.build(data / "hotel", week, forecaster, plan, "hotel")
+    say("plan items:", pause)
+    for it in fc["plan_items"]:
+        say(f"  {it['source']:<7} {it['what']} ({it['start']} to {it['end']}, {it['size'] or 'no size'})", pause)
+        say(f"          -> {it['status']}", pause * 3)
+    say()
+    say(f"{'source':<13} {'last week':>9} {'no plan':>8} {'with plan':>10}", pause)
+    for src, s in fc["sources"].items():
+        say(f"{src:<13} {s['last_week_actual']:>9} {base['sources'][src]['week_median']:>8.0f} {s['week_median']:>10.0f}", pause)
+    say(
+        f"{'all':<13} {fc['totals']['last_week_actual']:>9} {base['totals']['leads']:>8.0f} {fc['totals']['leads']:>10.0f}",
+        pause * 5,
+    )
+    say()
+    pt = json.loads((C.RESULTS / "marketing_forecast.json").read_text())["plan_test"]
+    say(f"PLAN TEST   3 businesses, week of {pt['forecast_week']}, scored on the event days", pause * 2)
+    for ev, e in pt["events"].items():
+        c = e["conditions"]
+        say(f"{e['source']} {ev} ({e['size']}), truth {c['no_plan']['truth_total']:.0f} leads", pause)
+        for cond in ("no_plan", "sized", "unsized"):
+            x = c[cond]
+            say(
+                f"  {cond:<8} forecast {x['median_total']:>3.0f}   error/day {x['mae_per_day']:>4}   "
+                f"band held {x['band_coverage']:.0%}",
+                pause * 2,
+            )
+        say(pause=pause * 3)
+    p, q = (pt["events"][e]["conditions"] for e in ("pause", "promo"))
+    say(
+        f"sized pause: error/day {p['no_plan']['mae_per_day']} -> {p['sized']['mae_per_day']}.  "
+        f"sized promo: {q['no_plan']['mae_per_day']} -> {q['sized']['mae_per_day']}, the model over-moves.",
+        pause * 5,
+    )

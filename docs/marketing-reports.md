@@ -92,10 +92,10 @@ Plan items:
 
 | Source | Last week | Forecast (median) | 10-90% band | Plan statements | Unsized items |
 |---|---|---|---|---|---|
-| search | 47 | 44 | 21 to 72 | 0 | 0 |
-| social | 25 | 28 | 9 to 56 | 0 | 1 |
-| unattributed | 23 | 21 | 7 to 35 | 0 | 0 |
-| **all** | 95 | 93 | | | 1 |
+| search | 47 | 42 | 18 to 70 | 0 | 0 |
+| social | 25 | 28 | 7 to 53 | 0 | 1 |
+| unattributed | 23 | 14 | 4 to 35 | 0 | 0 |
+| **all** | 95 | 84 | | | 1 |
 
 Plan items:
 

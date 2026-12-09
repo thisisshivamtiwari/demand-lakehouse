@@ -1,5 +1,5 @@
 """python -m demand_lakehouse.marketing synth | report <business> <week-start> | forecast <business> <week-start> | faults |
-backtest | forecast-eval | all | ci"""
+backtest | forecast-eval | all | ci | demo | demo-forecast"""
 
 import argparse
 import json
@@ -22,7 +22,20 @@ def save(name: str, data: dict) -> None:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument(
-        "cmd", choices=["synth", "report", "forecast", "faults", "backtest", "forecast-eval", "all", "ci", "readme", "demo"]
+        "cmd",
+        choices=[
+            "synth",
+            "report",
+            "forecast",
+            "faults",
+            "backtest",
+            "forecast-eval",
+            "all",
+            "ci",
+            "readme",
+            "demo",
+            "demo-forecast",
+        ],
     )
     ap.add_argument("business", nargs="?", default="hotel")
     ap.add_argument("week", nargs="?", default=WEEK)
@@ -71,6 +84,10 @@ def main(argv=None) -> int:
         from . import demo
 
         demo.run(a.data, a.week, a.pause)
+    if a.cmd == "demo-forecast":
+        from . import demo
+
+        demo.run_forecast(a.data, a.week, _forecaster(a.no_model), a.pause)
     if a.cmd == "readme":
         readme.write(C.RESULTS, C.ROOT / "README.md")
     if a.cmd == "ci":

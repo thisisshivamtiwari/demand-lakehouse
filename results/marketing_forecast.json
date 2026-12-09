@@ -1,7 +1,7 @@
 {
  "model": "amazon/chronos-3-small",
- "load_seconds": 4.5,
- "sample_forecast_seconds": 7.6,
+ "load_seconds": 3.2,
+ "sample_forecast_seconds": 4.8,
  "reporting_week": "2026-11-16",
  "samples": {
   "hotel": {
@@ -461,9 +461,9 @@
      "status": "forecast",
      "plan_statements": 0,
      "unsized_items": 0,
-     "week_median": 44.0,
-     "week_q10": 21.0,
-     "week_q90": 72.0,
+     "week_median": 42.0,
+     "week_q10": 18.0,
+     "week_q90": 70.0,
      "last_week_actual": 47,
      "days": [
       {
@@ -492,20 +492,20 @@
       },
       {
        "date": "2026-11-27",
-       "median": 7.0,
-       "q10": 3.0,
-       "q90": 11.0
+       "median": 6.0,
+       "q10": 2.0,
+       "q90": 10.0
       },
       {
        "date": "2026-11-28",
-       "median": 7.0,
-       "q10": 3.0,
-       "q90": 11.0
+       "median": 6.0,
+       "q10": 2.0,
+       "q90": 10.0
       },
       {
        "date": "2026-11-29",
        "median": 6.0,
-       "q10": 3.0,
+       "q10": 2.0,
        "q90": 10.0
       }
      ]
@@ -515,8 +515,8 @@
      "plan_statements": 0,
      "unsized_items": 1,
      "week_median": 28.0,
-     "week_q10": 9.0,
-     "week_q90": 56.0,
+     "week_q10": 7.0,
+     "week_q90": 53.0,
      "last_week_actual": 25,
      "days": [
       {
@@ -535,30 +535,30 @@
        "date": "2026-11-25",
        "median": 4.0,
        "q10": 1.0,
-       "q90": 8.0
+       "q90": 7.0
       },
       {
        "date": "2026-11-26",
        "median": 4.0,
        "q10": 1.0,
-       "q90": 8.0
+       "q90": 7.0
       },
       {
        "date": "2026-11-27",
        "median": 4.0,
        "q10": 1.0,
-       "q90": 8.0
+       "q90": 7.0
       },
       {
        "date": "2026-11-28",
        "median": 4.0,
-       "q10": 2.0,
+       "q10": 1.0,
        "q90": 8.0
       },
       {
        "date": "2026-11-29",
        "median": 4.0,
-       "q10": 2.0,
+       "q10": 1.0,
        "q90": 8.0
       }
      ]
@@ -567,58 +567,58 @@
      "status": "forecast",
      "plan_statements": 0,
      "unsized_items": 0,
-     "week_median": 21.0,
-     "week_q10": 7.0,
+     "week_median": 14.0,
+     "week_q10": 4.0,
      "week_q90": 35.0,
      "last_week_actual": 23,
      "days": [
       {
        "date": "2026-11-23",
-       "median": 3.0,
+       "median": 2.0,
        "q10": 1.0,
        "q90": 5.0
       },
       {
        "date": "2026-11-24",
-       "median": 3.0,
+       "median": 2.0,
        "q10": 1.0,
        "q90": 5.0
       },
       {
        "date": "2026-11-25",
-       "median": 3.0,
+       "median": 2.0,
        "q10": 1.0,
        "q90": 5.0
       },
       {
        "date": "2026-11-26",
-       "median": 3.0,
+       "median": 2.0,
        "q10": 1.0,
        "q90": 5.0
       },
       {
        "date": "2026-11-27",
-       "median": 3.0,
-       "q10": 1.0,
+       "median": 2.0,
+       "q10": 0.0,
        "q90": 5.0
       },
       {
        "date": "2026-11-28",
-       "median": 3.0,
-       "q10": 1.0,
+       "median": 2.0,
+       "q10": 0.0,
        "q90": 5.0
       },
       {
        "date": "2026-11-29",
-       "median": 3.0,
-       "q10": 1.0,
+       "median": 2.0,
+       "q10": 0.0,
        "q90": 5.0
       }
      ]
     }
    },
    "totals": {
-    "leads": 93.0,
+    "leads": 84.0,
     "last_week_actual": 95,
     "unsized_items": 1,
     "invalid_items": 0
@@ -635,13 +635,13 @@
    "2026-11-09",
    "2026-11-16"
   ],
-  "seconds": 2.4,
+  "seconds": 1.6,
   "by_method": {
    "chronos3": {
     "wape": 0.4555,
-    "wape_week_total": 0.2084,
-    "bias": -0.0107,
-    "band_coverage": 0.886
+    "wape_week_total": 0.2414,
+    "bias": -0.042,
+    "band_coverage": 0.895
    },
    "seasonal_mean4": {
     "wape": 0.5124,
@@ -651,15 +651,15 @@
   },
   "by_source": {
    "search": {
-    "chronos3": 0.3601,
+    "chronos3": 0.3714,
     "seasonal_mean4": 0.4208
    },
    "social": {
-    "chronos3": 0.5291,
+    "chronos3": 0.5165,
     "seasonal_mean4": 0.5861
    },
    "unattributed": {
-    "chronos3": 0.6091,
+    "chronos3": 0.599,
     "seasonal_mean4": 0.6536
    }
   }
@@ -678,10 +678,10 @@
     "businesses": 3,
     "conditions": {
      "no_plan": {
-      "mae_per_day": 4.0,
-      "band_coverage": 0.444,
-      "band_width": 7.67,
-      "median_total": 58.0,
+      "mae_per_day": 3.56,
+      "band_coverage": 0.556,
+      "band_width": 7.78,
+      "median_total": 54.0,
       "truth_total": 22.0
      },
      "sized": {
@@ -692,10 +692,10 @@
       "truth_total": 22.0
      },
      "unsized": {
-      "mae_per_day": 4.0,
-      "band_coverage": 0.444,
-      "band_width": 7.67,
-      "median_total": 58.0,
+      "mae_per_day": 3.56,
+      "band_coverage": 0.556,
+      "band_width": 7.78,
+      "median_total": 54.0,
       "truth_total": 22.0
      }
     },
@@ -712,10 +712,10 @@
     "businesses": 3,
     "conditions": {
      "no_plan": {
-      "mae_per_day": 3.22,
+      "mae_per_day": 3.67,
       "band_coverage": 0.778,
-      "band_width": 6.44,
-      "median_total": 39.0,
+      "band_width": 6.22,
+      "median_total": 33.0,
       "truth_total": 62.0
      },
      "sized": {
@@ -726,10 +726,10 @@
       "truth_total": 62.0
      },
      "unsized": {
-      "mae_per_day": 3.22,
+      "mae_per_day": 3.67,
       "band_coverage": 0.778,
-      "band_width": 6.44,
-      "median_total": 39.0,
+      "band_width": 6.22,
+      "median_total": 33.0,
       "truth_total": 62.0
      }
     },

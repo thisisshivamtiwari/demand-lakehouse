@@ -147,3 +147,22 @@ def test_chronos_texts_carry_the_cutoff_and_statement():
     texts = F.Chronos3.texts(F.Chronos3.__new__(F.Chronos3), series, {"search": [st], "social": []}, 7)
     assert list(texts.items) == ["search"] and texts.items["search"].cutoff == days[-1]
     assert texts.items["search"].statements[0].episodes == ((2, 4),) and texts.prediction_length == 7
+
+
+def test_chronos_forecasts_every_series_on_its_own():
+    # the library forecasts items with text alone and the rest jointly, so with cross_learning on a statement on one
+    # source moved the others and the plan test compared joint against solo forecasts
+    pytest.importorskip("chronos")
+    seen = {}
+
+    class Pipe:
+        def predict_df(self, df, **kw):
+            seen.update(kw)
+            out = df.groupby("item_id").tail(kw["prediction_length"])[["item_id", "timestamp"]].copy()
+            return out.assign(**{"0.1": 0.0, "0.5": 1.0, "0.9": 2.0})
+
+    model = F.Chronos3.__new__(F.Chronos3)
+    model.pipe, model.uses_text = Pipe(), False
+    days = pd.date_range("2026-10-01", periods=40, freq="D")
+    model.predict(pd.DataFrame({"item_id": "search", "timestamp": days, "target": 5.0}), {}, 7)
+    assert seen["cross_learning"] is False

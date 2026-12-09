@@ -134,7 +134,10 @@ class Chronos3:
 
     def predict(self, series: pd.DataFrame, statements, horizon: int) -> pd.DataFrame:
         text = self.texts(series, statements or {}, horizon) if self.uses_text else None
-        pred = self.pipe.predict_df(series, prediction_length=horizon, quantile_levels=QUANTILES, text=text)
+        # cross_learning=False: the library forecasts items with text on their own and the rest jointly, so with the
+        # default a statement on one source also moved the other sources and the plan test compared joint against
+        # solo forecasts. Every series on its own keeps the statement the only difference between conditions.
+        pred = self.pipe.predict_df(series, prediction_length=horizon, quantile_levels=QUANTILES, text=text, cross_learning=False)
         pred = pred.rename(columns={"0.1": "q10", "0.5": "median", "0.9": "q90"})
         return pred[["item_id", "timestamp", "q10", "median", "q90"]].reset_index(drop=True)
 
