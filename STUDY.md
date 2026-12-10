@@ -181,16 +181,18 @@ about; a forecast that takes a vague sentence and invents a size is wrong and lo
   line that it has no band and did not use the plan, rather than silently dropping both.
 
 **Results** (`results/marketing_forecast.json`; README tables):
-- No-plan backtest, 45 windows, every series forecast on its own: week-total WAPE 24.1% for Chronos-3 vs 26.4%
-  for the mean of the last four same weekdays; the 10-90% band held on 89.5% of days. Forecasting a business's
-  three sources jointly (the library default) scored 20.8%, but it cannot be used with a plan (see failure modes).
+- No-plan backtest, 45 windows, every call with the four options text turns off (see failure modes): week-total
+  WAPE 23.4% for Chronos-3 vs 26.4% for the mean of the last four same weekdays; the 10-90% band held on 89.5% of
+  days. The library's defaults (sources forecast jointly, symmetric averaging, upsampling, trend differencing)
+  scored 20.8%, but a forecast with a plan cannot have them.
 - Plan test, search pause (-65%, 3 days x 3 businesses): mean absolute error per day 3.56 with no plan, 1.33 with
   the sized item; band held 55.6% -> 100%. Forecast total 54 -> 12 against a truth of 22.
-- Plan test, social promotion (+80%): the sized item made it worse, 3.67 -> 4.22 per day, band held 77.8% -> 33.3%.
-  Forecast total 33 -> 80 against a truth of 62.
-- In both events the model moved the median further than it was told: -78% for a -65% pause (54 -> 12) and +142%
-  for a +80% promotion (33 -> 80). The no-plan promotion baseline was close (33 against an unscaled 34), so the
+- Plan test, social promotion (+80%): the sized item made it worse, 3.33 -> 4.22 per day, band held 77.8% -> 33.3%.
+  Forecast total 36 -> 80 against a truth of 62.
+- In both events the model moved the median further than it was told: -78% for a -65% pause (54 -> 12) and +122%
+  for a +80% promotion (36 -> 80). The no-plan promotion baseline was close (36 against an unscaled 34), so the
   error there is the statement's; the pause gained only because the no-plan forecast was far off.
+- A sized item on one source changed no other source's daily median (largest change 0.0).
 - Unsized items: flagged 6/6, largest change to any day's median 0.0.
 
 **Failure modes I saw.**
@@ -202,14 +204,18 @@ about; a forecast that takes a vague sentence and invents a size is wrong and lo
   fixture caught it.
 - The truth in the plan test is made by scaling the actuals, so the sized condition is partly scored against the
   factor it was given. Even so, the statement does not move the forecast by what it was told: it moved the right
-  days, but by 1.2 times the size for the pause and 1.8 times for the promotion. A report that applies a plan item should show the
+  days, but by 1.2 times the size for the pause and 1.5 times for the promotion. A report that applies a plan item should show the
   no-plan figure next to it until this is calibrated (e.g. scale the statement height by the backtested ratio).
 - The first plan-test run compared unlike forecasts. `predict_df` defaults to `cross_learning=True` (a business's
   three sources forecast jointly) and ignores it for items with text, so adding a statement to search took search
   out of the joint forecast: the no-plan condition was joint, the sized one solo, and the hotel's social and
-  unattributed forecasts also dropped (35 -> 28, 14 -> 7 for the week) with no statement on them. Now every series
-  is forecast on its own in every condition. One social day still moved by one lead when search got a statement;
-  a synthetic repro did not show it, so the cause is open.
+  unattributed forecasts also dropped (35 -> 28, 14 -> 7 for the week) with no statement on them. The 9 Dec fix
+  (`cross_learning=False` in every call) was not enough: one social day still moved by one lead. The cause
+  (10 Dec): passing text also turns off `symmetric_averaging`, `context_upsampling` and `trend_differencing` for
+  every item in the call, against the docs' "for items with text". A two-series repro showed it and it is filed as
+  [chronos #561](https://github.com/amazon-science/chronos-forecasting/issues/561). Now every call runs with all
+  four off, so the conditions differ only by the statement: no other source moves (0.0), and the fair no-plan
+  promotion baseline is 36, not 33, which makes the over-move 1.5x, not 1.8x.
 - The plan test could not run on the first night: the 1.2 GB text encoder would not download (~20 KB/s). The
   forecast said "plan NOT applied" in its method line instead of quietly forecasting without the plan.
 
@@ -224,7 +230,7 @@ about; a forecast that takes a vague sentence and invents a size is wrong and lo
 4. *What happens if two items hit the same source in the same week?* Two statements go in; I have not measured how
    the model combines them. It is in the limitations, and the test plans avoid it.
 5. *Is Chronos-3 better than the naive forecaster here?* On synthetic series with a weekly pattern and mild
-   seasonality, yes, narrowly: week-total WAPE 24.1% vs 26.4% (20.8% when the sources are forecast jointly). The
-   plan test is mixed: the sized pause cut the error per day from 3.56 to 1.33, the sized promotion raised it from
-   3.67 to 4.22, because the model over-moves (1.2x and 1.8x the size). The naive forecaster cannot take a plan at
+   seasonality, yes, narrowly: week-total WAPE 23.4% vs 26.4% (20.8% with the library's defaults, which a forecast
+   with a plan cannot use). The plan test is mixed: the sized pause cut the error per day from 3.56 to 1.33, the
+   sized promotion raised it from 3.33 to 4.22, because the model over-moves (1.2x and 1.5x the size). The naive forecaster cannot take a plan at
    all, so the fair claim is "it can use a plan, and needs calibrating before the number is trusted".

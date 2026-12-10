@@ -1,7 +1,7 @@
 {
  "model": "amazon/chronos-3-small",
- "load_seconds": 3.2,
- "sample_forecast_seconds": 4.8,
+ "load_seconds": 3.4,
+ "sample_forecast_seconds": 7.2,
  "reporting_week": "2026-11-16",
  "samples": {
   "hotel": {
@@ -462,7 +462,7 @@
      "plan_statements": 0,
      "unsized_items": 0,
      "week_median": 42.0,
-     "week_q10": 18.0,
+     "week_q10": 21.0,
      "week_q90": 70.0,
      "last_week_actual": 47,
      "days": [
@@ -493,19 +493,19 @@
       {
        "date": "2026-11-27",
        "median": 6.0,
-       "q10": 2.0,
+       "q10": 3.0,
        "q90": 10.0
       },
       {
        "date": "2026-11-28",
        "median": 6.0,
-       "q10": 2.0,
+       "q10": 3.0,
        "q90": 10.0
       },
       {
        "date": "2026-11-29",
        "median": 6.0,
-       "q10": 2.0,
+       "q10": 3.0,
        "q90": 10.0
       }
      ]
@@ -568,7 +568,7 @@
      "plan_statements": 0,
      "unsized_items": 0,
      "week_median": 14.0,
-     "week_q10": 4.0,
+     "week_q10": 7.0,
      "week_q90": 35.0,
      "last_week_actual": 23,
      "days": [
@@ -599,19 +599,19 @@
       {
        "date": "2026-11-27",
        "median": 2.0,
-       "q10": 0.0,
+       "q10": 1.0,
        "q90": 5.0
       },
       {
        "date": "2026-11-28",
        "median": 2.0,
-       "q10": 0.0,
+       "q10": 1.0,
        "q90": 5.0
       },
       {
        "date": "2026-11-29",
        "median": 2.0,
-       "q10": 0.0,
+       "q10": 1.0,
        "q90": 5.0
       }
      ]
@@ -635,13 +635,19 @@
    "2026-11-09",
    "2026-11-16"
   ],
-  "seconds": 1.6,
+  "seconds": 2.7,
   "by_method": {
    "chronos3": {
-    "wape": 0.4555,
-    "wape_week_total": 0.2414,
-    "bias": -0.042,
+    "wape": 0.453,
+    "wape_week_total": 0.2339,
+    "bias": -0.0329,
     "band_coverage": 0.895
+   },
+   "chronos3_library_defaults": {
+    "wape": 0.4555,
+    "wape_week_total": 0.2084,
+    "bias": -0.0107,
+    "band_coverage": 0.886
    },
    "seasonal_mean4": {
     "wape": 0.5124,
@@ -651,15 +657,18 @@
   },
   "by_source": {
    "search": {
-    "chronos3": 0.3714,
+    "chronos3": 0.3682,
+    "chronos3_library_defaults": 0.3601,
     "seasonal_mean4": 0.4208
    },
    "social": {
-    "chronos3": 0.5165,
+    "chronos3": 0.5089,
+    "chronos3_library_defaults": 0.5291,
     "seasonal_mean4": 0.5861
    },
    "unattributed": {
-    "chronos3": 0.599,
+    "chronos3": 0.6091,
+    "chronos3_library_defaults": 0.6091,
     "seasonal_mean4": 0.6536
    }
   }
@@ -680,7 +689,7 @@
      "no_plan": {
       "mae_per_day": 3.56,
       "band_coverage": 0.556,
-      "band_width": 7.78,
+      "band_width": 7.67,
       "median_total": 54.0,
       "truth_total": 22.0
      },
@@ -694,13 +703,14 @@
      "unsized": {
       "mae_per_day": 3.56,
       "band_coverage": 0.556,
-      "band_width": 7.78,
+      "band_width": 7.67,
       "median_total": 54.0,
       "truth_total": 22.0
      }
     },
     "unsized_flagged": 3,
-    "unsized_max_median_change": 0.0
+    "unsized_max_median_change": 0.0,
+    "other_sources_max_median_change": 0.0
    },
    "promo": {
     "source": "social",
@@ -712,10 +722,10 @@
     "businesses": 3,
     "conditions": {
      "no_plan": {
-      "mae_per_day": 3.67,
+      "mae_per_day": 3.33,
       "band_coverage": 0.778,
-      "band_width": 6.22,
-      "median_total": 33.0,
+      "band_width": 6.56,
+      "median_total": 36.0,
       "truth_total": 62.0
      },
      "sized": {
@@ -726,15 +736,16 @@
       "truth_total": 62.0
      },
      "unsized": {
-      "mae_per_day": 3.67,
+      "mae_per_day": 3.33,
       "band_coverage": 0.778,
-      "band_width": 6.22,
-      "median_total": 33.0,
+      "band_width": 6.56,
+      "median_total": 36.0,
       "truth_total": 62.0
      }
     },
     "unsized_flagged": 3,
-    "unsized_max_median_change": 0.0
+    "unsized_max_median_change": 0.0,
+    "other_sources_max_median_change": 0.0
    }
   },
   "note": "The truth for each event is the actual synthetic leads on the event days multiplied by the factor and rounded; the synthetic exports contain no real pauses or promotions. Statements are built from the plan item's size, never by an LLM."

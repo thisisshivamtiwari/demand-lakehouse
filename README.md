@@ -222,13 +222,13 @@ Per export state (hotel; the clinic and shop rows are the same pattern, see `res
 | last week's ROAS x this week's spend | 22.9% | 24.0% | 17.1% | 22.4% |
 | 4-week ROAS x this week's spend | 16.3% | 15.8% | 16.3% | 16.1% |
 
-**Next week's leads with the plan as input** (amazon/chronos-3-small on CPU, 4.8 s for the three businesses' nine series; reporting week 2026-11-16, forecast week 2026-11-23 on):
+**Next week's leads with the plan as input** (amazon/chronos-3-small on CPU, 7.2 s for the three businesses' nine series; reporting week 2026-11-16, forecast week 2026-11-23 on):
 
 | Business | Last week's leads | Forecast (median) | 10-90% band (approx.) | Plan items: sized / unsized / other |
 |---|---|---|---|---|
 | hotel | 79 | 58 | 13 to 124 | 1 / 1 / 0 |
 | clinic | 83 | 118 | 53 to 194 | 1 / 1 / 0 |
-| shop | 95 | 84 | 29 to 158 | 0 / 1 / 1 |
+| shop | 95 | 84 | 35 to 158 | 0 / 1 / 1 |
 
 Plan items in the sample plans (`data/marketing/plans/`):
 
@@ -243,21 +243,22 @@ Plan items in the sample plans (`data/marketing/plans/`):
 
 | Method | WAPE, daily | WAPE, week total | Bias | 10-90% band held (days) | search | social | unattributed |
 |---|---|---|---|---|---|---|---|
-| chronos3 | 45.6% | 24.1% | -4.2% | 89.5% | 37.1% | 51.6% | 59.9% |
+| chronos3 | 45.3% | 23.4% | -3.3% | 89.5% | 36.8% | 50.9% | 60.9% |
+| chronos3_library_defaults | 45.6% | 20.8% | -1.1% | 88.6% | 36.0% | 52.9% | 60.9% |
 | seasonal_mean4 | 51.2% | 26.4% | 7.9% | - | 42.1% | 58.6% | 65.4% |
 
 **Plan test** (forecast week 2026-11-23; the truth is the actual leads on the event days times the factor, because the synthetic exports contain no real pauses or promotions; 3 businesses, scored on the event days only):
 
 | Event | Condition | Mean abs. error per day | 10-90% band held | Band width | Forecast total | Truth total |
 |---|---|---|---|---|---|---|
-| search pause 11-25 to 11-27 (-65%) | no plan | 3.56 | 55.6% | 7.78 | 54 | 22 |
+| search pause 11-25 to 11-27 (-65%) | no plan | 3.56 | 55.6% | 7.67 | 54 | 22 |
 |  | plan item with a size | 1.33 | 100.0% | 5.89 | 12 | 22 |
-|  | plan item without a size (flagged) | 3.56 | 55.6% | 7.78 | 54 | 22 |
-| social promo 11-27 to 11-29 (+80%) | no plan | 3.67 | 77.8% | 6.22 | 33 | 62 |
+|  | plan item without a size (flagged) | 3.56 | 55.6% | 7.67 | 54 | 22 |
+| social promo 11-27 to 11-29 (+80%) | no plan | 3.33 | 77.8% | 6.56 | 36 | 62 |
 |  | plan item with a size | 4.22 | 33.3% | 8.89 | 80 | 62 |
-|  | plan item without a size (flagged) | 3.67 | 77.8% | 6.22 | 33 | 62 |
+|  | plan item without a size (flagged) | 3.33 | 77.8% | 6.56 | 36 | 62 |
 
-Unsized items flagged (pause: 3/3, promo: 3/3); largest change they made to any day's median: 0.0.
+Unsized items flagged (pause: 3/3, promo: 3/3); largest change they made to any day's median: 0.0. Largest change a sized item made to another source's daily median: 0.0.
 <!-- marketing:end -->
 
 What the fault suite says: a plain pipeline (read what is there, coerce what does not parse, sum) never crashes
@@ -344,10 +345,13 @@ and the chosen target variant.
 - Lead forecast: one model size, CPU, synthetic series with no real pauses or promotions, so the plan test's truth is
   the actuals scaled by the item's factor. A sized item is a single level shift per source; a plan with two items on
   the same source in the same week gets two statements and I have not tested how the model combines them. In the
-  plan test the model moved the median further than the item's size (-78% for -65%, +142% for +80%), which helped
-  the pause and hurt the promotion; the statement height is not calibrated yet. Every series is forecast on its own
-  (`cross_learning=False`): the library drops joint forecasting for items with text, so the default made a plan on
-  one source move the others. Joint forecasting was better without a plan (week-total WAPE 20.8% vs 24.1%). The week
+  plan test the model moved the median further than the item's size (-78% for -65%, +122% for +80%), which helped
+  the pause and hurt the promotion; the statement height is not calibrated yet. Every call runs with the four
+  options that text turns off (`cross_learning`, `symmetric_averaging`, `context_upsampling`, `trend_differencing`
+  all `False`): passing text turns them off for every item in the call, not only the items with text
+  ([chronos #561](https://github.com/amazon-science/chronos-forecasting/issues/561)), so with the defaults a plan on
+  one source moved the others and the no-plan comparison was not like for like. The library's defaults are better
+  without a plan (week-total WAPE 20.8% vs 23.4%); that is the price of a forecast that can take a plan. The week
   band adds daily quantiles, which overstates it. The size still has to come from a person: the module checks that
   it is there, not that it is right.
 
@@ -357,7 +361,7 @@ and the chosen target variant.
 - Reconcile the hierarchy properly (MinT) instead of bottom-up only.
 - Prediction intervals (quantile GBT or conformal) so a pricing team sees the risk, not just the point.
 - Run the same job on a multi-node cluster and measure shuffle cost as zones x days grows.
-- Lead forecast: calibrate the plan statement's height against the plan test (the model over-moved by 1.2x and 1.8x)
+- Lead forecast: calibrate the plan statement's height against the plan test (the model over-moved by 1.2x and 1.5x)
   and show the no-plan figure beside every forecast that applies a plan.
 
 ## Data and licence

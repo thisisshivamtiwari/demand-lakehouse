@@ -149,9 +149,9 @@ def test_chronos_texts_carry_the_cutoff_and_statement():
     assert texts.items["search"].statements[0].episodes == ((2, 4),) and texts.prediction_length == 7
 
 
-def test_chronos_forecasts_every_series_on_its_own():
-    # the library forecasts items with text alone and the rest jointly, so with cross_learning on a statement on one
-    # source moved the others and the plan test compared joint against solo forecasts
+def test_chronos_runs_every_call_with_the_options_text_turns_off():
+    # passing text turns four options off for every item in the call (chronos #561), so a no-plan call with the
+    # defaults and a plan call differed by more than the statement
     pytest.importorskip("chronos")
     seen = {}
 
@@ -164,5 +164,13 @@ def test_chronos_forecasts_every_series_on_its_own():
     model = F.Chronos3.__new__(F.Chronos3)
     model.pipe, model.uses_text = Pipe(), False
     days = pd.date_range("2026-10-01", periods=40, freq="D")
-    model.predict(pd.DataFrame({"item_id": "search", "timestamp": days, "target": 5.0}), {}, 7)
-    assert seen["cross_learning"] is False
+    series = pd.DataFrame({"item_id": "search", "timestamp": days, "target": 5.0})
+    model.predict(series, {}, 7)
+    assert all(seen[k] is False for k in F.AS_WITH_TEXT) and seen["text"] is None
+    seen.clear()
+    model.library_defaults = True
+    model.predict(series, {}, 7)
+    assert not set(F.AS_WITH_TEXT) & set(seen)
+    st = P.statement(0.35, 2, 4, 7, {"last": 5.0, "recent": 5.0})
+    with pytest.raises(ValueError):
+        model.predict(series, {"search": [st]}, 7)

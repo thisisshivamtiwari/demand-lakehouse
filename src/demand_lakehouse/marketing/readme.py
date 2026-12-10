@@ -154,6 +154,9 @@ def forecast_block(results: Path) -> list[str]:
     moved = max(e["unsized_max_median_change"] for e in pt["events"].values())
     parts.append("")
     parts.append(f"Unsized items flagged ({flagged}); largest change they made to any day's median: {moved}.")
+    if all("other_sources_max_median_change" in e for e in pt["events"].values()):
+        other = max(e["other_sources_max_median_change"] for e in pt["events"].values())
+        parts[-1] += f" Largest change a sized item made to another source's daily median: {other}."
     return parts
 
 

@@ -3,7 +3,9 @@ the model (``python -m demand_lakehouse.marketing forecast-eval``); results/mark
 
 A. **No-plan backtest.** For each business and each of the last 5 reporting weeks, forecast the next 7 days of leads
    per source (search, social, unattributed) from the CRM up to that week's end. Chronos-3-small (median) against the
-   mean of the last four same weekdays. WAPE per day and on the week's total, pooled; and how often the model's
+   mean of the last four same weekdays. ``chronos3`` runs with the four options a plan statement turns off (chronos
+   #561), so it is the forecast the report uses; ``chronos3_library_defaults`` keeps the library's options and shows
+   what that costs when there is no plan. WAPE per day and on the week's total, pooled; and how often the model's
    10-90% band held (daily).
 
 B. **Plan test** at the last origin (reporting week 2026-11-16, forecast 23-29 Nov, actuals exist). The synthetic
@@ -14,6 +16,7 @@ B. **Plan test** at the last origin (reporting week 2026-11-16, forecast 23-29 N
    Scored on the affected days: mean absolute error of the median and 10-90% coverage against the made truth.
 """
 
+import copy
 import time
 from pathlib import Path
 
@@ -46,6 +49,9 @@ def _actual(crm: pd.DataFrame, fstart: pd.Timestamp) -> pd.DataFrame:
 def backtest(data: Path, businesses: list[str], model: F.Chronos3) -> dict:
     rows = []
     naive = F.SeasonalMean()
+    defaults = copy.copy(model)
+    defaults.library_defaults = True
+    methods = (("chronos3", model), ("chronos3_library_defaults", defaults), ("seasonal_mean4", naive))
     t0 = time.time()
     for biz in businesses:
         crm = _crm(data / biz)
@@ -53,7 +59,7 @@ def backtest(data: Path, businesses: list[str], model: F.Chronos3) -> dict:
             _, end = week_bounds(origin)
             series = F.daily_leads(crm, end)
             actual = _actual(crm, end + pd.Timedelta(1, "D"))
-            for name, fc in (("chronos3", model), ("seasonal_mean4", naive)):
+            for name, fc in methods:
                 pred = fc.predict(series, {}, F.HORIZON).merge(actual, on=["item_id", "timestamp"])
                 for src, g in pred.groupby("item_id"):
                     row = {
@@ -71,7 +77,7 @@ def backtest(data: Path, businesses: list[str], model: F.Chronos3) -> dict:
                     rows.append(row)
     df = pd.DataFrame(rows)
     out = {
-        "windows": int(len(df) / 2),
+        "windows": int(len(df) / len(methods)),
         "origins": ORIGINS,
         "seconds": round(time.time() - t0, 1),
         "by_method": {},
@@ -100,7 +106,7 @@ def plan_test(data: Path, businesses: list[str], model: F.Chronos3) -> dict:
         src = spec["source"]
         days = pd.date_range(spec["start"], spec["end"])
         rows = []
-        unsized_flags, moved = 0, []
+        unsized_flags, moved, others = 0, [], []
         for biz in businesses:
             crm = _crm(data / biz)
             series = F.daily_leads(crm, end)
@@ -116,8 +122,9 @@ def plan_test(data: Path, businesses: list[str], model: F.Chronos3) -> dict:
                 if cond == "unsized":
                     unsized_flags += int(items[0].status == P.UNSIZED and items[0].statement is None)
                 statements = {src: [it.statement for it in items if it.statement]}
-                pred = model.predict(series, statements, F.HORIZON)
-                pred = pred[pred["item_id"] == src].set_index("timestamp")
+                full = model.predict(series, statements, F.HORIZON).set_index(["item_id", "timestamp"])
+                preds[cond + "_all"] = full[full.index.get_level_values("item_id") != src]
+                pred = full.loc[src]
                 preds[cond] = pred
                 p = pred.loc[days]
                 t = truth.loc[days]
@@ -134,6 +141,7 @@ def plan_test(data: Path, businesses: list[str], model: F.Chronos3) -> dict:
                     }
                 )
             moved.append(float((preds["unsized"]["median"] - preds["no_plan"]["median"]).abs().max()))
+            others.append(float((preds["sized_all"]["median"] - preds["no_plan_all"]["median"]).abs().max()))
         df = pd.DataFrame(rows)
         res = {}
         for cond, g in df.groupby("condition"):
@@ -151,6 +159,7 @@ def plan_test(data: Path, businesses: list[str], model: F.Chronos3) -> dict:
             "conditions": res,
             "unsized_flagged": unsized_flags,
             "unsized_max_median_change": round(max(moved), 3),
+            "other_sources_max_median_change": round(max(others), 3),
         }
     out["note"] = (
         "The truth for each event is the actual synthetic leads on the event days multiplied by the factor and rounded; "

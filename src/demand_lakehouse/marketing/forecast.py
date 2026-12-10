@@ -24,6 +24,10 @@ HORIZON = 7
 QUANTILES = [0.1, 0.5, 0.9]
 MODEL = "amazon/chronos-3-small"
 TEXT_VERSION = 1
+# Passing text turns these four off for every item in the call, not only the items with text
+# (https://github.com/amazon-science/chronos-forecasting/issues/561), so they are off in every call: with and without
+# a plan, the forecasts then differ only by the statement.
+AS_WITH_TEXT = {"cross_learning": False, "symmetric_averaging": False, "context_upsampling": False, "trend_differencing": False}
 
 
 def daily_leads(crm: pd.DataFrame, end: pd.Timestamp) -> pd.DataFrame:
@@ -88,6 +92,7 @@ class Chronos3:
     name = f"{MODEL} (CPU)"
     has_band = True
     uses_text = True
+    library_defaults = False  # True: no-plan forecasts with the library's options (backtest only; cannot take a plan)
 
     def __init__(self, model: str = MODEL):
         import torch
@@ -133,11 +138,14 @@ class Chronos3:
         return ForecastTexts(freq="D", prediction_length=horizon, text_version=version, items=items) if items else None
 
     def predict(self, series: pd.DataFrame, statements, horizon: int) -> pd.DataFrame:
-        text = self.texts(series, statements or {}, horizon) if self.uses_text else None
-        # cross_learning=False: the library forecasts items with text on their own and the rest jointly, so with the
-        # default a statement on one source also moved the other sources and the plan test compared joint against
-        # solo forecasts. Every series on its own keeps the statement the only difference between conditions.
-        pred = self.pipe.predict_df(series, prediction_length=horizon, quantile_levels=QUANTILES, text=text, cross_learning=False)
+        if self.library_defaults:
+            if any((statements or {}).values()):
+                raise ValueError("library defaults cannot take a plan")
+            opts = {}
+        else:
+            text = self.texts(series, statements or {}, horizon) if self.uses_text else None
+            opts = {"text": text, **AS_WITH_TEXT}
+        pred = self.pipe.predict_df(series, prediction_length=horizon, quantile_levels=QUANTILES, **opts)
         pred = pred.rename(columns={"0.1": "q10", "0.5": "median", "0.9": "q90"})
         return pred[["item_id", "timestamp", "q10", "median", "q90"]].reset_index(drop=True)
 
