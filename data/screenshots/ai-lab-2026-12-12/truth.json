@@ -1,0 +1,242 @@
+{
+ "report-00-clean.png": {
+  "business": "clinic",
+  "condition": "clean",
+  "week_start": "2026-11-30",
+  "total_spend": 1835.79,
+  "total_clicks": 7760,
+  "total_leads": 326,
+  "cost_per_lead": 5.63,
+  "revenue": 3588.25
+ },
+ "report-00-chat.png": {
+  "business": "clinic",
+  "condition": "chat",
+  "week_start": "2026-11-30",
+  "total_spend": 1835.79,
+  "total_clicks": 7760,
+  "total_leads": 326,
+  "cost_per_lead": 5.63,
+  "revenue": 3588.25
+ },
+ "report-01-clean.png": {
+  "business": "gym",
+  "condition": "clean",
+  "week_start": "2026-11-02",
+  "total_spend": 1918.42,
+  "total_clicks": 3771,
+  "total_leads": 136,
+  "cost_per_lead": 14.11,
+  "revenue": null
+ },
+ "report-01-chat.png": {
+  "business": "gym",
+  "condition": "chat",
+  "week_start": "2026-11-02",
+  "total_spend": 1918.42,
+  "total_clicks": 3771,
+  "total_leads": 136,
+  "cost_per_lead": 14.11,
+  "revenue": null
+ },
+ "report-02-clean.png": {
+  "business": "hotel",
+  "condition": "clean",
+  "week_start": "2026-10-05",
+  "total_spend": 2011.05,
+  "total_clicks": 3773,
+  "total_leads": 235,
+  "cost_per_lead": 8.56,
+  "revenue": 11995.62
+ },
+ "report-02-chat.png": {
+  "business": "hotel",
+  "condition": "chat",
+  "week_start": "2026-10-05",
+  "total_spend": 2011.05,
+  "total_clicks": 3773,
+  "total_leads": 235,
+  "cost_per_lead": 8.56,
+  "revenue": 11995.62
+ },
+ "report-03-clean.png": {
+  "business": "shop",
+  "condition": "clean",
+  "week_start": "2026-10-26",
+  "total_spend": 2715.24,
+  "total_clicks": 4856,
+  "total_leads": 114,
+  "cost_per_lead": 23.82,
+  "revenue": null
+ },
+ "report-03-chat.png": {
+  "business": "shop",
+  "condition": "chat",
+  "week_start": "2026-10-26",
+  "total_spend": 2715.24,
+  "total_clicks": 4856,
+  "total_leads": 114,
+  "cost_per_lead": 23.82,
+  "revenue": null
+ },
+ "report-04-clean.png": {
+  "business": "clinic",
+  "condition": "clean",
+  "week_start": "2026-11-02",
+  "total_spend": 856.75,
+  "total_clicks": 2605,
+  "total_leads": 103,
+  "cost_per_lead": 8.32,
+  "revenue": 2235.67
+ },
+ "report-04-chat.png": {
+  "business": "clinic",
+  "condition": "chat",
+  "week_start": "2026-11-02",
+  "total_spend": 856.75,
+  "total_clicks": 2605,
+  "total_leads": 103,
+  "cost_per_lead": 8.32,
+  "revenue": 2235.67
+ },
+ "report-05-clean.png": {
+  "business": "shop",
+  "condition": "clean",
+  "week_start": "2026-09-07",
+  "total_spend": 2008.46,
+  "total_clicks": 1044,
+  "total_leads": 48,
+  "cost_per_lead": 41.84,
+  "revenue": null
+ },
+ "report-05-chat.png": {
+  "business": "shop",
+  "condition": "chat",
+  "week_start": "2026-09-07",
+  "total_spend": 2008.46,
+  "total_clicks": 1044,
+  "total_leads": 48,
+  "cost_per_lead": 41.84,
+  "revenue": null
+ },
+ "report-06-clean.png": {
+  "business": "clinic",
+  "condition": "clean",
+  "week_start": "2026-11-02",
+  "total_spend": 1115.69,
+  "total_clicks": 4782,
+  "total_leads": 116,
+  "cost_per_lead": 9.62,
+  "revenue": 4551.26
+ },
+ "report-06-chat.png": {
+  "business": "clinic",
+  "condition": "chat",
+  "week_start": "2026-11-02",
+  "total_spend": 1115.69,
+  "total_clicks": 4782,
+  "total_leads": 116,
+  "cost_per_lead": 9.62,
+  "revenue": 4551.26
+ },
+ "report-07-clean.png": {
+  "business": "gym",
+  "condition": "clean",
+  "week_start": "2026-11-02",
+  "total_spend": 2254.71,
+  "total_clicks": 3380,
+  "total_leads": 85,
+  "cost_per_lead": 26.53,
+  "revenue": null
+ },
+ "report-07-chat.png": {
+  "business": "gym",
+  "condition": "chat",
+  "week_start": "2026-11-02",
+  "total_spend": 2254.71,
+  "total_clicks": 3380,
+  "total_leads": 85,
+  "cost_per_lead": 26.53,
+  "revenue": null
+ },
+ "report-08-clean.png": {
+  "business": "hotel",
+  "condition": "clean",
+  "week_start": "2026-10-05",
+  "total_spend": 2629.1,
+  "total_clicks": 4507,
+  "total_leads": 153,
+  "cost_per_lead": 17.18,
+  "revenue": 5259.91
+ },
+ "report-08-chat.png": {
+  "business": "hotel",
+  "condition": "chat",
+  "week_start": "2026-10-05",
+  "total_spend": 2629.1,
+  "total_clicks": 4507,
+  "total_leads": 153,
+  "cost_per_lead": 17.18,
+  "revenue": 5259.91
+ },
+ "report-09-clean.png": {
+  "business": "shop",
+  "condition": "clean",
+  "week_start": "2026-09-07",
+  "total_spend": 2083.1,
+  "total_clicks": 4030,
+  "total_leads": 276,
+  "cost_per_lead": 7.55,
+  "revenue": null
+ },
+ "report-09-chat.png": {
+  "business": "shop",
+  "condition": "chat",
+  "week_start": "2026-09-07",
+  "total_spend": 2083.1,
+  "total_clicks": 4030,
+  "total_leads": 276,
+  "cost_per_lead": 7.55,
+  "revenue": null
+ },
+ "report-10-clean.png": {
+  "business": "clinic",
+  "condition": "clean",
+  "week_start": "2026-11-09",
+  "total_spend": 2845.05,
+  "total_clicks": 6082,
+  "total_leads": 141,
+  "cost_per_lead": 20.18,
+  "revenue": 15470.95
+ },
+ "report-10-chat.png": {
+  "business": "clinic",
+  "condition": "chat",
+  "week_start": "2026-11-09",
+  "total_spend": 2845.05,
+  "total_clicks": 6082,
+  "total_leads": 141,
+  "cost_per_lead": 20.18,
+  "revenue": 15470.95
+ },
+ "report-11-clean.png": {
+  "business": "shop",
+  "condition": "clean",
+  "week_start": "2026-11-23",
+  "total_spend": 2139.21,
+  "total_clicks": 2183,
+  "total_leads": 145,
+  "cost_per_lead": 14.75,
+  "revenue": null
+ },
+ "report-11-chat.png": {
+  "business": "shop",
+  "condition": "chat",
+  "week_start": "2026-11-23",
+  "total_spend": 2139.21,
+  "total_clicks": 2183,
+  "total_leads": 145,
+  "cost_per_lead": 14.75,
+  "revenue": null
+ }
+}

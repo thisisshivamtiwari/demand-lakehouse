@@ -64,3 +64,12 @@ Pass:
 
 Out of scope: running the vision model itself in CI (its readings are committed data); a real ad platform, client,
 or business; checking a screenshot figure against an export when both exist.
+
+## Notes after running
+
+- 13 Dec 2026, first run: checks 1, 2 and set B passed; **set A failed with 1 accepted wrong figure**. On
+  `report-01-chat.png` (a report with no revenue), VisionPsy2-850M returned spend 3771 (the clicks total) and revenue
+  1918.42 (the real spend). C2 made spend, leads and CPL unknown, but C3 only compares revenue with the figures as
+  read, so the shifted revenue passed. The first run's summary is kept in `results/client_acceptance_first_run.json`.
+  Change: a reading that fails C2 or C3 is not used at all (every figure unknown), which is how the ai-lab experiment
+  flagged whole reports. The pass rules are unchanged; the run was repeated with this change.

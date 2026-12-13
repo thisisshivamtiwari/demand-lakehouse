@@ -1,5 +1,5 @@
 """python -m demand_lakehouse.marketing synth | report <business> <week-start> | forecast <business> <week-start> | faults |
-backtest | forecast-eval | all | ci | demo | demo-forecast"""
+backtest | forecast-eval | acceptance | all | ci | demo | demo-forecast"""
 
 import argparse
 import json
@@ -30,6 +30,7 @@ def main(argv=None) -> int:
             "faults",
             "backtest",
             "forecast-eval",
+            "acceptance",
             "all",
             "ci",
             "readme",
@@ -62,6 +63,16 @@ def main(argv=None) -> int:
         save("marketing_forecast", res)
         print(json.dumps({"backtest": res["backtest"]["by_method"], "plan_test": res["plan_test"]["events"]}, indent=1))
         readme.write(C.RESULTS, C.ROOT / "README.md")
+    elif a.cmd == "acceptance":
+        from . import acceptance
+
+        res = acceptance.run(a.data)
+        save("client_acceptance", res)
+        print(json.dumps(acceptance_summary(res), indent=1))
+        readme.write(C.RESULTS, C.ROOT / "README.md")
+        if not res["passed"]:
+            print("ACCEPTANCE FAILED", res["checks"])
+            return 1
     elif a.cmd in ("faults", "all"):
         res = faults.run(a.data, BIZ, a.week)
         save("marketing_faults", res)
@@ -112,7 +123,16 @@ def main(argv=None) -> int:
         if fgate:
             print("GATE FAILED:", fgate)
             return 1
-        print("marketing gate ok", h, bt, "forecast rules ok")
+        from . import acceptance
+
+        acc = json.loads(json.dumps(acceptance.run(a.data), default=str))
+        if not acc["passed"]:
+            print("GATE FAILED: per-client acceptance check", acc["checks"])
+            return 1
+        if acc != json.loads((C.RESULTS / "client_acceptance.json").read_text()):
+            print("GATE FAILED: acceptance results no longer match results/client_acceptance.json")
+            return 1
+        print("marketing gate ok", h, bt, "forecast rules ok", "client acceptance ok")
     return 0
 
 
@@ -125,6 +145,15 @@ def _forecaster(no_model: bool):
                 "chronos-forecasting not installed (uv sync --group forecast); using the seasonal-mean fallback", file=sys.stderr
             )
     return forecast.SeasonalMean()
+
+
+def acceptance_summary(res: dict) -> dict:
+    a, b = res["screenshots"]["set_a"], res["screenshots"]["set_b"]
+    iso = {k: v for k, v in res["isolation"].items() if k != "log"}
+    rec = {k: v for k, v in res["reconcile"].items() if k not in ("rows", "detail")}
+    sb = {k: v for k, v in b.items() if k != "rows"}
+    return {"passed": res["passed"], "checks": res["checks"], "reconcile": rec, "isolation": iso,
+            "set_a": a["all"]["all"], "set_a_by_model": {m: t["all"] for m, t in a["by_model"].items()}, "set_b": sb}  # fmt: skip
 
 
 def forecast_gate(data: Path) -> str:

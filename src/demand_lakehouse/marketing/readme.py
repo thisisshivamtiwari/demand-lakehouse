@@ -164,3 +164,96 @@ def write(results: Path, readme: Path) -> None:
     text = readme.read_text()
     body = f"{START}\n{render(results)}\n{END}"
     readme.write_text(re.sub(re.escape(START) + ".*?" + re.escape(END), lambda _: body, text, flags=re.S))
+    write_clients(results, readme)
+
+
+CSTART, CEND = "<!-- clients:start -->", "<!-- clients:end -->"
+READING = {
+    "clean": "clean reading",
+    "messy_format": "messy format (strings, £, commas, '16 Nov 2026', revenue 'None')",
+    "clicks_into_spend": "clicks copied into spend",
+    "revenue_filled_with_spend": "revenue filled with spend (no revenue shown)",
+    "week_iso_day_month_swapped": "week start as ISO with day and month swapped",
+    "leads_digit_dropped": "leads with a digit dropped",
+    "cpl_from_another_week": "cost per lead from another week",
+    "revenue_digits_swapped": "revenue with two digits swapped (known blind spot)",
+}
+
+
+def _yes(x: bool) -> str:
+    return "yes" if x else "no"
+
+
+def render_clients(results: Path) -> str:
+    acc = json.loads((results / "client_acceptance.json").read_text())
+    rec, iso = acc["reconcile"], acc["isolation"]
+    a, b = acc["screenshots"]["set_a"], acc["screenshots"]["set_b"]
+    parts = [
+        f"**Acceptance check: {'passed' if acc['passed'] else 'FAILED'}** "
+        f"({', '.join(f'{k} {"ok" if v else "FAILED"}' for k, v in acc['checks'].items())}).",
+        "",
+        "| Check | Result |",
+        "|---|---|",
+        f"| Reports fetched through the API (3 clients x 4 weeks) | {rec['reports']} |",
+        f"| Figures recomputed from the raw CSVs with `csv` + `Decimal` | {rec['figures_checked']} |",
+        f"| Figures that differ by a penny or more | {rec['mismatches']} |",
+        f"| Requests with a good key / naming another client | {iso['requests']} / {iso['naming_another_client']} |",
+        f"| Responses or uploads that reached another client | {iso['cross_client_responses_or_writes']} |",
+        f"| Bad keys refused (none, unknown, wrong case) | {iso['bad_keys_refused']}/{iso['bad_keys']} |",
+        f"| Hotel search export deleted: clinic and shop unchanged | {_yes(iso['broken_export_other_clients_unchanged'])} |",
+        "",
+        f"**Screenshot readings, set A**: the {a['readings']} real answers from the AI Lab run (24 synthetic screenshots "
+        "per model). A figure is *used* when the checks let it into the report; clicks are never used (no check covers "
+        "them), so they are counted separately.",
+        "",
+        "| Model | Used, right | Used, wrong | Wrong, held back | Right, held back (excl. clicks) | Clicks held back |",
+        "|---|---|---|---|---|---|",
+    ]
+    for m in sorted(a["by_model"]):
+        rows = [r for r in a["rows"] if r["model"] == m]
+        out = [o for r in rows for o in r["outcome"].values()]
+        clicks = sum(r["outcome"]["clicks"] == "unknown_right" for r in rows)
+        held = sum(o == "unknown_right" for o in out) - clicks
+        parts.append(
+            f"| {m} | {out.count('accepted_right')} | {out.count('accepted_wrong')} | {out.count('unknown_wrong')} | "
+            f"{held} | {clicks} |"
+        )
+    weeks = sum(r["checks"].get("week") is False for r in a["rows"])
+    c2 = sum(r["checks"].get("week") and r["checks"].get("cpl") is False for r in a["rows"])
+    c3 = sum(
+        r["checks"].get("week") and r["checks"].get("cpl") is not False and r["checks"].get("revenue") is False for r in a["rows"]
+    )
+    used = sum(all(r["checks"].get(k) is not False for k in ("week", "cpl", "revenue")) for r in a["rows"])
+    parts += [
+        "",
+        f"Readings voided: {weeks} by C1 (week read wrong; every figure on them counts as wrong, since it would land in "
+        f"the wrong week), {c2} by C2, {c3} more by C3; {used} of {a['readings']} readings used.",
+    ]
+    parts += [
+        "",
+        f"**Screenshot readings, set B**: {b['readings']} injected readings for the three clients' week of "
+        "16 Nov 2026, built from their true totals.",
+        "",
+        "| Reading | Clients where a wrong figure was used | Bad figure held back |",
+        "|---|---|---|",
+    ]
+    for name, label in READING.items():
+        rows = [r for r in b["rows"] if r["reading"] == name]
+        used_wrong = sum("accepted_wrong" in r["outcome"].values() for r in rows)
+        caught = sum("unknown_wrong" in r["outcome"].values() for r in rows)
+        held = "n/a (nothing wrong)" if name in ("clean", "messy_format") else f"{caught}/{len(rows)}"
+        parts.append(f"| {label} | {used_wrong}/{len(rows)} | {held} |")
+    parts.append("")
+    parts.append(
+        f"Faults caught {b['faults_caught']}/{b['faults']}; false unknowns on the clean and messy readings (spend, "
+        f"leads, CPL, revenue): {b['good_false_unknowns']}."
+    )
+    return "\n".join(parts)
+
+
+def write_clients(results: Path, readme: Path) -> None:
+    if not (results / "client_acceptance.json").exists():
+        return
+    text = readme.read_text()
+    body = f"{CSTART}\n{render_clients(results)}\n{CEND}"
+    readme.write_text(re.sub(re.escape(CSTART) + ".*?" + re.escape(CEND), lambda _: body, text, flags=re.S))

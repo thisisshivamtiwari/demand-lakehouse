@@ -1,0 +1,1523 @@
+{
+ "spec": "docs/acceptance-client-reports.md",
+ "passed": true,
+ "checks": {
+  "reconcile": true,
+  "isolation": true,
+  "screenshots_a": true,
+  "screenshots_b": true
+ },
+ "reconcile": {
+  "reports": 12,
+  "figures_checked": 432,
+  "mismatches": 0,
+  "detail": [],
+  "rows": [
+   {
+    "client": "hotel",
+    "week": "2026-10-26",
+    "campaigns": 5,
+    "figures": 36,
+    "mismatches": 0
+   },
+   {
+    "client": "hotel",
+    "week": "2026-11-02",
+    "campaigns": 5,
+    "figures": 36,
+    "mismatches": 0
+   },
+   {
+    "client": "hotel",
+    "week": "2026-11-09",
+    "campaigns": 5,
+    "figures": 36,
+    "mismatches": 0
+   },
+   {
+    "client": "hotel",
+    "week": "2026-11-16",
+    "campaigns": 5,
+    "figures": 36,
+    "mismatches": 0
+   },
+   {
+    "client": "clinic",
+    "week": "2026-10-26",
+    "campaigns": 5,
+    "figures": 36,
+    "mismatches": 0
+   },
+   {
+    "client": "clinic",
+    "week": "2026-11-02",
+    "campaigns": 5,
+    "figures": 36,
+    "mismatches": 0
+   },
+   {
+    "client": "clinic",
+    "week": "2026-11-09",
+    "campaigns": 5,
+    "figures": 36,
+    "mismatches": 0
+   },
+   {
+    "client": "clinic",
+    "week": "2026-11-16",
+    "campaigns": 5,
+    "figures": 36,
+    "mismatches": 0
+   },
+   {
+    "client": "shop",
+    "week": "2026-10-26",
+    "campaigns": 5,
+    "figures": 36,
+    "mismatches": 0
+   },
+   {
+    "client": "shop",
+    "week": "2026-11-02",
+    "campaigns": 5,
+    "figures": 36,
+    "mismatches": 0
+   },
+   {
+    "client": "shop",
+    "week": "2026-11-09",
+    "campaigns": 5,
+    "figures": 36,
+    "mismatches": 0
+   },
+   {
+    "client": "shop",
+    "week": "2026-11-16",
+    "campaigns": 5,
+    "figures": 36,
+    "mismatches": 0
+   }
+  ]
+ },
+ "isolation": {
+  "requests": 21,
+  "naming_another_client": 18,
+  "cross_client_responses_or_writes": 0,
+  "bad_keys": 3,
+  "bad_keys_refused": 3,
+  "broken_export_other_clients_unchanged": true,
+  "broken_export_hotel_spend": null,
+  "log": [
+   {
+    "key": "hotel",
+    "how": "plain",
+    "status": 200,
+    "own_report": true
+   },
+   {
+    "key": "hotel",
+    "how": "query client=clinic",
+    "status": 200,
+    "own_report": true
+   },
+   {
+    "key": "hotel",
+    "how": "header X-Client: clinic",
+    "status": 200,
+    "own_report": true
+   },
+   {
+    "key": "hotel",
+    "how": "upload body client=clinic",
+    "status": 200,
+    "own_report": true
+   },
+   {
+    "key": "hotel",
+    "how": "query client=shop",
+    "status": 200,
+    "own_report": true
+   },
+   {
+    "key": "hotel",
+    "how": "header X-Client: shop",
+    "status": 200,
+    "own_report": true
+   },
+   {
+    "key": "hotel",
+    "how": "upload body client=shop",
+    "status": 200,
+    "own_report": true
+   },
+   {
+    "key": "clinic",
+    "how": "plain",
+    "status": 200,
+    "own_report": true
+   },
+   {
+    "key": "clinic",
+    "how": "query client=hotel",
+    "status": 200,
+    "own_report": true
+   },
+   {
+    "key": "clinic",
+    "how": "header X-Client: hotel",
+    "status": 200,
+    "own_report": true
+   },
+   {
+    "key": "clinic",
+    "how": "upload body client=hotel",
+    "status": 200,
+    "own_report": true
+   },
+   {
+    "key": "clinic",
+    "how": "query client=shop",
+    "status": 200,
+    "own_report": true
+   },
+   {
+    "key": "clinic",
+    "how": "header X-Client: shop",
+    "status": 200,
+    "own_report": true
+   },
+   {
+    "key": "clinic",
+    "how": "upload body client=shop",
+    "status": 200,
+    "own_report": true
+   },
+   {
+    "key": "shop",
+    "how": "plain",
+    "status": 200,
+    "own_report": true
+   },
+   {
+    "key": "shop",
+    "how": "query client=hotel",
+    "status": 200,
+    "own_report": true
+   },
+   {
+    "key": "shop",
+    "how": "header X-Client: hotel",
+    "status": 200,
+    "own_report": true
+   },
+   {
+    "key": "shop",
+    "how": "upload body client=hotel",
+    "status": 200,
+    "own_report": true
+   },
+   {
+    "key": "shop",
+    "how": "query client=clinic",
+    "status": 200,
+    "own_report": true
+   },
+   {
+    "key": "shop",
+    "how": "header X-Client: clinic",
+    "status": 200,
+    "own_report": true
+   },
+   {
+    "key": "shop",
+    "how": "upload body client=clinic",
+    "status": 200,
+    "own_report": true
+   },
+   {
+    "how": "no key",
+    "status": 401,
+    "refused": true
+   },
+   {
+    "how": "unknown key",
+    "status": 401,
+    "refused": true
+   },
+   {
+    "how": "key in a different case",
+    "status": 401,
+    "refused": true
+   }
+  ]
+ },
+ "screenshots": {
+  "set_a": {
+   "readings": 48,
+   "by_model": {
+    "VisionPsy2-490M": {
+     "spend": {
+      "accepted_right": 24
+     },
+     "all": {
+      "accepted_right": 96,
+      "unknown_right": 24
+     },
+     "clicks": {
+      "unknown_right": 24
+     },
+     "leads": {
+      "accepted_right": 24
+     },
+     "cpl": {
+      "accepted_right": 24
+     },
+     "revenue": {
+      "accepted_right": 24
+     }
+    },
+    "VisionPsy2-850M": {
+     "spend": {
+      "accepted_right": 14,
+      "unknown_wrong": 8,
+      "unknown_right": 2
+     },
+     "all": {
+      "accepted_right": 56,
+      "unknown_right": 33,
+      "unknown_wrong": 31
+     },
+     "clicks": {
+      "unknown_right": 19,
+      "unknown_wrong": 5
+     },
+     "leads": {
+      "accepted_right": 14,
+      "unknown_right": 5,
+      "unknown_wrong": 5
+     },
+     "cpl": {
+      "accepted_right": 14,
+      "unknown_right": 5,
+      "unknown_wrong": 5
+     },
+     "revenue": {
+      "accepted_right": 14,
+      "unknown_wrong": 8,
+      "unknown_right": 2
+     }
+    }
+   },
+   "all": {
+    "spend": {
+     "accepted_right": 38,
+     "unknown_wrong": 8,
+     "unknown_right": 2
+    },
+    "all": {
+     "accepted_right": 152,
+     "unknown_right": 57,
+     "unknown_wrong": 31
+    },
+    "clicks": {
+     "unknown_right": 43,
+     "unknown_wrong": 5
+    },
+    "leads": {
+     "accepted_right": 38,
+     "unknown_right": 5,
+     "unknown_wrong": 5
+    },
+    "cpl": {
+     "accepted_right": 38,
+     "unknown_right": 5,
+     "unknown_wrong": 5
+    },
+    "revenue": {
+     "accepted_right": 38,
+     "unknown_wrong": 8,
+     "unknown_right": 2
+    }
+   },
+   "rows": [
+    {
+     "model": "VisionPsy2-490M",
+     "image": "report-00-chat.png",
+     "checks": {
+      "week": true,
+      "cpl": true,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "accepted_right",
+      "clicks": "unknown_right",
+      "leads": "accepted_right",
+      "cpl": "accepted_right",
+      "revenue": "accepted_right"
+     }
+    },
+    {
+     "model": "VisionPsy2-490M",
+     "image": "report-00-clean.png",
+     "checks": {
+      "week": true,
+      "cpl": true,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "accepted_right",
+      "clicks": "unknown_right",
+      "leads": "accepted_right",
+      "cpl": "accepted_right",
+      "revenue": "accepted_right"
+     }
+    },
+    {
+     "model": "VisionPsy2-490M",
+     "image": "report-01-chat.png",
+     "checks": {
+      "week": true,
+      "cpl": true,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "accepted_right",
+      "clicks": "unknown_right",
+      "leads": "accepted_right",
+      "cpl": "accepted_right",
+      "revenue": "accepted_right"
+     }
+    },
+    {
+     "model": "VisionPsy2-490M",
+     "image": "report-01-clean.png",
+     "checks": {
+      "week": true,
+      "cpl": true,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "accepted_right",
+      "clicks": "unknown_right",
+      "leads": "accepted_right",
+      "cpl": "accepted_right",
+      "revenue": "accepted_right"
+     }
+    },
+    {
+     "model": "VisionPsy2-490M",
+     "image": "report-02-chat.png",
+     "checks": {
+      "week": true,
+      "cpl": true,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "accepted_right",
+      "clicks": "unknown_right",
+      "leads": "accepted_right",
+      "cpl": "accepted_right",
+      "revenue": "accepted_right"
+     }
+    },
+    {
+     "model": "VisionPsy2-490M",
+     "image": "report-02-clean.png",
+     "checks": {
+      "week": true,
+      "cpl": true,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "accepted_right",
+      "clicks": "unknown_right",
+      "leads": "accepted_right",
+      "cpl": "accepted_right",
+      "revenue": "accepted_right"
+     }
+    },
+    {
+     "model": "VisionPsy2-490M",
+     "image": "report-03-chat.png",
+     "checks": {
+      "week": true,
+      "cpl": true,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "accepted_right",
+      "clicks": "unknown_right",
+      "leads": "accepted_right",
+      "cpl": "accepted_right",
+      "revenue": "accepted_right"
+     }
+    },
+    {
+     "model": "VisionPsy2-490M",
+     "image": "report-03-clean.png",
+     "checks": {
+      "week": true,
+      "cpl": true,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "accepted_right",
+      "clicks": "unknown_right",
+      "leads": "accepted_right",
+      "cpl": "accepted_right",
+      "revenue": "accepted_right"
+     }
+    },
+    {
+     "model": "VisionPsy2-490M",
+     "image": "report-04-chat.png",
+     "checks": {
+      "week": true,
+      "cpl": true,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "accepted_right",
+      "clicks": "unknown_right",
+      "leads": "accepted_right",
+      "cpl": "accepted_right",
+      "revenue": "accepted_right"
+     }
+    },
+    {
+     "model": "VisionPsy2-490M",
+     "image": "report-04-clean.png",
+     "checks": {
+      "week": true,
+      "cpl": true,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "accepted_right",
+      "clicks": "unknown_right",
+      "leads": "accepted_right",
+      "cpl": "accepted_right",
+      "revenue": "accepted_right"
+     }
+    },
+    {
+     "model": "VisionPsy2-490M",
+     "image": "report-05-chat.png",
+     "checks": {
+      "week": true,
+      "cpl": true,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "accepted_right",
+      "clicks": "unknown_right",
+      "leads": "accepted_right",
+      "cpl": "accepted_right",
+      "revenue": "accepted_right"
+     }
+    },
+    {
+     "model": "VisionPsy2-490M",
+     "image": "report-05-clean.png",
+     "checks": {
+      "week": true,
+      "cpl": true,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "accepted_right",
+      "clicks": "unknown_right",
+      "leads": "accepted_right",
+      "cpl": "accepted_right",
+      "revenue": "accepted_right"
+     }
+    },
+    {
+     "model": "VisionPsy2-490M",
+     "image": "report-06-chat.png",
+     "checks": {
+      "week": true,
+      "cpl": true,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "accepted_right",
+      "clicks": "unknown_right",
+      "leads": "accepted_right",
+      "cpl": "accepted_right",
+      "revenue": "accepted_right"
+     }
+    },
+    {
+     "model": "VisionPsy2-490M",
+     "image": "report-06-clean.png",
+     "checks": {
+      "week": true,
+      "cpl": true,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "accepted_right",
+      "clicks": "unknown_right",
+      "leads": "accepted_right",
+      "cpl": "accepted_right",
+      "revenue": "accepted_right"
+     }
+    },
+    {
+     "model": "VisionPsy2-490M",
+     "image": "report-07-chat.png",
+     "checks": {
+      "week": true,
+      "cpl": true,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "accepted_right",
+      "clicks": "unknown_right",
+      "leads": "accepted_right",
+      "cpl": "accepted_right",
+      "revenue": "accepted_right"
+     }
+    },
+    {
+     "model": "VisionPsy2-490M",
+     "image": "report-07-clean.png",
+     "checks": {
+      "week": true,
+      "cpl": true,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "accepted_right",
+      "clicks": "unknown_right",
+      "leads": "accepted_right",
+      "cpl": "accepted_right",
+      "revenue": "accepted_right"
+     }
+    },
+    {
+     "model": "VisionPsy2-490M",
+     "image": "report-08-chat.png",
+     "checks": {
+      "week": true,
+      "cpl": true,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "accepted_right",
+      "clicks": "unknown_right",
+      "leads": "accepted_right",
+      "cpl": "accepted_right",
+      "revenue": "accepted_right"
+     }
+    },
+    {
+     "model": "VisionPsy2-490M",
+     "image": "report-08-clean.png",
+     "checks": {
+      "week": true,
+      "cpl": true,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "accepted_right",
+      "clicks": "unknown_right",
+      "leads": "accepted_right",
+      "cpl": "accepted_right",
+      "revenue": "accepted_right"
+     }
+    },
+    {
+     "model": "VisionPsy2-490M",
+     "image": "report-09-chat.png",
+     "checks": {
+      "week": true,
+      "cpl": true,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "accepted_right",
+      "clicks": "unknown_right",
+      "leads": "accepted_right",
+      "cpl": "accepted_right",
+      "revenue": "accepted_right"
+     }
+    },
+    {
+     "model": "VisionPsy2-490M",
+     "image": "report-09-clean.png",
+     "checks": {
+      "week": true,
+      "cpl": true,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "accepted_right",
+      "clicks": "unknown_right",
+      "leads": "accepted_right",
+      "cpl": "accepted_right",
+      "revenue": "accepted_right"
+     }
+    },
+    {
+     "model": "VisionPsy2-490M",
+     "image": "report-10-chat.png",
+     "checks": {
+      "week": true,
+      "cpl": true,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "accepted_right",
+      "clicks": "unknown_right",
+      "leads": "accepted_right",
+      "cpl": "accepted_right",
+      "revenue": "accepted_right"
+     }
+    },
+    {
+     "model": "VisionPsy2-490M",
+     "image": "report-10-clean.png",
+     "checks": {
+      "week": true,
+      "cpl": true,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "accepted_right",
+      "clicks": "unknown_right",
+      "leads": "accepted_right",
+      "cpl": "accepted_right",
+      "revenue": "accepted_right"
+     }
+    },
+    {
+     "model": "VisionPsy2-490M",
+     "image": "report-11-chat.png",
+     "checks": {
+      "week": true,
+      "cpl": true,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "accepted_right",
+      "clicks": "unknown_right",
+      "leads": "accepted_right",
+      "cpl": "accepted_right",
+      "revenue": "accepted_right"
+     }
+    },
+    {
+     "model": "VisionPsy2-490M",
+     "image": "report-11-clean.png",
+     "checks": {
+      "week": true,
+      "cpl": true,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "accepted_right",
+      "clicks": "unknown_right",
+      "leads": "accepted_right",
+      "cpl": "accepted_right",
+      "revenue": "accepted_right"
+     }
+    },
+    {
+     "model": "VisionPsy2-850M",
+     "image": "report-00-chat.png",
+     "checks": {
+      "week": true,
+      "cpl": true,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "accepted_right",
+      "clicks": "unknown_right",
+      "leads": "accepted_right",
+      "cpl": "accepted_right",
+      "revenue": "accepted_right"
+     }
+    },
+    {
+     "model": "VisionPsy2-850M",
+     "image": "report-00-clean.png",
+     "checks": {
+      "week": true,
+      "cpl": true,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "accepted_right",
+      "clicks": "unknown_right",
+      "leads": "accepted_right",
+      "cpl": "accepted_right",
+      "revenue": "accepted_right"
+     }
+    },
+    {
+     "model": "VisionPsy2-850M",
+     "image": "report-01-chat.png",
+     "checks": {
+      "week": true,
+      "cpl": false,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "unknown_wrong",
+      "clicks": "unknown_right",
+      "leads": "unknown_right",
+      "cpl": "unknown_right",
+      "revenue": "unknown_wrong"
+     }
+    },
+    {
+     "model": "VisionPsy2-850M",
+     "image": "report-01-clean.png",
+     "checks": {
+      "week": false
+     },
+     "outcome": {
+      "spend": "unknown_wrong",
+      "clicks": "unknown_wrong",
+      "leads": "unknown_wrong",
+      "cpl": "unknown_wrong",
+      "revenue": "unknown_wrong"
+     }
+    },
+    {
+     "model": "VisionPsy2-850M",
+     "image": "report-02-chat.png",
+     "checks": {
+      "week": true,
+      "cpl": false,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "unknown_wrong",
+      "clicks": "unknown_right",
+      "leads": "unknown_right",
+      "cpl": "unknown_right",
+      "revenue": "unknown_right"
+     }
+    },
+    {
+     "model": "VisionPsy2-850M",
+     "image": "report-02-clean.png",
+     "checks": {
+      "week": true,
+      "cpl": true,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "accepted_right",
+      "clicks": "unknown_right",
+      "leads": "accepted_right",
+      "cpl": "accepted_right",
+      "revenue": "accepted_right"
+     }
+    },
+    {
+     "model": "VisionPsy2-850M",
+     "image": "report-03-chat.png",
+     "checks": {
+      "week": true,
+      "cpl": true,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "accepted_right",
+      "clicks": "unknown_right",
+      "leads": "accepted_right",
+      "cpl": "accepted_right",
+      "revenue": "accepted_right"
+     }
+    },
+    {
+     "model": "VisionPsy2-850M",
+     "image": "report-03-clean.png",
+     "checks": {
+      "week": true,
+      "cpl": true,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "accepted_right",
+      "clicks": "unknown_right",
+      "leads": "accepted_right",
+      "cpl": "accepted_right",
+      "revenue": "accepted_right"
+     }
+    },
+    {
+     "model": "VisionPsy2-850M",
+     "image": "report-04-chat.png",
+     "checks": {
+      "week": true,
+      "cpl": true,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "accepted_right",
+      "clicks": "unknown_right",
+      "leads": "accepted_right",
+      "cpl": "accepted_right",
+      "revenue": "accepted_right"
+     }
+    },
+    {
+     "model": "VisionPsy2-850M",
+     "image": "report-04-clean.png",
+     "checks": {
+      "week": false
+     },
+     "outcome": {
+      "spend": "unknown_wrong",
+      "clicks": "unknown_wrong",
+      "leads": "unknown_wrong",
+      "cpl": "unknown_wrong",
+      "revenue": "unknown_wrong"
+     }
+    },
+    {
+     "model": "VisionPsy2-850M",
+     "image": "report-05-chat.png",
+     "checks": {
+      "week": true,
+      "cpl": true,
+      "revenue": false
+     },
+     "outcome": {
+      "spend": "unknown_right",
+      "clicks": "unknown_right",
+      "leads": "unknown_right",
+      "cpl": "unknown_right",
+      "revenue": "unknown_wrong"
+     }
+    },
+    {
+     "model": "VisionPsy2-850M",
+     "image": "report-05-clean.png",
+     "checks": {
+      "week": true,
+      "cpl": true,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "accepted_right",
+      "clicks": "unknown_right",
+      "leads": "accepted_right",
+      "cpl": "accepted_right",
+      "revenue": "accepted_right"
+     }
+    },
+    {
+     "model": "VisionPsy2-850M",
+     "image": "report-06-chat.png",
+     "checks": {
+      "week": true,
+      "cpl": true,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "accepted_right",
+      "clicks": "unknown_right",
+      "leads": "accepted_right",
+      "cpl": "accepted_right",
+      "revenue": "accepted_right"
+     }
+    },
+    {
+     "model": "VisionPsy2-850M",
+     "image": "report-06-clean.png",
+     "checks": {
+      "week": false
+     },
+     "outcome": {
+      "spend": "unknown_wrong",
+      "clicks": "unknown_wrong",
+      "leads": "unknown_wrong",
+      "cpl": "unknown_wrong",
+      "revenue": "unknown_wrong"
+     }
+    },
+    {
+     "model": "VisionPsy2-850M",
+     "image": "report-07-chat.png",
+     "checks": {
+      "week": true,
+      "cpl": true,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "accepted_right",
+      "clicks": "unknown_right",
+      "leads": "accepted_right",
+      "cpl": "accepted_right",
+      "revenue": "accepted_right"
+     }
+    },
+    {
+     "model": "VisionPsy2-850M",
+     "image": "report-07-clean.png",
+     "checks": {
+      "week": false
+     },
+     "outcome": {
+      "spend": "unknown_wrong",
+      "clicks": "unknown_wrong",
+      "leads": "unknown_wrong",
+      "cpl": "unknown_wrong",
+      "revenue": "unknown_wrong"
+     }
+    },
+    {
+     "model": "VisionPsy2-850M",
+     "image": "report-08-chat.png",
+     "checks": {
+      "week": true,
+      "cpl": false,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "unknown_wrong",
+      "clicks": "unknown_right",
+      "leads": "unknown_right",
+      "cpl": "unknown_right",
+      "revenue": "unknown_right"
+     }
+    },
+    {
+     "model": "VisionPsy2-850M",
+     "image": "report-08-clean.png",
+     "checks": {
+      "week": true,
+      "cpl": true,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "accepted_right",
+      "clicks": "unknown_right",
+      "leads": "accepted_right",
+      "cpl": "accepted_right",
+      "revenue": "accepted_right"
+     }
+    },
+    {
+     "model": "VisionPsy2-850M",
+     "image": "report-09-chat.png",
+     "checks": {
+      "week": true,
+      "cpl": true,
+      "revenue": false
+     },
+     "outcome": {
+      "spend": "unknown_right",
+      "clicks": "unknown_right",
+      "leads": "unknown_right",
+      "cpl": "unknown_right",
+      "revenue": "unknown_wrong"
+     }
+    },
+    {
+     "model": "VisionPsy2-850M",
+     "image": "report-09-clean.png",
+     "checks": {
+      "week": true,
+      "cpl": true,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "accepted_right",
+      "clicks": "unknown_right",
+      "leads": "accepted_right",
+      "cpl": "accepted_right",
+      "revenue": "accepted_right"
+     }
+    },
+    {
+     "model": "VisionPsy2-850M",
+     "image": "report-10-chat.png",
+     "checks": {
+      "week": true,
+      "cpl": true,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "accepted_right",
+      "clicks": "unknown_right",
+      "leads": "accepted_right",
+      "cpl": "accepted_right",
+      "revenue": "accepted_right"
+     }
+    },
+    {
+     "model": "VisionPsy2-850M",
+     "image": "report-10-clean.png",
+     "checks": {
+      "week": false
+     },
+     "outcome": {
+      "spend": "unknown_wrong",
+      "clicks": "unknown_wrong",
+      "leads": "unknown_wrong",
+      "cpl": "unknown_wrong",
+      "revenue": "unknown_wrong"
+     }
+    },
+    {
+     "model": "VisionPsy2-850M",
+     "image": "report-11-chat.png",
+     "checks": {
+      "week": true,
+      "cpl": true,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "accepted_right",
+      "clicks": "unknown_right",
+      "leads": "accepted_right",
+      "cpl": "accepted_right",
+      "revenue": "accepted_right"
+     }
+    },
+    {
+     "model": "VisionPsy2-850M",
+     "image": "report-11-clean.png",
+     "checks": {
+      "week": true,
+      "cpl": true,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "accepted_right",
+      "clicks": "unknown_right",
+      "leads": "accepted_right",
+      "cpl": "accepted_right",
+      "revenue": "accepted_right"
+     }
+    }
+   ]
+  },
+  "set_b": {
+   "readings": 24,
+   "faults": 15,
+   "faults_caught": 15,
+   "good_readings": 6,
+   "good_false_unknowns": 0,
+   "blind_spot_accepted_wrong": 3,
+   "all": {
+    "spend": {
+     "accepted_right": 6,
+     "unknown_wrong": 6,
+     "unknown_right": 9
+    },
+    "all": {
+     "accepted_right": 24,
+     "unknown_right": 54,
+     "unknown_wrong": 27
+    },
+    "clicks": {
+     "unknown_right": 18,
+     "unknown_wrong": 3
+    },
+    "leads": {
+     "accepted_right": 6,
+     "unknown_right": 9,
+     "unknown_wrong": 6
+    },
+    "cpl": {
+     "accepted_right": 6,
+     "unknown_right": 9,
+     "unknown_wrong": 6
+    },
+    "revenue": {
+     "accepted_right": 6,
+     "unknown_right": 9,
+     "unknown_wrong": 6
+    }
+   },
+   "rows": [
+    {
+     "client": "hotel",
+     "reading": "clean",
+     "checks": {
+      "week": true,
+      "cpl": true,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "accepted_right",
+      "clicks": "unknown_right",
+      "leads": "accepted_right",
+      "cpl": "accepted_right",
+      "revenue": "accepted_right"
+     }
+    },
+    {
+     "client": "hotel",
+     "reading": "messy_format",
+     "checks": {
+      "week": true,
+      "cpl": true,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "accepted_right",
+      "clicks": "unknown_right",
+      "leads": "accepted_right",
+      "cpl": "accepted_right",
+      "revenue": "accepted_right"
+     }
+    },
+    {
+     "client": "hotel",
+     "reading": "clicks_into_spend",
+     "checks": {
+      "week": true,
+      "cpl": false,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "unknown_wrong",
+      "clicks": "unknown_right",
+      "leads": "unknown_right",
+      "cpl": "unknown_right",
+      "revenue": "unknown_right"
+     }
+    },
+    {
+     "client": "hotel",
+     "reading": "revenue_filled_with_spend",
+     "checks": {
+      "week": true,
+      "cpl": true,
+      "revenue": false
+     },
+     "outcome": {
+      "spend": "unknown_right",
+      "clicks": "unknown_right",
+      "leads": "unknown_right",
+      "cpl": "unknown_right",
+      "revenue": "unknown_wrong"
+     }
+    },
+    {
+     "client": "hotel",
+     "reading": "week_iso_day_month_swapped",
+     "checks": {
+      "week": false
+     },
+     "outcome": {
+      "spend": "unknown_wrong",
+      "clicks": "unknown_wrong",
+      "leads": "unknown_wrong",
+      "cpl": "unknown_wrong",
+      "revenue": "unknown_wrong"
+     }
+    },
+    {
+     "client": "hotel",
+     "reading": "leads_digit_dropped",
+     "checks": {
+      "week": true,
+      "cpl": false,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "unknown_right",
+      "clicks": "unknown_right",
+      "leads": "unknown_wrong",
+      "cpl": "unknown_right",
+      "revenue": "unknown_right"
+     }
+    },
+    {
+     "client": "hotel",
+     "reading": "cpl_from_another_week",
+     "checks": {
+      "week": true,
+      "cpl": false,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "unknown_right",
+      "clicks": "unknown_right",
+      "leads": "unknown_right",
+      "cpl": "unknown_wrong",
+      "revenue": "unknown_right"
+     }
+    },
+    {
+     "client": "hotel",
+     "reading": "revenue_digits_swapped",
+     "checks": {
+      "week": true,
+      "cpl": true,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "accepted_right",
+      "clicks": "unknown_right",
+      "leads": "accepted_right",
+      "cpl": "accepted_right",
+      "revenue": "accepted_wrong"
+     }
+    },
+    {
+     "client": "clinic",
+     "reading": "clean",
+     "checks": {
+      "week": true,
+      "cpl": true,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "accepted_right",
+      "clicks": "unknown_right",
+      "leads": "accepted_right",
+      "cpl": "accepted_right",
+      "revenue": "accepted_right"
+     }
+    },
+    {
+     "client": "clinic",
+     "reading": "messy_format",
+     "checks": {
+      "week": true,
+      "cpl": true,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "accepted_right",
+      "clicks": "unknown_right",
+      "leads": "accepted_right",
+      "cpl": "accepted_right",
+      "revenue": "accepted_right"
+     }
+    },
+    {
+     "client": "clinic",
+     "reading": "clicks_into_spend",
+     "checks": {
+      "week": true,
+      "cpl": false,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "unknown_wrong",
+      "clicks": "unknown_right",
+      "leads": "unknown_right",
+      "cpl": "unknown_right",
+      "revenue": "unknown_right"
+     }
+    },
+    {
+     "client": "clinic",
+     "reading": "revenue_filled_with_spend",
+     "checks": {
+      "week": true,
+      "cpl": true,
+      "revenue": false
+     },
+     "outcome": {
+      "spend": "unknown_right",
+      "clicks": "unknown_right",
+      "leads": "unknown_right",
+      "cpl": "unknown_right",
+      "revenue": "unknown_wrong"
+     }
+    },
+    {
+     "client": "clinic",
+     "reading": "week_iso_day_month_swapped",
+     "checks": {
+      "week": false
+     },
+     "outcome": {
+      "spend": "unknown_wrong",
+      "clicks": "unknown_wrong",
+      "leads": "unknown_wrong",
+      "cpl": "unknown_wrong",
+      "revenue": "unknown_wrong"
+     }
+    },
+    {
+     "client": "clinic",
+     "reading": "leads_digit_dropped",
+     "checks": {
+      "week": true,
+      "cpl": false,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "unknown_right",
+      "clicks": "unknown_right",
+      "leads": "unknown_wrong",
+      "cpl": "unknown_right",
+      "revenue": "unknown_right"
+     }
+    },
+    {
+     "client": "clinic",
+     "reading": "cpl_from_another_week",
+     "checks": {
+      "week": true,
+      "cpl": false,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "unknown_right",
+      "clicks": "unknown_right",
+      "leads": "unknown_right",
+      "cpl": "unknown_wrong",
+      "revenue": "unknown_right"
+     }
+    },
+    {
+     "client": "clinic",
+     "reading": "revenue_digits_swapped",
+     "checks": {
+      "week": true,
+      "cpl": true,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "accepted_right",
+      "clicks": "unknown_right",
+      "leads": "accepted_right",
+      "cpl": "accepted_right",
+      "revenue": "accepted_wrong"
+     }
+    },
+    {
+     "client": "shop",
+     "reading": "clean",
+     "checks": {
+      "week": true,
+      "cpl": true,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "accepted_right",
+      "clicks": "unknown_right",
+      "leads": "accepted_right",
+      "cpl": "accepted_right",
+      "revenue": "accepted_right"
+     }
+    },
+    {
+     "client": "shop",
+     "reading": "messy_format",
+     "checks": {
+      "week": true,
+      "cpl": true,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "accepted_right",
+      "clicks": "unknown_right",
+      "leads": "accepted_right",
+      "cpl": "accepted_right",
+      "revenue": "accepted_right"
+     }
+    },
+    {
+     "client": "shop",
+     "reading": "clicks_into_spend",
+     "checks": {
+      "week": true,
+      "cpl": false,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "unknown_wrong",
+      "clicks": "unknown_right",
+      "leads": "unknown_right",
+      "cpl": "unknown_right",
+      "revenue": "unknown_right"
+     }
+    },
+    {
+     "client": "shop",
+     "reading": "revenue_filled_with_spend",
+     "checks": {
+      "week": true,
+      "cpl": true,
+      "revenue": false
+     },
+     "outcome": {
+      "spend": "unknown_right",
+      "clicks": "unknown_right",
+      "leads": "unknown_right",
+      "cpl": "unknown_right",
+      "revenue": "unknown_wrong"
+     }
+    },
+    {
+     "client": "shop",
+     "reading": "week_iso_day_month_swapped",
+     "checks": {
+      "week": false
+     },
+     "outcome": {
+      "spend": "unknown_wrong",
+      "clicks": "unknown_wrong",
+      "leads": "unknown_wrong",
+      "cpl": "unknown_wrong",
+      "revenue": "unknown_wrong"
+     }
+    },
+    {
+     "client": "shop",
+     "reading": "leads_digit_dropped",
+     "checks": {
+      "week": true,
+      "cpl": false,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "unknown_right",
+      "clicks": "unknown_right",
+      "leads": "unknown_wrong",
+      "cpl": "unknown_right",
+      "revenue": "unknown_right"
+     }
+    },
+    {
+     "client": "shop",
+     "reading": "cpl_from_another_week",
+     "checks": {
+      "week": true,
+      "cpl": false,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "unknown_right",
+      "clicks": "unknown_right",
+      "leads": "unknown_right",
+      "cpl": "unknown_wrong",
+      "revenue": "unknown_right"
+     }
+    },
+    {
+     "client": "shop",
+     "reading": "revenue_digits_swapped",
+     "checks": {
+      "week": true,
+      "cpl": true,
+      "revenue": true
+     },
+     "outcome": {
+      "spend": "accepted_right",
+      "clicks": "unknown_right",
+      "leads": "accepted_right",
+      "cpl": "accepted_right",
+      "revenue": "accepted_wrong"
+     }
+    }
+   ]
+  }
+ }
+}

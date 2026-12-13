@@ -234,3 +234,50 @@ about; a forecast that takes a vague sentence and invents a size is wrong and lo
    with a plan cannot use). The plan test is mixed: the sized pause cut the error per day from 3.56 to 1.33, the
    sized promotion raised it from 3.33 to 4.22, because the model over-moves (1.2x and 1.5x the size). The naive forecaster cannot take a plan at
    all, so the fair claim is "it can use a plan, and needs calibrating before the number is trusted".
+
+## 10. Addendum (13 Dec 2026): one weekly report per client, and forwarded screenshots
+
+**What changed.** The weekly report is served to three made-up clients from one FastAPI service (`api.py`), the
+client taken only from the API key, and a forwarded dashboard screenshot can be added as an input once a small vision
+model has read it into JSON (`screenshots.py`). The acceptance check (`docs/acceptance-client-reports.md`) was written
+and committed before the first run; `acceptance.py` runs it and the CI gate replays it.
+
+**Design choices.**
+- No parameter names a client, anywhere. The usual bug is a convenience field (`?client=`, a body field) that someone
+  later trusts. If the service has nowhere to put a client name, there is nothing to forget to check. Extra body
+  fields are ignored, not rejected, so a test can send one and see it has no effect.
+- Reconciliation uses a second code path (`csv` + `Decimal`, no pandas, no shared helpers). Recomputing with the same
+  code would only prove the code agrees with itself.
+- Screenshot checks are arithmetic, not a second model: spend / leads = CPL, revenue must not equal another figure,
+  the week must match. They cost nothing and need no network. Clicks have no check, so they are never used; that is
+  stated in the report, not hidden.
+- One failed check voids the whole reading. This came from the first run, below.
+
+**Results** (README tables, from `results/client_acceptance.json`): 12 reports, 432 figures recomputed, 0 differ by a
+penny; 21 requests with good keys (18 naming another client), 0 reached another client; 3/3 bad keys refused; a deleted
+hotel export left the clinic and shop reports unchanged. Screenshots: 0 wrong figures used across 48 real model readings
+and 21 injected ones (the blind-spot readings are counted separately); 15/15 injected faults held back; 0 false unknowns on
+the clean and messy readings. VisionPsy2-490M: 96 of its figures used, all right; 850M: 56 used, all right, 31 wrong ones
+held back, 14 right ones lost with voided readings.
+
+**Failure modes I saw.**
+- The first run failed the acceptance check. The 850M shifted every figure one place on one report (clicks into
+  spend, the real spend into a revenue field the report did not have). C2 held back spend, leads and CPL, but C3
+  compared revenue only with the figures as read, and the real spend was no longer among them. A figure-level rule
+  assumed the errors were independent; they were not. Fix: a failed check voids the reading.
+- The tests then found a second gap: an unreadable spend ("lots") made C2 "not checkable" rather than failed, so the
+  revenue still passed. Unreadable now counts as failed.
+- The blind spot stays: a single consistent misread (revenue with two digits swapped) passes, 3/3. Only another
+  source (the CRM export, a second read) can catch that.
+
+**Interview questions.**
+1. *How do you stop one client seeing another's data in a reporting API?* Take the tenant from the credential and give
+   the API nowhere else to take it from; then test it by trying every other way to name a tenant (query, header, body)
+   and comparing each response with the report built straight from that tenant's own folder.
+2. *Why reconcile with a second implementation?* A bug in a shared helper passes any test that reuses it. `Decimal`
+   also rules out float rounding as the reason two numbers agree.
+3. *Why not let a bigger model check the small model's reading?* It would cost money and latency and still not be
+   ground truth. Arithmetic identities on the same screenshot caught every wrong figure here except a consistent
+   single misread, and their misses can be listed in advance.
+4. *Why void the whole reading when one check fails?* Because the errors are correlated: a model that misplaces one
+   figure has often misplaced its neighbours. The run showed that directly, at the cost of 14 right figures held back.

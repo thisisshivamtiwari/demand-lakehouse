@@ -295,6 +295,75 @@ says in its method line that the plan was not used.
 
 Sample reports for all three businesses: [docs/marketing-reports.md](docs/marketing-reports.md).
 
+### One weekly report per client, from one service (13 Dec 2026)
+
+The module above builds one business's report. Serving it to several clients adds two ways to get it wrong: a client
+sees another client's rows, and a figure arrives some other way than an export, here a forwarded dashboard screenshot
+read by a small vision model. `api.py` (FastAPI) serves `GET /report`, `GET /report.md` and `POST /screenshots`. The
+client comes **only from the API key**: no route, query parameter, header or body field names a client, and extra
+fields such as `client` are ignored. `clients.py` keeps only the SHA-256 of each key (the three keys are demo values
+for the made-up businesses).
+
+A screenshot reading goes through `screenshots.py`: normalise the model's text (currency signs, commas, the string
+"None", common date formats), then three fixed checks. **C1**: the week on the screenshot must be the report's week.
+**C2**: spend / leads must equal the cost per lead read. **C3**: a revenue equal to another figure on the reading is
+suspect; an empty revenue is stored as null, not as the word "None". A reading that fails any check is not used at
+all. Clicks have no check, so they are never used; revenue that passes is labelled "single read, no cross-check".
+The checks and the 48 real model readings come from the AI Lab experiment of 12 Dec 2026
+([ai-lab/2026-12-12-ad-report-numbers](https://github.com/thisisshivamtiwari/ai-lab/tree/main/2026-12-12-ad-report-numbers):
+VisionPsy2-490M and 850M on 24 synthetic ad-report screenshots); the models are not run here.
+
+The [acceptance check](docs/acceptance-client-reports.md) was written and committed before the first run: every figure
+reconciles to the penny with an independent recomputation from the raw CSVs, no request reaches another client, and no
+wrong screenshot figure is used. **The first run failed it**: on one chat-forwarded report VisionPsy2-850M shifted every
+figure one place (clicks into spend, the real spend into revenue, on a report that showed no revenue). C2 held back the
+spend, but C3 only compares revenue with the figures as read, so 1,918.42 went into the report as revenue. The fix
+(any failed check voids the whole reading) is recorded with a date in the acceptance file, and the first run's summary
+is kept in `results/client_acceptance_first_run.json`. Generated from `results/client_acceptance.json`:
+
+<!-- clients:start -->
+**Acceptance check: passed** (reconcile ok, isolation ok, screenshots_a ok, screenshots_b ok).
+
+| Check | Result |
+|---|---|
+| Reports fetched through the API (3 clients x 4 weeks) | 12 |
+| Figures recomputed from the raw CSVs with `csv` + `Decimal` | 432 |
+| Figures that differ by a penny or more | 0 |
+| Requests with a good key / naming another client | 21 / 18 |
+| Responses or uploads that reached another client | 0 |
+| Bad keys refused (none, unknown, wrong case) | 3/3 |
+| Hotel search export deleted: clinic and shop unchanged | yes |
+
+**Screenshot readings, set A**: the 48 real answers from the AI Lab run (24 synthetic screenshots per model). A figure is *used* when the checks let it into the report; clicks are never used (no check covers them), so they are counted separately.
+
+| Model | Used, right | Used, wrong | Wrong, held back | Right, held back (excl. clicks) | Clicks held back |
+|---|---|---|---|---|---|
+| VisionPsy2-490M | 96 | 0 | 0 | 0 | 24 |
+| VisionPsy2-850M | 56 | 0 | 31 | 14 | 19 |
+
+Readings voided: 5 by C1 (week read wrong; every figure on them counts as wrong, since it would land in the wrong week), 3 by C2, 2 more by C3; 38 of 48 readings used.
+
+**Screenshot readings, set B**: 24 injected readings for the three clients' week of 16 Nov 2026, built from their true totals.
+
+| Reading | Clients where a wrong figure was used | Bad figure held back |
+|---|---|---|
+| clean reading | 0/3 | n/a (nothing wrong) |
+| messy format (strings, £, commas, '16 Nov 2026', revenue 'None') | 0/3 | n/a (nothing wrong) |
+| clicks copied into spend | 0/3 | 3/3 |
+| revenue filled with spend (no revenue shown) | 0/3 | 3/3 |
+| week start as ISO with day and month swapped | 0/3 | 3/3 |
+| leads with a digit dropped | 0/3 | 3/3 |
+| cost per lead from another week | 0/3 | 3/3 |
+| revenue with two digits swapped (known blind spot) | 3/3 | 0/3 |
+
+Faults caught 15/15; false unknowns on the clean and messy readings (spend, leads, CPL, revenue): 0.
+<!-- clients:end -->
+
+What this does not show: the checks catch figures that disagree with each other, not a single misread that stays
+consistent. A revenue with two digits swapped passes on all three clients (the known blind spot, listed before the
+run). The 850M's right figures are held back more often (whole readings voided) than the 490M's, which read every figure
+right once normalised. All of it is synthetic: three made-up businesses, made-up screenshots, no real ad account.
+
 ## Run it
 
 ```bash
@@ -310,7 +379,9 @@ uv run python -m demand_lakehouse demo            # paced walk-through of the re
 uv run python -m demand_lakehouse.marketing synth    # synthetic exports for the hotel, clinic and shop (data/marketing/)
 uv run python -m demand_lakehouse.marketing report hotel 2026-11-16   # one weekly report, printed as markdown
 uv run python -m demand_lakehouse.marketing all      # fault suite + backtest + sample reports -> results/, README, docs/
-uv run python -m demand_lakehouse.marketing ci       # gate: 0 wrong figures, 0 crashes, results reproduce, plan rules hold (no Spark, no model)
+uv run python -m demand_lakehouse.marketing acceptance   # per-client acceptance check -> results/client_acceptance.json, README
+uv run python -m demand_lakehouse.marketing ci       # gate: 0 wrong figures, 0 crashes, results reproduce, plan rules hold, acceptance passes (no Spark, no model)
+uv run uvicorn demand_lakehouse.marketing.api:app    # per-client service; curl -H "Authorization: Bearer dl-demo-hotel" "localhost:8000/report.md?week=2026-11-16"
 uv sync --group forecast                             # + chronos-forecasting[text] (torch; weights download on first use, ~1.5 GB)
 uv run python -m demand_lakehouse.marketing forecast hotel 2026-11-16   # next week's leads per source with data/marketing/plans/hotel.yaml
 uv run python -m demand_lakehouse.marketing forecast-eval               # no-plan backtest + plan test -> results/marketing_forecast.json, README

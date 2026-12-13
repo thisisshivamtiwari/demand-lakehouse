@@ -131,4 +131,12 @@ def to_markdown(rep: dict) -> str:
         lines.append("| " + " | ".join(cells) + " |")
     if rep["unknown_because"]:
         lines += ["", "Unknown because:"] + [f"- {r}" for r in rep["unknown_because"].values()]
+    shot = rep.get("screenshot")
+    if shot:
+        lines += ["", f"Forwarded screenshot, read by {shot['model'] or 'a vision model'} and checked:", ""]
+        lines += ["| Figure | Value | Status | Why |", "|---|---|---|---|"]
+        for name, fig in shot["figures"].items():
+            money = name in ("spend", "cpl", "revenue")
+            value = "-" if fig["value"] is None else f(fig["value"] if money else int(fig["value"]), money)
+            lines.append(f"| {name} | {value} | {fig['status']} | {fig['reason']} |")
     return "\n".join(lines) + "\n"

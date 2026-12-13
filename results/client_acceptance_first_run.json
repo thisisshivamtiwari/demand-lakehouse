@@ -1,0 +1,80 @@
+{
+ "passed": false,
+ "checks": {
+  "reconcile": true,
+  "isolation": true,
+  "screenshots_a": false,
+  "screenshots_b": true
+ },
+ "reconcile": {
+  "reports": 12,
+  "figures_checked": 432,
+  "mismatches": 0
+ },
+ "isolation": {
+  "requests": 21,
+  "naming_another_client": 18,
+  "cross_client_responses_or_writes": 0,
+  "bad_keys": 3,
+  "bad_keys_refused": 3,
+  "broken_export_other_clients_unchanged": true,
+  "broken_export_hotel_spend": null
+ },
+ "set_a": {
+  "accepted_right": 160,
+  "unknown_right": 49,
+  "unknown_wrong": 30,
+  "accepted_wrong": 1
+ },
+ "set_a_by_model": {
+  "VisionPsy2-490M": {
+   "accepted_right": 96,
+   "unknown_right": 24
+  },
+  "VisionPsy2-850M": {
+   "accepted_right": 64,
+   "unknown_right": 25,
+   "unknown_wrong": 30,
+   "accepted_wrong": 1
+  }
+ },
+ "set_b": {
+  "readings": 24,
+  "faults": 15,
+  "faults_caught": 15,
+  "good_readings": 6,
+  "good_false_unknowns": 0,
+  "blind_spot_accepted_wrong": 3,
+  "all": {
+   "spend": {
+    "accepted_right": 9,
+    "unknown_wrong": 6,
+    "unknown_right": 6
+   },
+   "all": {
+    "accepted_right": 42,
+    "unknown_right": 36,
+    "unknown_wrong": 27
+   },
+   "clicks": {
+    "unknown_right": 18,
+    "unknown_wrong": 3
+   },
+   "leads": {
+    "accepted_right": 9,
+    "unknown_right": 6,
+    "unknown_wrong": 6
+   },
+   "cpl": {
+    "accepted_right": 9,
+    "unknown_right": 6,
+    "unknown_wrong": 6
+   },
+   "revenue": {
+    "accepted_right": 15,
+    "unknown_wrong": 6
+   }
+  }
+ },
+ "note": "First run, 13 Dec 2026, rules as written. Failed set A: one accepted wrong figure (VisionPsy2-850M, report-01-chat: revenue 1918.42 accepted for a report with no revenue; the model shifted spend into revenue and clicks into spend). Fixed by the 13 Dec note in docs/acceptance-client-reports.md."
+}
