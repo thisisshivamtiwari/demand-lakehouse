@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from . import budget, report
+from . import budget, lift, report
 
 STATUS_WORDS = {
     budget.ON_PLAN: "on plan",
@@ -64,6 +64,7 @@ def build(folder: Path, week_start, plan_path: Path, business: str = "") -> dict
     prev = report.build(folder, start - pd.Timedelta(days=7), business)
     chk = budget.check(folder, start, plan)
     changes = [str(c["what"]) for c in plan.get("changes") or [] if pd.Timestamp(c["week"]) == start]
+    holdout = lift.reading(folder, start, plan["holdout"]) if plan.get("holdout") else None
     return {
         "business": business,
         "week": rep["week"],
@@ -73,6 +74,7 @@ def build(folder: Path, week_start, plan_path: Path, business: str = "") -> dict
         "week_on_week": week_on_week(rep, prev),
         "move": move_rule(rep, plan),
         "changes": changes,
+        "lift": holdout,
     }
 
 
@@ -97,10 +99,34 @@ def next_steps(page: dict) -> list[str]:
                    f"{mv['to']} (cost per lead {_m(mv['from_cpl'], cur)} against {_m(mv['to_cpl'], cur)}).")  # fmt: skip
     elif mv["status"] in ("move", "unknown"):
         out.append(f"No budget move on {p}: spend, leads or cost per lead unknown this week.")
+    elif mv["status"] == "held" and mv["why"] == "fewer than two campaigns":
+        out.append(f"No budget move on {p}: fewer than two campaigns ran there this week.")
     elif mv["status"] == "held":
         leads = ", ".join(f"{k} {v}" for k, v in mv["leads"].items())
         out.append(f"No budget move on {p}: the rule needs {mv['min_leads']}+ leads on every campaign; this week {leads}.")
     out.append("Any change to the offer or the budget needs the client's approval first.")
+    return out
+
+
+def lift_lines(r: dict, cur: str) -> list[str]:
+    name = r["campaign"]
+    if r["status"] == "unknown":
+        return [f"{name}: lift unknown this week ({r['why']})."]
+    if r["status"] == "broken":
+        return [f"{name}: holdout broken, the campaign spent {_m(r['spent_in_off_weeks'], cur)} in off weeks; no lift reading."]
+    if r["status"] == "too_few_weeks":
+        return [f"{name}: holdout running since {r['start']} ({r['on_weeks']} weeks on, {r['off_weeks']} off); "
+                "a reading needs 2 of each."]  # fmt: skip
+    off = " (off this week)" if r["this_week_off"] else ""
+    out = [
+        f"{name} runs on and off by week since {r['start']}: {r['on_weeks']} weeks on, {r['off_weeks']} off{off}. "
+        f"Lift: about {r['lift']} extra leads a week (90% interval {r['low']} to {r['high']}). Last touch credits it "
+        f"with {r['last_touch']} leads a week when on, including people who would have come anyway."
+    ]
+    if r["low"] > 0:
+        out.append("The interval is above zero: the campaign brings leads the business would not otherwise have had.")
+    else:
+        out.append("The interval includes zero: not enough weeks yet to say the campaign brings any extra leads.")
     return out
 
 
@@ -155,6 +181,8 @@ def to_markdown(page: dict) -> str:
         f"leads {_n(ld['now'])} from {_n(ld['before'])}{_pct(ld['change_pct'])}, cost per lead {_m(cpl['now'], cur)} "
         f"from {_m(cpl['before'], cur)}{_pct(cpl['change_pct'])}."
     )
+    if page.get("lift"):
+        lines += ["", "## Lift from the holdout"] + [f"- {x}" for x in lift_lines(page["lift"], cur)]
     lines += ["", "## What we try next"] + [f"- {x}" for x in next_steps(page)]
     lines += ["", "Synthetic data. Revenue is the value of won leads in the CRM export, not money received."]
     return "\n".join(lines) + "\n"

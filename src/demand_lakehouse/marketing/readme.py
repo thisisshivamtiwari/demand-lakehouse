@@ -166,6 +166,7 @@ def write(results: Path, readme: Path) -> None:
     readme.write_text(re.sub(re.escape(START) + ".*?" + re.escape(END), lambda _: body, text, flags=re.S))
     write_clients(results, readme)
     write_monday(results, readme)
+    write_lift(results, readme)
 
 
 CSTART, CEND = "<!-- clients:start -->", "<!-- clients:end -->"
@@ -305,3 +306,71 @@ def write_monday(results: Path, readme: Path) -> None:
     text = readme.read_text()
     body = f"{MSTART}\n{render_monday(results)}\n{MEND}"
     readme.write_text(re.sub(re.escape(MSTART) + ".*?" + re.escape(MEND), lambda _: body, text, flags=re.S))
+
+
+LSTART, LEND = "<!-- lift:start -->", "<!-- lift:end -->"
+LIFT_LABEL = {"last_touch": "last touch (the campaign's own leads, 8 weeks)",
+              "launch_vs_week_before": "launch week minus the week before"}  # fmt: skip
+
+
+def render_lift(results: Path) -> str:
+    res = json.loads((results / "lift.json").read_text())
+    cfg, by = res["config"], res["by_share"]
+    shares = list(by)
+    parts = [
+        f"**Simulator** ({cfg['runs']} runs per setting; base about {cfg['base_per_day']:g} leads a day, the campaign "
+        f"about {cfg['campaign_per_day']:g}; s = share of the campaign's leads who would have come anyway).",
+        "",
+        "Bias and error as a % of the true weekly lift:",
+        "",
+        "| Reading | " + " | ".join(f"s = {s}: bias / RMSE" for s in shares) + " |",
+        "|---|" + "---|" * len(shares),
+    ]
+    names = list(LIFT_LABEL) + [f"switchback_{w}" for w in cfg["windows"]]
+    for n in names:
+        label = LIFT_LABEL.get(n) or f"switchback holdout, {n.split('_')[-1]} weeks"
+        cells = [f"{by[s][n]['bias_pct']:+.1f}% / {by[s][n]['rmse_pct']:.1f}%" for s in shares]
+        parts.append(f"| {label} | " + " | ".join(cells) + " |")
+    parts += [
+        "",
+        "Switchback holdout, 90% interval: how often it covers the true lift, its median half-width (% of the lift), "
+        "and how often it is above zero (Welch as specified; paired added after the first run):",
+        "",
+        "| Weeks | "
+        + " | ".join(f"s = {s}: Welch" for s in shares)
+        + " | "
+        + " | ".join(f"s = {s}: paired" for s in shares)
+        + " |",
+        "|---|" + "---|" * (2 * len(shares)),
+    ]
+    for w in cfg["windows"]:
+        cells = []
+        for kind in (f"switchback_{w}", f"switchback_paired_{w}"):
+            for s in shares:
+                m = by[s][kind]
+                cells.append(
+                    f"{m['coverage_pct']:.0f}% / {m['median_half_width_pct']:.0f}% / {m['interval_excludes_zero_pct']:.0f}%"
+                )
+        parts.append(f"| {w} | " + " | ".join(cells) + " |")
+    pred = res["predictions"]
+    parts += ["", "Predictions fixed before the run: " + "; ".join(
+        f"{k.split('_')[0]} {'held' if v else '**failed**'}" for k, v in pred.items()) + "."]  # fmt: skip
+    fx = res["fixture"]
+    r, t = fx["reading"], fx["truth"]
+    if r.get("status") == "ok":
+        parts += [
+            "",
+            f"**Fixture** (`data/marketing/hotel_holdout/`, the hotel's exports with {r['campaign']} off in alternate "
+            f"weeks, s = {t['share']}): true lift {t['true_lift_per_week']} leads a week; the page reads "
+            f"{r['lift']} (90% interval {r['low']} to {r['high']}, {r['on_weeks']} weeks on, {r['off_weeks']} off); "
+            f"last touch says {r['last_touch']}.",
+        ]
+    return "\n".join(parts)
+
+
+def write_lift(results: Path, readme: Path) -> None:
+    if not (results / "lift.json").exists():
+        return
+    text = readme.read_text()
+    body = f"{LSTART}\n{render_lift(results)}\n{LEND}"
+    readme.write_text(re.sub(re.escape(LSTART) + ".*?" + re.escape(LEND), lambda _: body, text, flags=re.S))

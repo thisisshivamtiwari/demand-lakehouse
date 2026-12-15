@@ -1,0 +1,26 @@
+# Made-up media plan for the made-up hotel with a summer-video holdout (synthetic). Same daily budgets as hotel.yaml
+# (docs/acceptance-monday.md), lowered on social in the holdout's off weeks.
+currency: "£"
+over_tolerance: 10%
+under_tolerance: 25%
+platforms:
+  search:
+    - {from: 2026-06-01, per_day: 105}
+  social:
+    - {from: 2026-06-01, per_day: 65}
+    # summer-video off in the holdout's off weeks: 65 less its usual 40 a day
+    - {from: 2026-10-05, to: 2026-10-11, per_day: 25}
+    - {from: 2026-10-19, to: 2026-10-25, per_day: 25}
+    - {from: 2026-11-02, to: 2026-11-08, per_day: 25}
+    - {from: 2026-11-16, to: 2026-11-22, per_day: 25}
+# every Monday: shift up to 20% of next week's budget on this platform to the campaign with the lower cost per lead,
+# only if every campaign there has 10 or more leads that week
+move_rule: {platform: social, min_leads: 10, max_shift: 20%}
+# summer-video on and off by week from 28 Sep (docs/lift-spec.md); the exports in hotel_holdout/ are the hotel's with
+# the campaign switched off in these weeks (python -m demand_lakehouse.marketing lift)
+holdout:
+  platform: social
+  campaign: summer-video
+  start: 2026-09-28
+  end: 2026-11-16
+  off_weeks: [2026-10-05, 2026-10-19, 2026-11-02, 2026-11-16]

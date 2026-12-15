@@ -413,6 +413,57 @@ What this does not show: the check is per week and per platform, so a platform t
 underspends on Friday reads as on plan; daily caps are named in the advice, not checked. The move rule is the one
 from the rehearsal; whether 20% is the right step is not tested here. All of it is synthetic.
 
+### Campaign lift against a holdout (15 Dec 2026)
+
+The page's campaign rows are last-touch leads, and its week-on-week line is a change, not a cause. Neither is a
+campaign's **lift**: the leads it brought that would not have come anyway. `lift.py` measures how wrong each reading
+is in a simulator where the truth is known, using common random numbers (the method of the override study in
+[agent-observatory](https://github.com/thisisshivamtiwari/agent-observatory)): every person is drawn once, and a
+fixed share `s` of the campaign's leads would have arrived another way with the campaign off. `s` is an assumption,
+so it runs at 0, 0.3 and 0.6. The [spec and predictions](docs/lift-spec.md) were written before the first run.
+
+A plan file can name a holdout (`holdout:` in `data/marketing/budgets/hotel_holdout.yaml`: a campaign on and off by
+week). The Monday page then adds the switchback reading with its interval, the last-touch figure beside it, and
+whether the interval is above zero. It refuses a reading when an export is not verified, when there are fewer than 2
+weeks on and 2 off, or when the campaign spent money in an off week. Generated from `results/lift.json` by
+`python -m demand_lakehouse.marketing lift`:
+
+<!-- lift:start -->
+**Simulator** (400 runs per setting; base about 9 leads a day, the campaign about 1.6; s = share of the campaign's leads who would have come anyway).
+
+Bias and error as a % of the true weekly lift:
+
+| Reading | s = 0.0: bias / RMSE | s = 0.3: bias / RMSE | s = 0.6: bias / RMSE |
+|---|---|---|---|
+| last touch (the campaign's own leads, 8 weeks) | +0.0% / 0.0% | +43.3% / 44.3% | +149.6% / 151.2% |
+| launch week minus the week before | +6.0% / 141.1% | +9.3% / 220.7% | +23.0% / 357.4% |
+| switchback holdout, 4 weeks | +4.1% / 85.8% | +4.1% / 133.6% | +0.5% / 223.1% |
+| switchback holdout, 8 weeks | -1.8% / 55.3% | +3.2% / 83.2% | +5.1% / 145.1% |
+| switchback holdout, 16 weeks | +2.4% / 38.5% | +2.2% / 55.7% | +1.8% / 102.5% |
+| switchback holdout, 26 weeks | +0.3% / 30.4% | -0.5% / 41.2% | -1.0% / 76.9% |
+
+Switchback holdout, 90% interval: how often it covers the true lift, its median half-width (% of the lift), and how often it is above zero (Welch as specified; paired added after the first run):
+
+| Weeks | s = 0.0: Welch | s = 0.3: Welch | s = 0.6: Welch | s = 0.0: paired | s = 0.3: paired | s = 0.6: paired |
+|---|---|---|---|---|---|---|
+| 4 | 100% / 832% / 0% | 99% / 1239% / 0% | 100% / 2137% / 0% | 92% / 531% / 12% | 92% / 768% / 8% | 94% / 1409% / 5% |
+| 8 | 100% / 193% / 7% | 100% / 293% / 3% | 99% / 506% / 2% | 98% / 164% / 19% | 97% / 261% / 8% | 97% / 435% / 8% |
+| 16 | 100% / 116% / 40% | 99% / 172% / 11% | 99% / 302% / 4% | 97% / 98% / 56% | 98% / 150% / 22% | 96% / 252% / 10% |
+| 26 | 99% / 87% / 66% | 100% / 129% / 25% | 100% / 226% / 5% | 97% / 73% / 80% | 99% / 109% / 42% | 98% / 187% / 14% |
+
+Predictions fixed before the run: P1 held; P2 held; P3 held; P4 **failed**; P5 held.
+
+**Fixture** (`data/marketing/hotel_holdout/`, the hotel's exports with social/summer-video off in alternate weeks, s = 0.3): true lift 8.75 leads a week; the page reads 6.8 (90% interval -19.5 to 33.0, 4 weeks on, 4 off); last touch says 12.5.
+<!-- lift:end -->
+
+What it says: last touch overstates lift by s / (1 - s), exactly as the arithmetic predicts. The launch week against
+the week before shows no clear bias over 400 runs, but in a typical week it is off by more than the lift itself. A
+weekly switchback holdout is unbiased, but for a campaign this size (about one lead in seven) its interval is wide for
+months: at s = 0.3 it is above zero in only a minority of runs even after 26 weeks (table above). **P4 failed**: the Welch interval covered the truth almost every time, so it is too cautious,
+not too bold; the paired reading added after the run is narrower with the same estimate. The practical reading: a
+small campaign's lift cannot be read from weekly totals in one business in a quarter; it needs a bigger split (more
+weeks, or areas instead of weeks) or a narrower outcome. All synthetic; the simulator's shape is mine, not measured.
+
 ## Run it
 
 ```bash
@@ -430,6 +481,7 @@ uv run python -m demand_lakehouse.marketing report hotel 2026-11-16   # one week
 uv run python -m demand_lakehouse.marketing all      # fault suite + backtest + sample reports -> results/, README, docs/
 uv run python -m demand_lakehouse.marketing monday hotel 2026-11-16   # the Monday page: spend against data/marketing/budgets/hotel.yaml, results, what changed, what next
 uv run python -m demand_lakehouse.marketing monday-acceptance        # spend-against-plan acceptance check -> results/monday_acceptance.json, README, docs/monday-reports.md
+uv run python -m demand_lakehouse.marketing lift      # lift study + hotel_holdout fixture -> results/lift.json, README
 uv run python -m demand_lakehouse.marketing acceptance   # per-client acceptance check -> results/client_acceptance.json, README
 uv run python -m demand_lakehouse.marketing ci       # gate: 0 wrong figures, 0 crashes, results reproduce, plan rules hold, both acceptance checks pass (no Spark, no model)
 uv run uvicorn demand_lakehouse.marketing.api:app    # per-client service; curl -H "Authorization: Bearer dl-demo-hotel" "localhost:8000/report.md?week=2026-11-16"
