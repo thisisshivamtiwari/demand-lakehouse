@@ -364,6 +364,55 @@ consistent. A revenue with two digits swapped passes on all three clients (the k
 run). The 850M's right figures are held back more often (whole readings voided) than the 490M's, which read every figure
 right once normalised. All of it is synthetic: three made-up businesses, made-up screenshots, no real ad account.
 
+### Spend against plan, and the Monday page (15 Dec 2026)
+
+The weekly report gives figures per source and per campaign, but never says whether the money spent matches the money
+planned. In an offline rehearsal (one made-up hotel, made-up exports) the week ran 80% over its plan and nothing in
+the module said so; only a page written by hand on top of it did. Two pieces close that:
+
+- `budget.py`: a plan file per business (`data/marketing/budgets/`: daily budget per platform with date ranges,
+  tolerances, the weekly move rule, a log of changes) and a check per platform for the week: `on_plan`, `over`,
+  `under`, `no_plan` (money spent with no plan) or `unknown`. A platform whose export is not verified has unknown
+  spend, and **unknown is never read as on plan**; the total is unknown with it.
+- `monday.py` and `python -m demand_lakehouse.marketing monday <business> <week-start>`: the one page a client reads
+  on Monday. Spend against plan, results by campaign, what changed (the logged changes plus the week before), and what
+  we try next: check the daily caps on a platform that is over, check the ads are running on one that is under, get a
+  fresh export where spend is unknown, and the move rule (shift up to 20% to the campaign with the lower cost per
+  lead, only if every campaign on that platform has 10+ leads). The page adds words, not figures.
+
+The [acceptance check](docs/acceptance-monday.md) was written before the first run. The plans are made up from the
+synthetic exports by a fixed rule (each platform's average daily spend over the 4 weeks before the check window,
+rounded to 5), not tuned to produce any status. It passed on the first run. Sample pages for the three businesses:
+[docs/monday-reports.md](docs/monday-reports.md). Generated from `results/monday_acceptance.json`:
+
+<!-- monday:start -->
+**Acceptance check: passed** (reconcile ok, inject ok, unknown ok, move ok, numbers ok).
+
+| Check | Result |
+|---|---|
+| 1. Plan and spend rows recomputed with `csv` + `Decimal` (3 businesses x 4 weeks x 2 platforms) | 24, 0 differ |
+| Statuses on the unchanged synthetic exports | on_plan 18, under 6 |
+| 2. One platform scaled to plan x k (6 values of k, 3 businesses x 2 platforms) | 36 cases, 0 wrong |
+| 3. Export faults (8 kinds x 3 businesses): cases with unknown spend | 18 of 24; read as on plan or used for a move: 0; crashes: 0 |
+| 4. Pages where the move rule's condition holds / where the page suggests a move | 4 / 4 of 12; errors: 0 |
+| 5. Numbers printed on the 12 pages / not traced to the computed data | 738 / 0 |
+
+Statuses by k (all 3 businesses and both platforms; status from the spend written after rounding):
+
+| k (spend = plan x k) | Expected | Right |
+|---|---|---|
+| 0.5 | under | 6/6 |
+| 0.9 | on_plan | 6/6 |
+| 1.0 | on_plan | 6/6 |
+| 1.08 | on_plan | 6/6 |
+| 1.12 | over | 6/6 |
+| 1.8 | over | 6/6 |
+<!-- monday:end -->
+
+What this does not show: the check is per week and per platform, so a platform that overspends on Monday and
+underspends on Friday reads as on plan; daily caps are named in the advice, not checked. The move rule is the one
+from the rehearsal; whether 20% is the right step is not tested here. All of it is synthetic.
+
 ## Run it
 
 ```bash
@@ -379,8 +428,10 @@ uv run python -m demand_lakehouse demo            # paced walk-through of the re
 uv run python -m demand_lakehouse.marketing synth    # synthetic exports for the hotel, clinic and shop (data/marketing/)
 uv run python -m demand_lakehouse.marketing report hotel 2026-11-16   # one weekly report, printed as markdown
 uv run python -m demand_lakehouse.marketing all      # fault suite + backtest + sample reports -> results/, README, docs/
+uv run python -m demand_lakehouse.marketing monday hotel 2026-11-16   # the Monday page: spend against data/marketing/budgets/hotel.yaml, results, what changed, what next
+uv run python -m demand_lakehouse.marketing monday-acceptance        # spend-against-plan acceptance check -> results/monday_acceptance.json, README, docs/monday-reports.md
 uv run python -m demand_lakehouse.marketing acceptance   # per-client acceptance check -> results/client_acceptance.json, README
-uv run python -m demand_lakehouse.marketing ci       # gate: 0 wrong figures, 0 crashes, results reproduce, plan rules hold, acceptance passes (no Spark, no model)
+uv run python -m demand_lakehouse.marketing ci       # gate: 0 wrong figures, 0 crashes, results reproduce, plan rules hold, both acceptance checks pass (no Spark, no model)
 uv run uvicorn demand_lakehouse.marketing.api:app    # per-client service; curl -H "Authorization: Bearer dl-demo-hotel" "localhost:8000/report.md?week=2026-11-16"
 uv sync --group forecast                             # + chronos-forecasting[text] (torch; weights download on first use, ~1.5 GB)
 uv run python -m demand_lakehouse.marketing forecast hotel 2026-11-16   # next week's leads per source with data/marketing/plans/hotel.yaml

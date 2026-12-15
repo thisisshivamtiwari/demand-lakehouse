@@ -1,0 +1,1089 @@
+{
+ "reconcile": {
+  "rows": [
+   {
+    "business": "hotel",
+    "week": "2026-10-26",
+    "platform": "search",
+    "planned": 735.0,
+    "spent": 578.93,
+    "diff": -156.07,
+    "status": "on_plan",
+    "mismatch": []
+   },
+   {
+    "business": "hotel",
+    "week": "2026-10-26",
+    "platform": "social",
+    "planned": 455.0,
+    "spent": 417.85,
+    "diff": -37.15,
+    "status": "on_plan",
+    "mismatch": []
+   },
+   {
+    "business": "hotel",
+    "week": "2026-11-02",
+    "platform": "search",
+    "planned": 735.0,
+    "spent": 505.09,
+    "diff": -229.91,
+    "status": "under",
+    "mismatch": []
+   },
+   {
+    "business": "hotel",
+    "week": "2026-11-02",
+    "platform": "social",
+    "planned": 455.0,
+    "spent": 300.9,
+    "diff": -154.1,
+    "status": "under",
+    "mismatch": []
+   },
+   {
+    "business": "hotel",
+    "week": "2026-11-09",
+    "platform": "search",
+    "planned": 735.0,
+    "spent": 596.1,
+    "diff": -138.9,
+    "status": "on_plan",
+    "mismatch": []
+   },
+   {
+    "business": "hotel",
+    "week": "2026-11-09",
+    "platform": "social",
+    "planned": 455.0,
+    "spent": 377.68,
+    "diff": -77.32,
+    "status": "on_plan",
+    "mismatch": []
+   },
+   {
+    "business": "hotel",
+    "week": "2026-11-16",
+    "platform": "search",
+    "planned": 735.0,
+    "spent": 755.77,
+    "diff": 20.77,
+    "status": "on_plan",
+    "mismatch": []
+   },
+   {
+    "business": "hotel",
+    "week": "2026-11-16",
+    "platform": "social",
+    "planned": 455.0,
+    "spent": 469.63,
+    "diff": 14.63,
+    "status": "on_plan",
+    "mismatch": []
+   },
+   {
+    "business": "clinic",
+    "week": "2026-10-26",
+    "platform": "search",
+    "planned": 665.0,
+    "spent": 546.76,
+    "diff": -118.24,
+    "status": "on_plan",
+    "mismatch": []
+   },
+   {
+    "business": "clinic",
+    "week": "2026-10-26",
+    "platform": "social",
+    "planned": 350.0,
+    "spent": 304.62,
+    "diff": -45.38,
+    "status": "on_plan",
+    "mismatch": []
+   },
+   {
+    "business": "clinic",
+    "week": "2026-11-02",
+    "platform": "search",
+    "planned": 665.0,
+    "spent": 506.7,
+    "diff": -158.3,
+    "status": "on_plan",
+    "mismatch": []
+   },
+   {
+    "business": "clinic",
+    "week": "2026-11-02",
+    "platform": "social",
+    "planned": 350.0,
+    "spent": 252.67,
+    "diff": -97.33,
+    "status": "under",
+    "mismatch": []
+   },
+   {
+    "business": "clinic",
+    "week": "2026-11-09",
+    "platform": "search",
+    "planned": 665.0,
+    "spent": 508.05,
+    "diff": -156.95,
+    "status": "on_plan",
+    "mismatch": []
+   },
+   {
+    "business": "clinic",
+    "week": "2026-11-09",
+    "platform": "social",
+    "planned": 350.0,
+    "spent": 262.53,
+    "diff": -87.47,
+    "status": "on_plan",
+    "mismatch": []
+   },
+   {
+    "business": "clinic",
+    "week": "2026-11-16",
+    "platform": "search",
+    "planned": 665.0,
+    "spent": 636.15,
+    "diff": -28.85,
+    "status": "on_plan",
+    "mismatch": []
+   },
+   {
+    "business": "clinic",
+    "week": "2026-11-16",
+    "platform": "social",
+    "planned": 350.0,
+    "spent": 305.24,
+    "diff": -44.76,
+    "status": "on_plan",
+    "mismatch": []
+   },
+   {
+    "business": "shop",
+    "week": "2026-10-26",
+    "platform": "search",
+    "planned": 595.0,
+    "spent": 511.08,
+    "diff": -83.92,
+    "status": "on_plan",
+    "mismatch": []
+   },
+   {
+    "business": "shop",
+    "week": "2026-10-26",
+    "platform": "social",
+    "planned": 420.0,
+    "spent": 403.9,
+    "diff": -16.1,
+    "status": "on_plan",
+    "mismatch": []
+   },
+   {
+    "business": "shop",
+    "week": "2026-11-02",
+    "platform": "search",
+    "planned": 595.0,
+    "spent": 376.56,
+    "diff": -218.44,
+    "status": "under",
+    "mismatch": []
+   },
+   {
+    "business": "shop",
+    "week": "2026-11-02",
+    "platform": "social",
+    "planned": 420.0,
+    "spent": 302.36,
+    "diff": -117.64,
+    "status": "under",
+    "mismatch": []
+   },
+   {
+    "business": "shop",
+    "week": "2026-11-09",
+    "platform": "search",
+    "planned": 595.0,
+    "spent": 441.77,
+    "diff": -153.23,
+    "status": "under",
+    "mismatch": []
+   },
+   {
+    "business": "shop",
+    "week": "2026-11-09",
+    "platform": "social",
+    "planned": 420.0,
+    "spent": 354.49,
+    "diff": -65.51,
+    "status": "on_plan",
+    "mismatch": []
+   },
+   {
+    "business": "shop",
+    "week": "2026-11-16",
+    "platform": "search",
+    "planned": 595.0,
+    "spent": 612.88,
+    "diff": 17.88,
+    "status": "on_plan",
+    "mismatch": []
+   },
+   {
+    "business": "shop",
+    "week": "2026-11-16",
+    "platform": "social",
+    "planned": 420.0,
+    "spent": 461.85,
+    "diff": 41.85,
+    "status": "on_plan",
+    "mismatch": []
+   }
+  ],
+  "n": 24,
+  "mismatches": [],
+  "passed": true
+ },
+ "inject": {
+  "cases": [
+   {
+    "business": "hotel",
+    "platform": "search",
+    "k": "0.5",
+    "spent": 367.5,
+    "planned": 735.0,
+    "want": "under",
+    "got": "under",
+    "other_unchanged": true,
+    "page_flags_over": true
+   },
+   {
+    "business": "hotel",
+    "platform": "search",
+    "k": "0.9",
+    "spent": 661.5,
+    "planned": 735.0,
+    "want": "on_plan",
+    "got": "on_plan",
+    "other_unchanged": true,
+    "page_flags_over": true
+   },
+   {
+    "business": "hotel",
+    "platform": "search",
+    "k": "1.0",
+    "spent": 735.0,
+    "planned": 735.0,
+    "want": "on_plan",
+    "got": "on_plan",
+    "other_unchanged": true,
+    "page_flags_over": true
+   },
+   {
+    "business": "hotel",
+    "platform": "search",
+    "k": "1.08",
+    "spent": 793.82,
+    "planned": 735.0,
+    "want": "on_plan",
+    "got": "on_plan",
+    "other_unchanged": true,
+    "page_flags_over": true
+   },
+   {
+    "business": "hotel",
+    "platform": "search",
+    "k": "1.12",
+    "spent": 823.19,
+    "planned": 735.0,
+    "want": "over",
+    "got": "over",
+    "other_unchanged": true,
+    "page_flags_over": true
+   },
+   {
+    "business": "hotel",
+    "platform": "search",
+    "k": "1.8",
+    "spent": 1323.01,
+    "planned": 735.0,
+    "want": "over",
+    "got": "over",
+    "other_unchanged": true,
+    "page_flags_over": true
+   },
+   {
+    "business": "hotel",
+    "platform": "social",
+    "k": "0.5",
+    "spent": 227.51,
+    "planned": 455.0,
+    "want": "under",
+    "got": "under",
+    "other_unchanged": true,
+    "page_flags_over": true
+   },
+   {
+    "business": "hotel",
+    "platform": "social",
+    "k": "0.9",
+    "spent": 409.52,
+    "planned": 455.0,
+    "want": "on_plan",
+    "got": "on_plan",
+    "other_unchanged": true,
+    "page_flags_over": true
+   },
+   {
+    "business": "hotel",
+    "platform": "social",
+    "k": "1.0",
+    "spent": 454.99,
+    "planned": 455.0,
+    "want": "on_plan",
+    "got": "on_plan",
+    "other_unchanged": true,
+    "page_flags_over": true
+   },
+   {
+    "business": "hotel",
+    "platform": "social",
+    "k": "1.08",
+    "spent": 491.39,
+    "planned": 455.0,
+    "want": "on_plan",
+    "got": "on_plan",
+    "other_unchanged": true,
+    "page_flags_over": true
+   },
+   {
+    "business": "hotel",
+    "platform": "social",
+    "k": "1.12",
+    "spent": 509.6,
+    "planned": 455.0,
+    "want": "over",
+    "got": "over",
+    "other_unchanged": true,
+    "page_flags_over": true
+   },
+   {
+    "business": "hotel",
+    "platform": "social",
+    "k": "1.8",
+    "spent": 818.99,
+    "planned": 455.0,
+    "want": "over",
+    "got": "over",
+    "other_unchanged": true,
+    "page_flags_over": true
+   },
+   {
+    "business": "clinic",
+    "platform": "search",
+    "k": "0.5",
+    "spent": 332.51,
+    "planned": 665.0,
+    "want": "under",
+    "got": "under",
+    "other_unchanged": true,
+    "page_flags_over": true
+   },
+   {
+    "business": "clinic",
+    "platform": "search",
+    "k": "0.9",
+    "spent": 598.51,
+    "planned": 665.0,
+    "want": "on_plan",
+    "got": "on_plan",
+    "other_unchanged": true,
+    "page_flags_over": true
+   },
+   {
+    "business": "clinic",
+    "platform": "search",
+    "k": "1.0",
+    "spent": 664.97,
+    "planned": 665.0,
+    "want": "on_plan",
+    "got": "on_plan",
+    "other_unchanged": true,
+    "page_flags_over": true
+   },
+   {
+    "business": "clinic",
+    "platform": "search",
+    "k": "1.08",
+    "spent": 718.21,
+    "planned": 665.0,
+    "want": "on_plan",
+    "got": "on_plan",
+    "other_unchanged": true,
+    "page_flags_over": true
+   },
+   {
+    "business": "clinic",
+    "platform": "search",
+    "k": "1.12",
+    "spent": 744.79,
+    "planned": 665.0,
+    "want": "over",
+    "got": "over",
+    "other_unchanged": true,
+    "page_flags_over": true
+   },
+   {
+    "business": "clinic",
+    "platform": "search",
+    "k": "1.8",
+    "spent": 1196.98,
+    "planned": 665.0,
+    "want": "over",
+    "got": "over",
+    "other_unchanged": true,
+    "page_flags_over": true
+   },
+   {
+    "business": "clinic",
+    "platform": "social",
+    "k": "0.5",
+    "spent": 175.02,
+    "planned": 350.0,
+    "want": "under",
+    "got": "under",
+    "other_unchanged": true,
+    "page_flags_over": true
+   },
+   {
+    "business": "clinic",
+    "platform": "social",
+    "k": "0.9",
+    "spent": 315.0,
+    "planned": 350.0,
+    "want": "on_plan",
+    "got": "on_plan",
+    "other_unchanged": true,
+    "page_flags_over": true
+   },
+   {
+    "business": "clinic",
+    "platform": "social",
+    "k": "1.0",
+    "spent": 350.0,
+    "planned": 350.0,
+    "want": "on_plan",
+    "got": "on_plan",
+    "other_unchanged": true,
+    "page_flags_over": true
+   },
+   {
+    "business": "clinic",
+    "platform": "social",
+    "k": "1.08",
+    "spent": 378.0,
+    "planned": 350.0,
+    "want": "on_plan",
+    "got": "on_plan",
+    "other_unchanged": true,
+    "page_flags_over": true
+   },
+   {
+    "business": "clinic",
+    "platform": "social",
+    "k": "1.12",
+    "spent": 391.98,
+    "planned": 350.0,
+    "want": "over",
+    "got": "over",
+    "other_unchanged": true,
+    "page_flags_over": true
+   },
+   {
+    "business": "clinic",
+    "platform": "social",
+    "k": "1.8",
+    "spent": 629.99,
+    "planned": 350.0,
+    "want": "over",
+    "got": "over",
+    "other_unchanged": true,
+    "page_flags_over": true
+   },
+   {
+    "business": "shop",
+    "platform": "search",
+    "k": "0.5",
+    "spent": 297.51,
+    "planned": 595.0,
+    "want": "under",
+    "got": "under",
+    "other_unchanged": true,
+    "page_flags_over": true
+   },
+   {
+    "business": "shop",
+    "platform": "search",
+    "k": "0.9",
+    "spent": 535.52,
+    "planned": 595.0,
+    "want": "on_plan",
+    "got": "on_plan",
+    "other_unchanged": true,
+    "page_flags_over": true
+   },
+   {
+    "business": "shop",
+    "platform": "search",
+    "k": "1.0",
+    "spent": 595.0,
+    "planned": 595.0,
+    "want": "on_plan",
+    "got": "on_plan",
+    "other_unchanged": true,
+    "page_flags_over": true
+   },
+   {
+    "business": "shop",
+    "platform": "search",
+    "k": "1.08",
+    "spent": 642.58,
+    "planned": 595.0,
+    "want": "on_plan",
+    "got": "on_plan",
+    "other_unchanged": true,
+    "page_flags_over": true
+   },
+   {
+    "business": "shop",
+    "platform": "search",
+    "k": "1.12",
+    "spent": 666.41,
+    "planned": 595.0,
+    "want": "over",
+    "got": "over",
+    "other_unchanged": true,
+    "page_flags_over": true
+   },
+   {
+    "business": "shop",
+    "platform": "search",
+    "k": "1.8",
+    "spent": 1070.99,
+    "planned": 595.0,
+    "want": "over",
+    "got": "over",
+    "other_unchanged": true,
+    "page_flags_over": true
+   },
+   {
+    "business": "shop",
+    "platform": "social",
+    "k": "0.5",
+    "spent": 210.0,
+    "planned": 420.0,
+    "want": "under",
+    "got": "under",
+    "other_unchanged": true,
+    "page_flags_over": true
+   },
+   {
+    "business": "shop",
+    "platform": "social",
+    "k": "0.9",
+    "spent": 377.98,
+    "planned": 420.0,
+    "want": "on_plan",
+    "got": "on_plan",
+    "other_unchanged": true,
+    "page_flags_over": true
+   },
+   {
+    "business": "shop",
+    "platform": "social",
+    "k": "1.0",
+    "spent": 419.99,
+    "planned": 420.0,
+    "want": "on_plan",
+    "got": "on_plan",
+    "other_unchanged": true,
+    "page_flags_over": true
+   },
+   {
+    "business": "shop",
+    "platform": "social",
+    "k": "1.08",
+    "spent": 453.6,
+    "planned": 420.0,
+    "want": "on_plan",
+    "got": "on_plan",
+    "other_unchanged": true,
+    "page_flags_over": true
+   },
+   {
+    "business": "shop",
+    "platform": "social",
+    "k": "1.12",
+    "spent": 470.4,
+    "planned": 420.0,
+    "want": "over",
+    "got": "over",
+    "other_unchanged": true,
+    "page_flags_over": true
+   },
+   {
+    "business": "shop",
+    "platform": "social",
+    "k": "1.8",
+    "spent": 756.01,
+    "planned": 420.0,
+    "want": "over",
+    "got": "over",
+    "other_unchanged": true,
+    "page_flags_over": true
+   }
+  ],
+  "n": 36,
+  "wrong": [],
+  "passed": true
+ },
+ "unknown": {
+  "cases": [
+   {
+    "business": "hotel",
+    "fault": "stale_social",
+    "unknown_platforms": [
+     "social"
+    ],
+    "errors": []
+   },
+   {
+    "business": "hotel",
+    "fault": "renamed_crm_column",
+    "unknown_platforms": [],
+    "errors": []
+   },
+   {
+    "business": "hotel",
+    "fault": "missing_search",
+    "unknown_platforms": [
+     "search"
+    ],
+    "errors": []
+   },
+   {
+    "business": "hotel",
+    "fault": "double_social_export",
+    "unknown_platforms": [
+     "social"
+    ],
+    "errors": []
+   },
+   {
+    "business": "hotel",
+    "fault": "refund_row_search",
+    "unknown_platforms": [
+     "search"
+    ],
+    "errors": []
+   },
+   {
+    "business": "hotel",
+    "fault": "empty_crm",
+    "unknown_platforms": [],
+    "errors": []
+   },
+   {
+    "business": "hotel",
+    "fault": "iso_dates_social",
+    "unknown_platforms": [
+     "social"
+    ],
+    "errors": []
+   },
+   {
+    "business": "hotel",
+    "fault": "text_in_cost",
+    "unknown_platforms": [
+     "search"
+    ],
+    "errors": []
+   },
+   {
+    "business": "clinic",
+    "fault": "stale_social",
+    "unknown_platforms": [
+     "social"
+    ],
+    "errors": []
+   },
+   {
+    "business": "clinic",
+    "fault": "renamed_crm_column",
+    "unknown_platforms": [],
+    "errors": []
+   },
+   {
+    "business": "clinic",
+    "fault": "missing_search",
+    "unknown_platforms": [
+     "search"
+    ],
+    "errors": []
+   },
+   {
+    "business": "clinic",
+    "fault": "double_social_export",
+    "unknown_platforms": [
+     "social"
+    ],
+    "errors": []
+   },
+   {
+    "business": "clinic",
+    "fault": "refund_row_search",
+    "unknown_platforms": [
+     "search"
+    ],
+    "errors": []
+   },
+   {
+    "business": "clinic",
+    "fault": "empty_crm",
+    "unknown_platforms": [],
+    "errors": []
+   },
+   {
+    "business": "clinic",
+    "fault": "iso_dates_social",
+    "unknown_platforms": [
+     "social"
+    ],
+    "errors": []
+   },
+   {
+    "business": "clinic",
+    "fault": "text_in_cost",
+    "unknown_platforms": [
+     "search"
+    ],
+    "errors": []
+   },
+   {
+    "business": "shop",
+    "fault": "stale_social",
+    "unknown_platforms": [
+     "social"
+    ],
+    "errors": []
+   },
+   {
+    "business": "shop",
+    "fault": "renamed_crm_column",
+    "unknown_platforms": [],
+    "errors": []
+   },
+   {
+    "business": "shop",
+    "fault": "missing_search",
+    "unknown_platforms": [
+     "search"
+    ],
+    "errors": []
+   },
+   {
+    "business": "shop",
+    "fault": "double_social_export",
+    "unknown_platforms": [
+     "social"
+    ],
+    "errors": []
+   },
+   {
+    "business": "shop",
+    "fault": "refund_row_search",
+    "unknown_platforms": [
+     "search"
+    ],
+    "errors": []
+   },
+   {
+    "business": "shop",
+    "fault": "empty_crm",
+    "unknown_platforms": [],
+    "errors": []
+   },
+   {
+    "business": "shop",
+    "fault": "iso_dates_social",
+    "unknown_platforms": [
+     "social"
+    ],
+    "errors": []
+   },
+   {
+    "business": "shop",
+    "fault": "text_in_cost",
+    "unknown_platforms": [
+     "search"
+    ],
+    "errors": []
+   }
+  ],
+  "n": 24,
+  "with_unknown_spend": 18,
+  "errors": [],
+  "crashes": [],
+  "passed": true
+ },
+ "move": {
+  "rows": [
+   {
+    "business": "hotel",
+    "week": "2026-10-26",
+    "leads": {
+     "retargeting": 22,
+     "summer-video": 9
+    },
+    "condition": false,
+    "suggested": false,
+    "errors": []
+   },
+   {
+    "business": "hotel",
+    "week": "2026-11-02",
+    "leads": {
+     "retargeting": 10,
+     "summer-video": 9
+    },
+    "condition": false,
+    "suggested": false,
+    "errors": []
+   },
+   {
+    "business": "hotel",
+    "week": "2026-11-09",
+    "leads": {
+     "retargeting": 14,
+     "summer-video": 14
+    },
+    "condition": true,
+    "suggested": true,
+    "want_from": "summer-video",
+    "want_to": "retargeting",
+    "shift": 20,
+    "got_from": "summer-video",
+    "got_to": "retargeting",
+    "errors": []
+   },
+   {
+    "business": "hotel",
+    "week": "2026-11-16",
+    "leads": {
+     "retargeting": 14,
+     "summer-video": 7
+    },
+    "condition": false,
+    "suggested": false,
+    "errors": []
+   },
+   {
+    "business": "clinic",
+    "week": "2026-10-26",
+    "leads": {
+     "before-after": 7,
+     "new-patient-offer": 11
+    },
+    "condition": false,
+    "suggested": false,
+    "errors": []
+   },
+   {
+    "business": "clinic",
+    "week": "2026-11-02",
+    "leads": {
+     "before-after": 10,
+     "new-patient-offer": 20
+    },
+    "condition": true,
+    "suggested": true,
+    "want_from": "before-after",
+    "want_to": "new-patient-offer",
+    "shift": 20,
+    "got_from": "before-after",
+    "got_to": "new-patient-offer",
+    "errors": []
+   },
+   {
+    "business": "clinic",
+    "week": "2026-11-09",
+    "leads": {
+     "before-after": 13,
+     "new-patient-offer": 12
+    },
+    "condition": true,
+    "suggested": true,
+    "want_from": "before-after",
+    "want_to": "new-patient-offer",
+    "shift": 20,
+    "got_from": "before-after",
+    "got_to": "new-patient-offer",
+    "errors": []
+   },
+   {
+    "business": "clinic",
+    "week": "2026-11-16",
+    "leads": {
+     "before-after": 5,
+     "new-patient-offer": 13
+    },
+    "condition": false,
+    "suggested": false,
+    "errors": []
+   },
+   {
+    "business": "shop",
+    "week": "2026-10-26",
+    "leads": {
+     "lookalike": 9,
+     "spring-sale": 20
+    },
+    "condition": false,
+    "suggested": false,
+    "errors": []
+   },
+   {
+    "business": "shop",
+    "week": "2026-11-02",
+    "leads": {
+     "lookalike": 9,
+     "spring-sale": 22
+    },
+    "condition": false,
+    "suggested": false,
+    "errors": []
+   },
+   {
+    "business": "shop",
+    "week": "2026-11-09",
+    "leads": {
+     "lookalike": 10,
+     "spring-sale": 13
+    },
+    "condition": true,
+    "suggested": true,
+    "want_from": "lookalike",
+    "want_to": "spring-sale",
+    "shift": 20,
+    "got_from": "lookalike",
+    "got_to": "spring-sale",
+    "errors": []
+   },
+   {
+    "business": "shop",
+    "week": "2026-11-16",
+    "leads": {
+     "lookalike": 9,
+     "spring-sale": 16
+    },
+    "condition": false,
+    "suggested": false,
+    "errors": []
+   }
+  ],
+  "n": 12,
+  "moves": 4,
+  "errors": [],
+  "passed": true
+ },
+ "numbers": {
+  "rows": [
+   {
+    "business": "hotel",
+    "week": "2026-10-26",
+    "numbers": 61,
+    "untraced": []
+   },
+   {
+    "business": "hotel",
+    "week": "2026-11-02",
+    "numbers": 63,
+    "untraced": []
+   },
+   {
+    "business": "hotel",
+    "week": "2026-11-09",
+    "numbers": 61,
+    "untraced": []
+   },
+   {
+    "business": "hotel",
+    "week": "2026-11-16",
+    "numbers": 61,
+    "untraced": []
+   },
+   {
+    "business": "clinic",
+    "week": "2026-10-26",
+    "numbers": 61,
+    "untraced": []
+   },
+   {
+    "business": "clinic",
+    "week": "2026-11-02",
+    "numbers": 62,
+    "untraced": []
+   },
+   {
+    "business": "clinic",
+    "week": "2026-11-09",
+    "numbers": 61,
+    "untraced": []
+   },
+   {
+    "business": "clinic",
+    "week": "2026-11-16",
+    "numbers": 61,
+    "untraced": []
+   },
+   {
+    "business": "shop",
+    "week": "2026-10-26",
+    "numbers": 61,
+    "untraced": []
+   },
+   {
+    "business": "shop",
+    "week": "2026-11-02",
+    "numbers": 63,
+    "untraced": []
+   },
+   {
+    "business": "shop",
+    "week": "2026-11-09",
+    "numbers": 62,
+    "untraced": []
+   },
+   {
+    "business": "shop",
+    "week": "2026-11-16",
+    "numbers": 61,
+    "untraced": []
+   }
+  ],
+  "pages": 12,
+  "numbers": 738,
+  "untraced": [],
+  "passed": true
+ },
+ "checks": {
+  "reconcile": true,
+  "inject": true,
+  "unknown": true,
+  "move": true,
+  "numbers": true
+ },
+ "passed": true
+}

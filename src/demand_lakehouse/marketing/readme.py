@@ -165,6 +165,7 @@ def write(results: Path, readme: Path) -> None:
     body = f"{START}\n{render(results)}\n{END}"
     readme.write_text(re.sub(re.escape(START) + ".*?" + re.escape(END), lambda _: body, text, flags=re.S))
     write_clients(results, readme)
+    write_monday(results, readme)
 
 
 CSTART, CEND = "<!-- clients:start -->", "<!-- clients:end -->"
@@ -257,3 +258,50 @@ def write_clients(results: Path, readme: Path) -> None:
     text = readme.read_text()
     body = f"{CSTART}\n{render_clients(results)}\n{CEND}"
     readme.write_text(re.sub(re.escape(CSTART) + ".*?" + re.escape(CEND), lambda _: body, text, flags=re.S))
+
+
+MSTART, MEND = "<!-- monday:start -->", "<!-- monday:end -->"
+
+
+def render_monday(results: Path) -> str:
+    res = json.loads((results / "monday_acceptance.json").read_text())
+    rec, inj, unk, mv, num = res["reconcile"], res["inject"], res["unknown"], res["move"], res["numbers"]
+    statuses = {}
+    for r in rec["rows"]:
+        statuses[r["status"]] = statuses.get(r["status"], 0) + 1
+    parts = [
+        f"**Acceptance check: {'passed' if res['passed'] else 'FAILED'}** "
+        f"({', '.join(f'{k} {"ok" if v else "FAILED"}' for k, v in res['checks'].items())}).",
+        "",
+        "| Check | Result |",
+        "|---|---|",
+        f"| 1. Plan and spend rows recomputed with `csv` + `Decimal` (3 businesses x 4 weeks x 2 platforms) | "
+        f"{rec['n']}, {len(rec['mismatches'])} differ |",
+        f"| Statuses on the unchanged synthetic exports | {', '.join(f'{k} {v}' for k, v in sorted(statuses.items()))} |",
+        f"| 2. One platform scaled to plan x k (6 values of k, 3 businesses x 2 platforms) | {inj['n']} cases, "
+        f"{len(inj['wrong'])} wrong |",
+        f"| 3. Export faults (8 kinds x 3 businesses): cases with unknown spend | {unk['with_unknown_spend']} of {unk['n']}; "
+        f"read as on plan or used for a move: {len(unk['errors'])}; crashes: {len(unk['crashes'])} |",
+        f"| 4. Pages where the move rule's condition holds / where the page suggests a move | "
+        f"{sum(r['condition'] for r in mv['rows'])} / {mv['moves']} of {mv['n']}; errors: {len(mv['errors'])} |",
+        f"| 5. Numbers printed on the 12 pages / not traced to the computed data | {num['numbers']} / {len(num['untraced'])} |",
+        "",
+        "Statuses by k (all 3 businesses and both platforms; status from the spend written after rounding):",
+        "",
+        "| k (spend = plan x k) | Expected | Right |",
+        "|---|---|---|",
+    ]
+    for k in sorted({c["k"] for c in inj["cases"]}, key=float):
+        cs = [c for c in inj["cases"] if c["k"] == k]
+        want = sorted({c["want"] for c in cs})
+        ok = sum(c["got"] == c["want"] and c["other_unchanged"] and c["page_flags_over"] for c in cs)
+        parts.append(f"| {k} | {', '.join(want)} | {ok}/{len(cs)} |")
+    return "\n".join(parts)
+
+
+def write_monday(results: Path, readme: Path) -> None:
+    if not (results / "monday_acceptance.json").exists():
+        return
+    text = readme.read_text()
+    body = f"{MSTART}\n{render_monday(results)}\n{MEND}"
+    readme.write_text(re.sub(re.escape(MSTART) + ".*?" + re.escape(MEND), lambda _: body, text, flags=re.S))

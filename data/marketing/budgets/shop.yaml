@@ -1,0 +1,13 @@
+# Made-up media plan for the made-up shop (synthetic). Each daily budget is that platform's average daily spend over
+# 28 Sep to 25 Oct 2026 in the synthetic exports, rounded to the nearest 5 (docs/acceptance-monday.md); not tuned.
+currency: "£"
+over_tolerance: 10%
+under_tolerance: 25%
+platforms:
+  search:
+    - {from: 2026-06-01, per_day: 85}
+  social:
+    - {from: 2026-06-01, per_day: 60}
+# every Monday: shift up to 20% of next week's budget on this platform to the campaign with the lower cost per lead,
+# only if every campaign there has 10 or more leads that week
+move_rule: {platform: social, min_leads: 10, max_shift: 20%}
