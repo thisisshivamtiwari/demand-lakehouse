@@ -96,7 +96,8 @@ pricing risk; MLflow tracking of each run; and the same job on a multi-node clus
    same threshold, and the flex-fare rows are still counted as a warning, so the anomaly stays visible.
 4. **WAPE or MASE?** WAPE when the cost of error scales with volume (fleet, revenue); MASE to compare across series of
    different sizes. I report both because they disagree here: GBT barely beats naive on WAPE but clearly on MASE.
-5. **Why did the global GBT do badly at city level?** One series, a few hundred training rows, and trees cannot
+5. **Why did the global GBT do badly at city level?** One series: about 3,350 training rows, but each date appears once per forecast horizon
+   (1 to 14 days), so they overlap heavily (corrected 18 Dec 2026: an earlier version said "a few hundred rows"). And trees cannot
    extrapolate beyond the training range. Summing zone forecasts is better; the per-series ridge is best there.
 6. **How did you choose the model variant without overfitting to the test?** On a separate validation window whose
    actuals end where the test window starts. The choice and the rule are in `results/model_selection.json`.

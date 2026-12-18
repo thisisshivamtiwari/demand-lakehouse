@@ -143,7 +143,8 @@ Input: 12,915,149 bronze rows (the first 3 months). one laptop (Apple M2, 8 core
   (`results/model_selection.json`) the 4-week seasonal mean was best at zone level instead. Differences of about a
   point between methods are within window-to-window variation; a team should keep the baselines running beside the model.
 - **More cores did not help on a laptop.** Silver and gold on 3 months (12.9M rows) took 46.6 s on 1 core and
-  57.1 s on 8. Parallelism is not free: on one 8 GB machine the writes, not the rules, set the pace.
+  57.1 s on 8. Parallelism is not free on one 8 GB machine. The times include the Delta writes and were not split by
+  phase, so the cause is not isolated (corrected 18 Dec 2026: an earlier version said the writes set the pace).
 - **A plain log target does not work for one global tree model.** Trees cannot extrapolate levels; a model that
   predicts demand relative to each series' recent level can serve a 3-trip zone and the whole city.
 - **At the top of the hierarchy, summing zone forecasts beats a direct tree model.** A borough or city model has 6
@@ -502,8 +503,8 @@ and the chosen target variant.
 ## Limitations
 
 - One laptop in local mode, not a cluster. More cores did not make silver and gold faster here (see the scaling
-  table): the time goes into the Delta writes, and I have not isolated why they don't scale on an 8 GB machine
-  (memory pressure from 8 concurrent writer tasks in a 3 GB driver is my first suspect). A laptop is the wrong
+  table). The times include the Delta writes and were not split by phase, so I have not isolated why the job does
+  not scale on an 8 GB machine (memory pressure from 8 concurrent writer tasks in a 3 GB driver is my first suspect). A laptop is the wrong
   place to measure Spark scaling; the value here is the pattern. Gold is small (96k rows); Spark earns its keep in
   bronze and silver (46.5M rows).
 - Taxi pickups are a proxy for travel demand, not bookings or prices; there is no price signal to optimise.
